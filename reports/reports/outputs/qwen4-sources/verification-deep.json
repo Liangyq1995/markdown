@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "report": "/Users/liangyongqi03/Downloads/reports/outputs/Qwen4-阅读报告.html",
+  "sections": 15,
+  "formulas": 70,
+  "paper_tables": 11,
+  "official_benchmark_rows": 12,
+  "bytes": 2366777,
+  "checks": [
+    "All KaTeX rendered without errors",
+    "15 TOC entries and internal links",
+    "11 original-paper tables retained with model scope",
+    "12 x 4 official figure values transcribed",
+    "Benchmark selector redraws Elo and VideoIndex",
+    "KV estimate default and 1M/4bit/8seq",
+    "No external font, script, image rendering dependency",
+    "All local source links exist",
+    "No duplicate IDs",
+    "JavaScript initialized without errors"
+  ],
+  "numeric_checks_passed": 26,
+  "browser_checks": [
+    "Homepage and GDN formula screenshots reviewed",
+    "Official benchmark table fits 926px content width with all four model columns",
+    "No horizontal page overflow at desktop viewport",
+    "Elo selector updates all four values",
+    "KV calculator: 1M / ideal 4bit / 8 sequences = 40.00 GiB"
+  ],
+  "paper_row_counts_verified": true,
+  "source_hashes_verified": true,
+  "report_sha256": "bbd730be918c59b6cd57a56a37aabd346101816d7f25940d18af945df8bc6ac9"
+}

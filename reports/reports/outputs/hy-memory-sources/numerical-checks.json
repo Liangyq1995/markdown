@@ -1,0 +1,496 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Full three-token reverse KL",
+      "value": 0.19682695647378307,
+      "expected": 0.19682695647378307,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Truncated unnormalized KL toy",
+      "value": -0.17917594692280553,
+      "expected": -0.1791759469228055,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Conditioned top-k KL toy",
+      "value": 0.020410997260127586,
+      "expected": 0.020410997260127586,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Two-action KL",
+      "value": 0.3347952867143343,
+      "expected": 0.3347952867143343,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Two-action first-logit gradient",
+      "value": 0.2866815150764888,
+      "expected": 0.2866815150764888,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "PRM example",
+      "value": 0.625,
+      "expected": 0.625,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Penalty low bound",
+      "value": 0.0,
+      "expected": 0,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Penalty midpoint",
+      "value": 0.18242552380635627,
+      "expected": 0.18242552380635635,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Penalty high bound",
+      "value": 1.0,
+      "expected": 1,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Negative growth",
+      "value": 0.0,
+      "expected": 0,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Reward midpoint",
+      "value": 2.245272342858093,
+      "expected": 2.245272342858093,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Call-count incorrect mean",
+      "value": 0.75,
+      "expected": 0.75,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "One-vote mean",
+      "value": 0.5,
+      "expected": 0.5,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "positive clip",
+      "value": 1.2,
+      "expected": 1.2,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "negative decreasing clip",
+      "value": -0.8,
+      "expected": -0.8,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "negative increasing clip",
+      "value": -1.4,
+      "expected": -1.4,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "worked score 0,0",
+      "value": 2.5700000000000003,
+      "expected": 2.57,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "worked score 0,1",
+      "value": 0.74,
+      "expected": 0.74,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "worked score 0,2",
+      "value": 1.3699999999999999,
+      "expected": 1.37,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "worked score 1,0",
+      "value": 1.0,
+      "expected": 1,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "worked score 1,1",
+      "value": 2.6100000000000003,
+      "expected": 2.61,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "worked score 1,2",
+      "value": 1.64,
+      "expected": 1.64,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Winner A total",
+      "value": 4.680000000000001,
+      "expected": 4.68,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Winner B total",
+      "value": 5.25,
+      "expected": 5.25,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "chunk 0 mean",
+      "value": 1.7850000000000001,
+      "expected": 1.785,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "chunk 0 advantage A",
+      "value": 1.0,
+      "expected": 1,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "chunk 1 mean",
+      "value": 1.6750000000000003,
+      "expected": 1.675,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "chunk 1 advantage A",
+      "value": -1.0000000000000002,
+      "expected": -1,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "chunk 2 mean",
+      "value": 1.505,
+      "expected": 1.505,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "chunk 2 advantage A",
+      "value": -1.0,
+      "expected": -1,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "128 H20 GPUs",
+      "value": 128,
+      "expected": 128,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Window count",
+      "value": 12671,
+      "expected": 12671,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Chunk count",
+      "value": 57616,
+      "expected": 57616,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Recall count",
+      "value": 164576,
+      "expected": 164576,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Trap count",
+      "value": 8599,
+      "expected": 8599,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "ORM exact sum",
+      "value": 60827,
+      "expected": 60827,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Candidate trajectories",
+      "value": 202736,
+      "expected": 202736,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Candidate chunk writes",
+      "value": 921856,
+      "expected": 921856,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Question-candidate attempts",
+      "value": 3744032,
+      "expected": 3744032,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Batch candidate trajectories",
+      "value": 512,
+      "expected": 512,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Batch max writes",
+      "value": 2560,
+      "expected": 2560,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "RL context",
+      "value": 32768,
+      "expected": 32768,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "OPD total segment budget",
+      "value": 131072,
+      "expected": 131072,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "Mem0 mean Hy-Memory-30B-A3B",
+      "value": 54.02166666666666,
+      "expected": 54.02,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Mem0 mean Claude Opus 5",
+      "value": 53.425,
+      "expected": 53.43,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Mem0 mean DeepSeek V4.1 Flash",
+      "value": 49.73166666666667,
+      "expected": 49.73,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Mem0 mean Hy3",
+      "value": 45.985,
+      "expected": 45.99,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Mem0 mean Qwen3.6-35B-A3B",
+      "value": 47.51166666666667,
+      "expected": 47.51,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Mem0 mean Hy3-A3B Base",
+      "value": 40.2,
+      "expected": 40.2,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Mem0 mean Qwen3-30B-A3B",
+      "value": 39.805,
+      "expected": 39.81,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Hy-Memory mean Hy-Memory-30B-A3B",
+      "value": 60.55166666666667,
+      "expected": 60.55,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Hy-Memory mean Claude Opus 5",
+      "value": 60.53333333333333,
+      "expected": 60.53,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Hy-Memory mean DeepSeek V4.1 Flash",
+      "value": 60.19666666666667,
+      "expected": 60.2,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Hy-Memory mean Hy3",
+      "value": 58.05833333333333,
+      "expected": 58.06,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Hy-Memory mean Qwen3.6-35B-A3B",
+      "value": 55.86666666666667,
+      "expected": 55.87,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Hy-Memory mean Hy3-A3B Base",
+      "value": 50.39333333333333,
+      "expected": 50.39,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Hy-Memory mean Qwen3-30B-A3B",
+      "value": 45.66666666666667,
+      "expected": 45.67,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "MemOS mean Hy-Memory-30B-A3B",
+      "value": 50.51166666666666,
+      "expected": 50.51,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "MemOS mean Claude Opus 5",
+      "value": 50.5,
+      "expected": 50.5,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "MemOS mean DeepSeek V4.1 Flash",
+      "value": 49.166666666666664,
+      "expected": 49.17,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "MemOS mean Hy3",
+      "value": 50.193333333333335,
+      "expected": 50.19,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "MemOS mean Qwen3.6-35B-A3B",
+      "value": 47.35666666666667,
+      "expected": 47.36,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "MemOS mean Hy3-A3B Base",
+      "value": 49.05,
+      "expected": 49.05,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "MemOS mean Qwen3-30B-A3B",
+      "value": 45.43833333333333,
+      "expected": 45.44,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "EverMemOS mean Hy-Memory-30B-A3B",
+      "value": 56.89333333333333,
+      "expected": 56.89,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "EverMemOS mean Claude Opus 5",
+      "value": 54.035,
+      "expected": 54.04,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "EverMemOS mean DeepSeek V4.1 Flash",
+      "value": 55.471666666666664,
+      "expected": 55.47,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "EverMemOS mean Hy3",
+      "value": 52.29666666666667,
+      "expected": 52.3,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "EverMemOS mean Qwen3.6-35B-A3B",
+      "value": 50.75,
+      "expected": 50.75,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "EverMemOS mean Hy3-A3B Base",
+      "value": 50.97833333333333,
+      "expected": 50.98,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "EverMemOS mean Qwen3-30B-A3B",
+      "value": 46.57333333333333,
+      "expected": 46.57,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Macro Hy-Memory-30B-A3B",
+      "value": 55.4925,
+      "expected": 55.49,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Macro Claude Opus 5",
+      "value": 54.625,
+      "expected": 54.62,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Macro DeepSeek V4.1 Flash",
+      "value": 53.6425,
+      "expected": 53.64,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Macro Hy3",
+      "value": 51.635,
+      "expected": 51.63,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Macro Qwen3.6-35B-A3B",
+      "value": 50.3725,
+      "expected": 50.37,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Macro Hy3-A3B Base",
+      "value": 47.655,
+      "expected": 47.66,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "Macro Qwen3-30B-A3B",
+      "value": 44.3725,
+      "expected": 44.37,
+      "tolerance": 0.010001
+    },
+    {
+      "name": "EverMemOS displayed gap",
+      "value": 2.8500000000000014,
+      "expected": 2.85,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "EverMemOS Travel gap",
+      "value": 10.650000000000006,
+      "expected": 10.65,
+      "tolerance": 1e-08
+    },
+    {
+      "name": "EverMemOS CMB gap",
+      "value": 13.659999999999997,
+      "expected": 13.66,
+      "tolerance": 1e-08
+    }
+  ],
+  "count": 81,
+  "benchmark_rows_verified_against_pdf": 35,
+  "details_pdf_page": 15,
+  "main_pdf_page": 11,
+  "note": "Toys are explanatory; mean tolerances reflect displayed two-decimal rounding."
+}

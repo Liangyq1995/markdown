@@ -1,0 +1,62 @@
+[
+  {
+    "file": "model-card.md",
+    "url": "https://huggingface.co/tencent/Hy-Memory-30B-A3B/raw/main/README.md",
+    "checked": "2026-12-10",
+    "sha256": "71d069f780c6f31fc551be75cba25709d8f80421a1fa1dac5b488b7d4d0648c0",
+    "bytes": 9184
+  },
+  {
+    "file": "config.json",
+    "url": "https://huggingface.co/tencent/Hy-Memory-30B-A3B/raw/main/config.json",
+    "checked": "2026-12-10",
+    "sha256": "3d549a8cfc66128f761c8d6108bd2bcdbb8e57555f2d1b259544a5902511b04a",
+    "bytes": 1953
+  },
+  {
+    "file": "repository.md",
+    "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy-Memory/main/README.md",
+    "checked": "2026-12-10",
+    "sha256": "6b43788f64a203e149a80579b95d870ff98025ca231b83097a7ebe02ca7f5c6a",
+    "bytes": 18612
+  },
+  {
+    "file": "repo-tree.json",
+    "url": "https://api.github.com/repos/Tencent-Hunyuan/Hy-Memory/git/trees/main?recursive=1",
+    "checked": "2026-12-10",
+    "sha256": "b578baf90a78e1c3efe2563c545baaf89535229dbc768b9d4210f0ccb9efa91c",
+    "bytes": 514192
+  },
+  {
+    "file": "hy_memory__client.py",
+    "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy-Memory/d8138b501a755f662a024f7e8eb879613eabf1d3/hy_memory/client.py",
+    "revision": "d8138b501a755f662a024f7e8eb879613eabf1d3",
+    "checked": "2026-12-10",
+    "bytes": 364164,
+    "sha256": "b4a64837d95f253f5e3840736ea97cdafa3b5df510e2f7237928bffc500beb01"
+  },
+  {
+    "file": "hy_memory__config.py",
+    "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy-Memory/d8138b501a755f662a024f7e8eb879613eabf1d3/hy_memory/config.py",
+    "revision": "d8138b501a755f662a024f7e8eb879613eabf1d3",
+    "checked": "2026-12-10",
+    "bytes": 73403,
+    "sha256": "411b6ccc7014c44135ce88f78be5691e88f4ac48d94ba7516eaa992cbe310dfb"
+  },
+  {
+    "file": "hy_memory__snapshot.py",
+    "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy-Memory/d8138b501a755f662a024f7e8eb879613eabf1d3/hy_memory/snapshot.py",
+    "revision": "d8138b501a755f662a024f7e8eb879613eabf1d3",
+    "checked": "2026-12-10",
+    "bytes": 5336,
+    "sha256": "b20083598277129fb6a1b8bcc13b7e0df933513e9c2bcb6d122ad7fa286841d3"
+  },
+  {
+    "file": "hy_memory__agent__llm_provider.py",
+    "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy-Memory/d8138b501a755f662a024f7e8eb879613eabf1d3/hy_memory/agent/llm_provider.py",
+    "revision": "d8138b501a755f662a024f7e8eb879613eabf1d3",
+    "checked": "2026-12-10",
+    "bytes": 27814,
+    "sha256": "ed831617c777f15779049c1bede423bc2af6b222bc7bdc86a567400a2a656305"
+  }
+]

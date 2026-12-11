@@ -1,0 +1,1510 @@
+{
+  "created": "2026-12-10",
+  "entry": "开始阅读.html",
+  "reading_html_pages": 83,
+  "learning_path_pages": 76,
+  "standalone_reports": [
+    "outputs/MiniMax-M4-阅读报告.html",
+    "outputs/Qwen4-阅读报告.html",
+    "outputs/Hy-Memory-30B-A3B-阅读报告.html",
+    "outputs/jev-posttraining/V4-Flash-Jev-后训练实践指南.html"
+  ],
+  "changes_for_portability": [
+    {
+      "file": "outputs/MiniMax-M4-阅读报告.html",
+      "change": "Rebased missing primary PDF links to bundled official PDF",
+      "references": 111
+    },
+    {
+      "file": "outputs/qwen4-sources/architecture.html",
+      "change": "Generated offline article-only view; original bytes preserved as architecture.raw.html.txt"
+    },
+    {
+      "file": "outputs/qwen4-sources/hf-release.html",
+      "change": "Generated offline article-only view; original bytes preserved as hf-release.raw.html.txt"
+    }
+  ],
+  "minimax_primary_pdf": {
+    "file": "MiniMax_M4_Technical_Report.pdf",
+    "source": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/main/docs/MiniMax_M4_Technical_Report.pdf",
+    "downloaded": "2026-12-10",
+    "pages": 78,
+    "bytes": 15312019,
+    "sha256": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e"
+  },
+  "checks": {
+    "missing_local_links": 0,
+    "escaping_paths": 0,
+    "external_render_dependencies": 0
+  },
+  "excluded": [
+    "learning-path-rebuild",
+    "node_modules",
+    "generators",
+    "old versions",
+    "debug screenshots",
+    "API probe environment"
+  ],
+  "files": [
+    {
+      "path": "learning-path/arch-deepseek.html",
+      "bytes": 1411028,
+      "sha256": "9d5ff8b3025b7ff3f2d5ceedb1a3933fd33572362d8ee8a028e04ca73697c093"
+    },
+    {
+      "path": "learning-path/arch-history.html",
+      "bytes": 2496155,
+      "sha256": "c286a5d528da847d5ae8f60009630d7e69c14584f7f727a18e1ca625732bed26"
+    },
+    {
+      "path": "learning-path/arch-kimi-glm.html",
+      "bytes": 1070342,
+      "sha256": "6b81b78f70580e22f07dbad7697d35e5c6eb82c24de921ac2086462a7055bf85"
+    },
+    {
+      "path": "learning-path/arch-llama.html",
+      "bytes": 605342,
+      "sha256": "2580b0f5e66bb2c6e703c44cc9e4f035b29eb1b6d87436a77315bf917c7f3270"
+    },
+    {
+      "path": "learning-path/arch-mtp.html",
+      "bytes": 322330,
+      "sha256": "45eaae5ec471d77ec554de94ef15ff23949a7319a24c69b9f9d69e8e28955dec"
+    },
+    {
+      "path": "learning-path/arch-position.html",
+      "bytes": 557428,
+      "sha256": "67ef1463f107071cf5cebc1755eff4cb68183dbf9bb3d92186652407d4fd7380"
+    },
+    {
+      "path": "learning-path/arch-pretrain-practice.html",
+      "bytes": 1511737,
+      "sha256": "e11ae618018153f1ad7ffb151aa1960a97253c74889627ecb519eed67fbdc351"
+    },
+    {
+      "path": "learning-path/arch-qwen.html",
+      "bytes": 904932,
+      "sha256": "268f1aece3d13cb5542a78cb33cfc994971c7865b714181ea421b065ce5b5c6a"
+    },
+    {
+      "path": "learning-path/arch-recurrence.html",
+      "bytes": 600712,
+      "sha256": "2185b9404a9bc3224cda7a23d7c5ebf2e2a1fc61892cff6713611b4b891c70b4"
+    },
+    {
+      "path": "learning-path/arch-sparse.html",
+      "bytes": 1048985,
+      "sha256": "485127373d0ca2d70f29547c161621f9d036f1ca6396d57bb37eeee9754d6934"
+    },
+    {
+      "path": "learning-path/arch-state-quant.html",
+      "bytes": 722000,
+      "sha256": "41d8e553b2c46e9f267c985c3ec3bdc0fdfe5fe67637bcc55af424a7d4685876"
+    },
+    {
+      "path": "learning-path/arch-tree-ising.html",
+      "bytes": 650407,
+      "sha256": "0785c585d570a9e9562b854bda2f704e7f95ee48a22e9359e23b78a715ef2d6f"
+    },
+    {
+      "path": "learning-path/assets/app.js",
+      "bytes": 4204,
+      "sha256": "f4a0eab658c9c0895dcbc9149a2e76bb6116907b76e7d4cc2f88c5907ce852ce"
+    },
+    {
+      "path": "learning-path/assets/katex/README.md",
+      "bytes": 6503,
+      "sha256": "ef41f42d7256023faf98b789fd3d56bac3f04de84b945437b38798ea1eafd6e9"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/auto-render.js",
+      "bytes": 10529,
+      "sha256": "4cfb141d56e2c5644f5226e6b8709a3eadd39989fcec86a38c8150adb196d89b"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/auto-render.min.js",
+      "bytes": 3486,
+      "sha256": "e5372d199bcdae8b4de71d0f7ceba72a4ba12774a27c60a6f1f77d03b3228ee4"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/auto-render.mjs",
+      "bytes": 6929,
+      "sha256": "e0410e8ce6c38869bf2f703fcc3b8d192308b5f3b34264625d605d742b1309e0"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/copy-tex.js",
+      "bytes": 4469,
+      "sha256": "75d6dbee9697706dc694d9500e876a1ad392db3e8a4588213e0cc300b280eb0a"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/copy-tex.min.js",
+      "bytes": 1671,
+      "sha256": "c571c49b520cb8e9040287338286b21783e39b476660b8b56d9e1c037eeaeaff"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/copy-tex.mjs",
+      "bytes": 3715,
+      "sha256": "d3a214e3f8c2de12410df5b4de45086dc54566b1919c0078e9ae947a15964283"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/mathtex-script-type.js",
+      "bytes": 4220,
+      "sha256": "8c898971b4abe2fe9dadeb999617ea02cbeddd9a7b7d33e2c59e23dba922b380"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/mathtex-script-type.min.js",
+      "bytes": 1303,
+      "sha256": "461b30e513fe6cffb7130f6786360d37208bb6945deaee0c520fa7fe51037795"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/mathtex-script-type.mjs",
+      "bytes": 764,
+      "sha256": "b11a5fab6ffeea4ef040f93e6f491bdbfcdec8963bc5e8c2b3642f3cb7d4799a"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/mhchem.js",
+      "bytes": 78561,
+      "sha256": "b193073c57b9ba833ca09faa72013c8995eb56fd2d27d65a6814c2e75f2370ab"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/mhchem.min.js",
+      "bytes": 33706,
+      "sha256": "aaf20145c0b8ecd450ccf6eb0cebece2f77d8e6a02c30d291f28c1167b57b2df"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/mhchem.mjs",
+      "bytes": 75445,
+      "sha256": "d590d100ede9335bda7648d029db5510877205538af36b53d56cd8bac1de79c1"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/render-a11y-string.js",
+      "bytes": 24218,
+      "sha256": "f0e2259b8bb929436d0c334f32b84c40311c71e00dd1874be9c743e0480db633"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/render-a11y-string.min.js",
+      "bytes": 8634,
+      "sha256": "90a3049e599a1a850c9c34e44adec762a30abc72b793c272955c86888553fd9e"
+    },
+    {
+      "path": "learning-path/assets/katex/contrib/render-a11y-string.mjs",
+      "bytes": 20519,
+      "sha256": "34d38d2c45197666b1657ebe01f7d907510b59d741199678ea3ff586b2bac648"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_AMS-Regular.ttf",
+      "bytes": 63632,
+      "sha256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_AMS-Regular.woff",
+      "bytes": 33516,
+      "sha256": "30da91e84c893f875e252689faebdc590b2871145e8adc7f9a9d4dbd8ce0b251"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_AMS-Regular.woff2",
+      "bytes": 28076,
+      "sha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Caligraphic-Bold.ttf",
+      "bytes": 12368,
+      "sha256": "07d8e303ce4fc12b4bb54f1004170dd190a1f3db45d400fe68060df3e0897268"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Caligraphic-Bold.woff",
+      "bytes": 7716,
+      "sha256": "1ae6bd7475590e97e7f145a89e09ccde322f7a6bc0b91607b1c8b8ee28290fed"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
+      "bytes": 6912,
+      "sha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Caligraphic-Regular.ttf",
+      "bytes": 12344,
+      "sha256": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Caligraphic-Regular.woff",
+      "bytes": 7656,
+      "sha256": "3398dd02302557a793f2863f88e02d96ce10df2abffa07c8e9fa90775116e65c"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Caligraphic-Regular.woff2",
+      "bytes": 6908,
+      "sha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Fraktur-Bold.ttf",
+      "bytes": 19584,
+      "sha256": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Fraktur-Bold.woff",
+      "bytes": 13296,
+      "sha256": "9be7ceb88004ab8ad124082246fbfcca4091e36385d4ec6ed1df67375dad50fb"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Fraktur-Bold.woff2",
+      "bytes": 11348,
+      "sha256": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Fraktur-Regular.ttf",
+      "bytes": 19572,
+      "sha256": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Fraktur-Regular.woff",
+      "bytes": 13208,
+      "sha256": "5e28753be717dac97f559f49bc10be9cf3c124ddcabda6659d11cb68febc6463"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Fraktur-Regular.woff2",
+      "bytes": 11316,
+      "sha256": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-Bold.ttf",
+      "bytes": 51336,
+      "sha256": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-Bold.woff",
+      "bytes": 29912,
+      "sha256": "c76c5d696297d51b9cb1639c7da4334f0e7dec81b42b11213b5e25ef671bb822"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-Bold.woff2",
+      "bytes": 25324,
+      "sha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-BoldItalic.ttf",
+      "bytes": 32968,
+      "sha256": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-BoldItalic.woff",
+      "bytes": 19412,
+      "sha256": "a6f7ec0d846ac7ad975adb8959c37ed49b94acbc4ae436db9ce9e20287e4a64c"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-BoldItalic.woff2",
+      "bytes": 16780,
+      "sha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-Italic.ttf",
+      "bytes": 33580,
+      "sha256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-Italic.woff",
+      "bytes": 19676,
+      "sha256": "f1d6ef86f3b11a528bd5185199bd2443ecb2b0dead96d88674b5a2c12be24bdf"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-Italic.woff2",
+      "bytes": 16988,
+      "sha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-Regular.ttf",
+      "bytes": 53580,
+      "sha256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-Regular.woff",
+      "bytes": 30772,
+      "sha256": "c6368d87e8a1a3a5d337623d83d8dc4b868f242a9ad476237d6f8d1e0f168cdc"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Main-Regular.woff2",
+      "bytes": 26272,
+      "sha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Math-BoldItalic.ttf",
+      "bytes": 31196,
+      "sha256": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Math-BoldItalic.woff",
+      "bytes": 18668,
+      "sha256": "850c0af5c2238497febaf5e461d880bf458c341f42f4f330f1b1ab5698b1998e"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Math-BoldItalic.woff2",
+      "bytes": 16400,
+      "sha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Math-Italic.ttf",
+      "bytes": 31308,
+      "sha256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Math-Italic.woff",
+      "bytes": 18748,
+      "sha256": "8a8d244581371912b8f3f5a23e2437cb2a59cd9bcaebb0346e722c05737a2571"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Math-Italic.woff2",
+      "bytes": 16440,
+      "sha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_SansSerif-Bold.ttf",
+      "bytes": 24504,
+      "sha256": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_SansSerif-Bold.woff",
+      "bytes": 14408,
+      "sha256": "ece03cfd83e22c212cdef66feb8442d25a083beb988db3f1883f3f9738d750ba"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_SansSerif-Bold.woff2",
+      "bytes": 12216,
+      "sha256": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_SansSerif-Italic.ttf",
+      "bytes": 22364,
+      "sha256": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_SansSerif-Italic.woff",
+      "bytes": 14112,
+      "sha256": "91ee67500cc0129aa0ace3ac5c61ff1692102f0f31d02b69347fba35dcb75bf2"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_SansSerif-Italic.woff2",
+      "bytes": 12028,
+      "sha256": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_SansSerif-Regular.ttf",
+      "bytes": 19436,
+      "sha256": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_SansSerif-Regular.woff",
+      "bytes": 12316,
+      "sha256": "11e4dc8a6471ff6d6ee561d53d10fde8f7489e798257ff449c5d37c197435605"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_SansSerif-Regular.woff2",
+      "bytes": 10344,
+      "sha256": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Script-Regular.ttf",
+      "bytes": 16648,
+      "sha256": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Script-Regular.woff",
+      "bytes": 10588,
+      "sha256": "d96cdf2b3bdd4d64a8fd5f74a4c467f123a8a73931cd435889f08ffaf9bf947a"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Script-Regular.woff2",
+      "bytes": 9644,
+      "sha256": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size1-Regular.ttf",
+      "bytes": 12228,
+      "sha256": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size1-Regular.woff",
+      "bytes": 6496,
+      "sha256": "c943cc986384f59e86bea5fd7dc50a9c4dfe567a7c05eb40d6790720dead97c9"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size1-Regular.woff2",
+      "bytes": 5468,
+      "sha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size2-Regular.ttf",
+      "bytes": 11508,
+      "sha256": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size2-Regular.woff",
+      "bytes": 6188,
+      "sha256": "2014c523c3210bcc166648c4d4cc57f05b747df07a24277bf71c51e67dc79e3d"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size2-Regular.woff2",
+      "bytes": 5208,
+      "sha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size3-Regular.ttf",
+      "bytes": 7588,
+      "sha256": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size3-Regular.woff",
+      "bytes": 4420,
+      "sha256": "6ab6b62e9b62dae2c00dd90f791bd10950be0ecc3490d7d6045f51c2e8fe0949"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size3-Regular.woff2",
+      "bytes": 3624,
+      "sha256": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size4-Regular.ttf",
+      "bytes": 10364,
+      "sha256": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size4-Regular.woff",
+      "bytes": 5980,
+      "sha256": "99f9c6750b489c9462bf04900bd3f939df9b829339daaaaa99ef5495cdddea58"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Size4-Regular.woff2",
+      "bytes": 4928,
+      "sha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Typewriter-Regular.ttf",
+      "bytes": 27556,
+      "sha256": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Typewriter-Regular.woff",
+      "bytes": 16028,
+      "sha256": "e14fed02b1aba7ce9f5afd5844b5d0321b22351febc720e0de8b8723527609f7"
+    },
+    {
+      "path": "learning-path/assets/katex/fonts/KaTeX_Typewriter-Regular.woff2",
+      "bytes": 13568,
+      "sha256": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b"
+    },
+    {
+      "path": "learning-path/assets/katex/katex-swap.css",
+      "bytes": 33064,
+      "sha256": "ebf7a67571427ce2d6efdb0dd2e04307f42563442edbbe9f8b6333bb70bacfb4"
+    },
+    {
+      "path": "learning-path/assets/katex/katex-swap.min.css",
+      "bytes": 24773,
+      "sha256": "bb6da34e175803db5fcc5cb9eadc74c6188fca652de8d6c1d3d9aafb403e8366"
+    },
+    {
+      "path": "learning-path/assets/katex/katex.css",
+      "bytes": 33084,
+      "sha256": "042b367bf8d89aef200f567f27aba119ec4204f9594e697609951e1295362ce8"
+    },
+    {
+      "path": "learning-path/assets/katex/katex.js",
+      "bytes": 621475,
+      "sha256": "8f4f4efac9e80863b0ef9946c004928ad3bd33bbbeabcc8531c605c82a1bb545"
+    },
+    {
+      "path": "learning-path/assets/katex/katex.min.css",
+      "bytes": 24793,
+      "sha256": "00e0b094171b07f58422075f469b4feac2b2f7bce1aeec943c08da4d697f4dcf"
+    },
+    {
+      "path": "learning-path/assets/katex/katex.min.js",
+      "bytes": 273081,
+      "sha256": "fa140498b8cfc8302cbe5e7cb1bdbc1f952bc38b3fa258ede09e73edbf9a74bc"
+    },
+    {
+      "path": "learning-path/assets/katex/katex.mjs",
+      "bytes": 603305,
+      "sha256": "5f0c3749f8b28ce1a63b68de34d3950bb4aa1a9e0130865e4b09ecc9a250c8b7"
+    },
+    {
+      "path": "learning-path/assets/mermaid.min.js",
+      "bytes": 3572661,
+      "sha256": "581ed7d74bd9048d0e3a91363927d72ef22942d7722546b27f7cc29e35390eb8"
+    },
+    {
+      "path": "learning-path/assets/search-index.js",
+      "bytes": 6508466,
+      "sha256": "daa4cd6d3accb16554437da97c06b330f19b19c8a995ed615d2f7c587d7c0bd9"
+    },
+    {
+      "path": "learning-path/assets/source-images/01c963059f61698fe13b.png",
+      "bytes": 38870,
+      "sha256": "70ca7b0f35cb8222e96aa2bfe1aedc1fc6259c655b711692f0f46bbbb2ae2297"
+    },
+    {
+      "path": "learning-path/assets/source-images/0b2e60488f103ad1b16f.png",
+      "bytes": 4853166,
+      "sha256": "e11a6097adc98cfeff2f95271fafb8cb4863288c2db7da0b80463460079067f4"
+    },
+    {
+      "path": "learning-path/assets/source-images/0b38208d04aa43142815.png",
+      "bytes": 445354,
+      "sha256": "49e74d695f13cb9bfcaade1c6903c9b122afd48de235818eb82a8931318e32c1"
+    },
+    {
+      "path": "learning-path/assets/source-images/13072eb87b7049ba70bb.png",
+      "bytes": 383860,
+      "sha256": "4e8782534ed321d6e75faefb9692b076151f935062f8d9ef6ec66974843719ae"
+    },
+    {
+      "path": "learning-path/assets/source-images/15e4db5075163b44f0c0.png",
+      "bytes": 62745,
+      "sha256": "43e34f8df089b4dc48a847148ed598f836d3cf1ab07a14fb854281fb0af151c2"
+    },
+    {
+      "path": "learning-path/assets/source-images/180d65e0a9196570e279.png",
+      "bytes": 184280,
+      "sha256": "4a2eefa772d45e33f0eb58501d2de77d72a65b813e59c8983343377ff2b5f83b"
+    },
+    {
+      "path": "learning-path/assets/source-images/18eaf2a80b733d9b75bf.png",
+      "bytes": 498137,
+      "sha256": "9397d6aa29436ccc17f7f6fa41d8480b19e736c37c9d54acc97d10391907aca6"
+    },
+    {
+      "path": "learning-path/assets/source-images/19823d0b663f90583fdb.png",
+      "bytes": 326898,
+      "sha256": "1ead126f9125c2ae4a3eb3630816f3d74e09c0863ea708f4d3c048b6aec541cf"
+    },
+    {
+      "path": "learning-path/assets/source-images/1a109ece8e082fefad19.gif",
+      "bytes": 199823,
+      "sha256": "d008657c7cb53ddc900bb40d0b22457b4036ae7d9ffc6166e98cfc9acd69d84c"
+    },
+    {
+      "path": "learning-path/assets/source-images/20f1ff6ba8bc539a17d9.png",
+      "bytes": 584532,
+      "sha256": "6031048ad97ca47f61b713c44ef94bada97525bc65fb5add3eab2c67e010c15c"
+    },
+    {
+      "path": "learning-path/assets/source-images/23059ae7e3c3242c478b.svg",
+      "bytes": 75290,
+      "sha256": "c42256f3ea2fdd31be766cc7f68d179ecf6e24cf48aebe0f91154e80268801c7"
+    },
+    {
+      "path": "learning-path/assets/source-images/2857e3e4831b3e1b7b98.png",
+      "bytes": 27103,
+      "sha256": "44aa57c2792ecf7b8577e76320fc7d97dc684b9fae1f348d7ded2ee58039ed9d"
+    },
+    {
+      "path": "learning-path/assets/source-images/2a1b7652ba6cc48a1275.png",
+      "bytes": 461423,
+      "sha256": "8d1114e968bf8b0b595719994d8c65d47016204fdde90c3841f54e55535e1300"
+    },
+    {
+      "path": "learning-path/assets/source-images/2cf00e3548b5660bf9d4.png",
+      "bytes": 188949,
+      "sha256": "7a91cbf8c4b531083eacc8dffd87ee51a57ac09064f1bc665fb1939e93d4d959"
+    },
+    {
+      "path": "learning-path/assets/source-images/310596fc0e19f528c4b5.png",
+      "bytes": 42576,
+      "sha256": "e1202c3544f5819765306e7f50fe9e57d89fe3664765d9a8f761a343f75eb4b6"
+    },
+    {
+      "path": "learning-path/assets/source-images/34e80819222058397d52.png",
+      "bytes": 428232,
+      "sha256": "555046611e08a3530b8d4ec3c5c5f312b2f8d2556fba5353c8cbc58d06e8d463"
+    },
+    {
+      "path": "learning-path/assets/source-images/364a0fd3015ab3fcaca4.png",
+      "bytes": 338942,
+      "sha256": "452afea8e27b581b2718c239e350c2da1a202164289a4a1f796db217b2497b0c"
+    },
+    {
+      "path": "learning-path/assets/source-images/3ec52cd37f72dd182cee.png",
+      "bytes": 42136,
+      "sha256": "2f5dd613eec7baceb67f7c8a7daca07e15b7e15a465fa22afc1cf7ab9c1d0281"
+    },
+    {
+      "path": "learning-path/assets/source-images/40913de2ce9179768bbd.png",
+      "bytes": 34642,
+      "sha256": "200daf8ade0c7f035d883fefa9a12d6ba7cca504b1d5571774748c3c90639103"
+    },
+    {
+      "path": "learning-path/assets/source-images/43362c600ec957687789.png",
+      "bytes": 23338,
+      "sha256": "99923902cb76c3c04fc9f9ffb50d5ab32152c7daa87ffdd37c494d4e37deccaa"
+    },
+    {
+      "path": "learning-path/assets/source-images/43d4def41a6a8a189b11.png",
+      "bytes": 122997,
+      "sha256": "b86347903cd9ed8e670ce619fb10760ec2a91161baecf16387a0dac56ed20587"
+    },
+    {
+      "path": "learning-path/assets/source-images/457cd3bc047052c18add.png",
+      "bytes": 1535460,
+      "sha256": "c5d98f4c5f2dbc0e45086960366b17f6b234e30b43b30bcf3cbafaac669f84d8"
+    },
+    {
+      "path": "learning-path/assets/source-images/4d99128de4a094eaa5c3.png",
+      "bytes": 563570,
+      "sha256": "a3bc7770a8566ff09c89585f9f611aae779923ea40d825c8e72b1337fea6f297"
+    },
+    {
+      "path": "learning-path/assets/source-images/5419489d5420de00c17c.png",
+      "bytes": 576059,
+      "sha256": "312e77c7f09cf28f79976b1674a0001b1d8f8adc24c609f8c890de5283058164"
+    },
+    {
+      "path": "learning-path/assets/source-images/54dac301e95db4fdb639.png",
+      "bytes": 139506,
+      "sha256": "4dbf69f713d53d75d35bb1a23a3078b12458edac1c6e80672b538ee9388845b0"
+    },
+    {
+      "path": "learning-path/assets/source-images/5a564d9b3cf28fdd7f28.png",
+      "bytes": 93146,
+      "sha256": "d0ca5735e1988172211d9da2b65cc0abb630737494fde5be6948e22df136b9d5"
+    },
+    {
+      "path": "learning-path/assets/source-images/5ad8616c761faee31f36.png",
+      "bytes": 217081,
+      "sha256": "6ab3ee345fd49c3af6093ab4edd24d8217284bfd44303e1be8052b43dd23e5bf"
+    },
+    {
+      "path": "learning-path/assets/source-images/66755ce90125cc263f1e.png",
+      "bytes": 264224,
+      "sha256": "1f94908cbce57a4647fbf09d14fa1d9fd0f390d5b880c8ec1022308d76c446bf"
+    },
+    {
+      "path": "learning-path/assets/source-images/66faa2ec048aa0f6cabf.png",
+      "bytes": 5202518,
+      "sha256": "ae1bfa7ae24905196434c6acc0539800a51dcb0fa8b5e1bfd46fa3870d4a7c2b"
+    },
+    {
+      "path": "learning-path/assets/source-images/68415553481207855086.png",
+      "bytes": 136281,
+      "sha256": "a05253b0ea5fcdf39f231448bbdafc764fadc82b6a5eebbbf4f317344e079468"
+    },
+    {
+      "path": "learning-path/assets/source-images/69f72a88a58767a9eefd.png",
+      "bytes": 36674,
+      "sha256": "667c06aabbaf19ba69f29e53cbc75853ec0df478427bbb39b7cec0973438fa06"
+    },
+    {
+      "path": "learning-path/assets/source-images/6fa86864f71f5021750b.svg",
+      "bytes": 66362,
+      "sha256": "cbafb2b63cd6e57bd90779fcec3138d06460d8d63777e8ee2845d180e9f86ac7"
+    },
+    {
+      "path": "learning-path/assets/source-images/747fb69de6dcd40c36b6.png",
+      "bytes": 41907,
+      "sha256": "902c91e44abf70d84966415e98347bfe19814ab730d14f06b09dc839811c1e9c"
+    },
+    {
+      "path": "learning-path/assets/source-images/7726aba941acd21dd196.png",
+      "bytes": 173159,
+      "sha256": "563cb1f39e8c263215678dc82a2029f9cbe93ce75a2ac20269dee43604523c88"
+    },
+    {
+      "path": "learning-path/assets/source-images/7b1d616dab0a8609f18b.png",
+      "bytes": 136690,
+      "sha256": "a11e31accb7505e61bf29fe14a974ea8cc66733cafc95bac562cdef749b35d2c"
+    },
+    {
+      "path": "learning-path/assets/source-images/7ca77e5b5a81baabf985.png",
+      "bytes": 96971,
+      "sha256": "44df4395ecee0e3ab257f601c02f76073906a09f0cecafdf3333b238d41e5403"
+    },
+    {
+      "path": "learning-path/assets/source-images/867d10f38056e1d39d4a.png",
+      "bytes": 51522,
+      "sha256": "8ef4ac50b8ea0a5b85a865a090565cdbab752f59f43d232b11d9e714ee045a06"
+    },
+    {
+      "path": "learning-path/assets/source-images/87353f3e2d1915578c35.png",
+      "bytes": 140059,
+      "sha256": "beff7bd25991c597a56a1cba4055ca34df602e1be7a8d625805d33768716db78"
+    },
+    {
+      "path": "learning-path/assets/source-images/8af8a2324b9067868a8f.png",
+      "bytes": 441765,
+      "sha256": "93a039badc266a4a4fd539f9ac665b51f7ba4728f40098e5f838f89ae54e8147"
+    },
+    {
+      "path": "learning-path/assets/source-images/8df1871594789b8eb9ef.png",
+      "bytes": 94433,
+      "sha256": "9424793298f2f8dc65b11660616f2fad97d3f9ea02ac47911cf909ede9010a5e"
+    },
+    {
+      "path": "learning-path/assets/source-images/8f6527c6c3694c587d18.png",
+      "bytes": 280949,
+      "sha256": "612022bb99bca51226bf47fd555206f51adc093bcaf77adda761d55293965230"
+    },
+    {
+      "path": "learning-path/assets/source-images/92f9487fb8e9f97c5122.png",
+      "bytes": 750479,
+      "sha256": "56bc2de3e597d29162d53a4186f9473f096674a89c231f26989407632b43301e"
+    },
+    {
+      "path": "learning-path/assets/source-images/9d686f877fa41d8ad226.svg",
+      "bytes": 63605,
+      "sha256": "ad1ec638ad01babe1a7f333d38c6a219dd974ba17f9fbd165b1f8ba1f5830f97"
+    },
+    {
+      "path": "learning-path/assets/source-images/9f58f5472b55d74decc4.png",
+      "bytes": 4019404,
+      "sha256": "81770b687e5c32105cdd9b86b78b8d8e4eb7c14a6345d813c257493c11ba9493"
+    },
+    {
+      "path": "learning-path/assets/source-images/a35fcf6053807afa7598.png",
+      "bytes": 35719,
+      "sha256": "2618d54b3ddec7e53839e410fc46983e7f9b66398196e656ad9c5124df0f357c"
+    },
+    {
+      "path": "learning-path/assets/source-images/aa095f40b1c52ffa8568.png",
+      "bytes": 146730,
+      "sha256": "6701b2b80c69ae11e88fde948e4b9acb99abad35b059365ec04f07db7c0a672d"
+    },
+    {
+      "path": "learning-path/assets/source-images/ab10934ad50bb88c8b89.png",
+      "bytes": 25006,
+      "sha256": "49f77932b1a5083c97a5e427ba646d8ba6cd6f3eb1fd2f603f5c376bef44b352"
+    },
+    {
+      "path": "learning-path/assets/source-images/b068efdb7dbb204a4b8d.png",
+      "bytes": 441611,
+      "sha256": "ded7c519fbe0e55660257dcd44548bdd437402fd0490d32e1d44ab1f2da7a742"
+    },
+    {
+      "path": "learning-path/assets/source-images/b4edd788e8b3f07b9bf8.svg",
+      "bytes": 76874,
+      "sha256": "827143aeb57374c0f522934548432fdd119b29e10d4f45f690e0de26e0f85cb9"
+    },
+    {
+      "path": "learning-path/assets/source-images/b56eeacd975c4881227f.png",
+      "bytes": 106505,
+      "sha256": "c5509dc20ae860749be7e6f09527eb112c24b08d43d3ebd022d302609d1385c1"
+    },
+    {
+      "path": "learning-path/assets/source-images/b83e8ac8cb395a0e9c4a.png",
+      "bytes": 2516196,
+      "sha256": "435ff4941b8d76a2de5b8db4a477f52285d701cc4b34d20076bc145d25bf274a"
+    },
+    {
+      "path": "learning-path/assets/source-images/bbaae73fe5d4b5cd2cd6.png",
+      "bytes": 51481,
+      "sha256": "72f4f5545ccd5b11fbbf61dab9bedd959cfa62d52a9e1bc4c8a87b493c02e7ac"
+    },
+    {
+      "path": "learning-path/assets/source-images/c36fc285f6bde018230e.png",
+      "bytes": 673380,
+      "sha256": "c4d3af5516165ea4249df2cc1494153822d7959bc3b2676fcfb18a80efd30572"
+    },
+    {
+      "path": "learning-path/assets/source-images/c42e39a0ec854ca260b0.png",
+      "bytes": 1407522,
+      "sha256": "bd738ab7b46743ea7ff26e3d90ecde576423876b2e715d50a7665c6de0ab5c25"
+    },
+    {
+      "path": "learning-path/assets/source-images/c89af8ec1cf8fadb14cf.svg",
+      "bytes": 11560,
+      "sha256": "405f0edcc03708ee3b2d973fcb7c85930d9bef016ac0af9a5579d8672c2094dc"
+    },
+    {
+      "path": "learning-path/assets/source-images/cb3a57349895ae6ac8b9.png",
+      "bytes": 39881,
+      "sha256": "c1971c363763da0015bf61cbc32183808f13b1c400c99c67e1ed5c8d9a2758e2"
+    },
+    {
+      "path": "learning-path/assets/source-images/cf13cda3613eecb575b3.svg",
+      "bytes": 266935,
+      "sha256": "95a611c3e6329963a72a2ca39092c466b58a9120b3e2bb6d9b9891ca85871b0f"
+    },
+    {
+      "path": "learning-path/assets/source-images/d22f407241848be185b5.png",
+      "bytes": 242600,
+      "sha256": "0dcae90f1a7312dde1cc6e1a28df956c0bd9e62bf5ddef1fe896dd99198a88ba"
+    },
+    {
+      "path": "learning-path/assets/source-images/d6ba3ffa03365258e333.png",
+      "bytes": 915632,
+      "sha256": "49977bb1c2d4ab4f51a9bc1659b00d695e2d704d5f64c4cf9b855d4940cf0a43"
+    },
+    {
+      "path": "learning-path/assets/source-images/da7d0a1da5139a54c244.svg",
+      "bytes": 149106,
+      "sha256": "2217dd8b0b4d4df97d6a9753be58819db5775be9c492b33c880c6772dc146a29"
+    },
+    {
+      "path": "learning-path/assets/source-images/de51d5f92488e09b2e23.png",
+      "bytes": 433884,
+      "sha256": "43051023307a6a614f727465f47727d4e89b3fdba15cbfbac0163a2b78a47ac0"
+    },
+    {
+      "path": "learning-path/assets/source-images/de60c63ae27ce256ccb7.png",
+      "bytes": 124210,
+      "sha256": "fc20f8648b39bc1a8e1aaced1d26289b1fbcceb29c01abf218d725417ba7434a"
+    },
+    {
+      "path": "learning-path/assets/source-images/def355b68b54638d71e7.png",
+      "bytes": 119139,
+      "sha256": "9fbfd2b23170f03417b1c0b60d229aa4466d86f43495de8ee880fe57cefff1a4"
+    },
+    {
+      "path": "learning-path/assets/source-images/e38c72ac2eb95230827e.png",
+      "bytes": 180026,
+      "sha256": "60006889f3dfe443f52a52ae4ee44e39ec327b8a661b34f5aa6083b7fb9432d1"
+    },
+    {
+      "path": "learning-path/assets/source-images/e6dc434ebde9d03b6771.svg",
+      "bytes": 75290,
+      "sha256": "e50577edbb411a5fadc32b200ebbaed43a5808732d66736a2496a9e3bf50dffe"
+    },
+    {
+      "path": "learning-path/assets/source-images/e78e0ba4b34cda911aa0.png",
+      "bytes": 839600,
+      "sha256": "539eea17e65fab2aeedf0afd2c3ac583e85a76b30bf3b377b31c39c1d97d33bb"
+    },
+    {
+      "path": "learning-path/assets/source-images/e84b2b19e590ea2bf365.png",
+      "bytes": 820263,
+      "sha256": "ba8f87dca98985415ddd49288d76e3982c9ad5f8bfe61c0db9944a6b7948fea0"
+    },
+    {
+      "path": "learning-path/assets/source-images/e9efff078cc2522f5db9.svg",
+      "bytes": 123564,
+      "sha256": "bb1936ed53151f305317d7eeee48c8adfd04fc5bcee4c03406a897b4fe304e6a"
+    },
+    {
+      "path": "learning-path/assets/source-images/ea3831d82b483995f8de.png",
+      "bytes": 128389,
+      "sha256": "4b79b6d821f171e54c55a5dc37fbacafcb010bdc482ecd0ae8bf87acecc48260"
+    },
+    {
+      "path": "learning-path/assets/source-images/eba46b186e450a896d17.png",
+      "bytes": 229305,
+      "sha256": "3875b1699a2233c1c32c55c83f7cfcd90f1c6438ae6e1a74e5441f1fe2bf43ca"
+    },
+    {
+      "path": "learning-path/assets/source-images/ef06d0e44b76bb8a3fef.png",
+      "bytes": 383789,
+      "sha256": "5252fcd1d53d6ae1a9f5e73b210b3be9b6a4accc5dac41ed72422e46225c3cfc"
+    },
+    {
+      "path": "learning-path/assets/source-images/f63895c8c6c047926f5f.png",
+      "bytes": 531125,
+      "sha256": "1c99aa66770682fbabd30481431b0a73e2e677c4444393001e01d49e6856d29c"
+    },
+    {
+      "path": "learning-path/assets/source-images/f8911736be1e3d95be93.png",
+      "bytes": 1331106,
+      "sha256": "27780b52f9d838d8f747299859b74c09a283657cc4e0924d131b5b3146a7033f"
+    },
+    {
+      "path": "learning-path/assets/source-images/fcbd2c04e209464150d6.png",
+      "bytes": 202390,
+      "sha256": "513a154ba0082e4e02d36e69134c7349c7b2ff85a3820237140a9d197830988b"
+    },
+    {
+      "path": "learning-path/assets/source-images/feaad52a803d77f9d89b.png",
+      "bytes": 139161,
+      "sha256": "6e4be36090f1859fbcafc4650810cba5e8fe9d523a020a50ca39e05518d0e627"
+    },
+    {
+      "path": "learning-path/assets/source-images/fff1f048933d3be5a21a.png",
+      "bytes": 994742,
+      "sha256": "6806df9ba39bf4304803225338b6518e0e605c23e9fb3c8c497e0539eb148476"
+    },
+    {
+      "path": "learning-path/assets/source-images/reconstructed-accept-reject.svg",
+      "bytes": 40296,
+      "sha256": "9fc49ca87a7c9be5575ca4c9fa75ad4c251941e4a7d6a32bd11f8ed3bb46eab7"
+    },
+    {
+      "path": "learning-path/assets/source-images/reconstructed-gibbs.svg",
+      "bytes": 73629,
+      "sha256": "0dfda329778e566d2f0b2401f0a835e9160c41d2a6f8467d67dad8d7b05fed2a"
+    },
+    {
+      "path": "learning-path/assets/source-images/reconstructed-metropolis-hastings.svg",
+      "bytes": 69603,
+      "sha256": "7d57ba904d438344c6974e8f5c797a4f79142f57889ea414bb182062783ac7e5"
+    },
+    {
+      "path": "learning-path/assets/style.css",
+      "bytes": 21040,
+      "sha256": "a45441fc2b1d14c276585f7706a88d001bb6eb1857e5beed66327a02174351ad"
+    },
+    {
+      "path": "learning-path/ch01.html",
+      "bytes": 721407,
+      "sha256": "31c97c2bc1aeea283631d0ac6d02c6c79ffe96395acbf06a43b2336dffe5f384"
+    },
+    {
+      "path": "learning-path/ch02.html",
+      "bytes": 1932208,
+      "sha256": "84d5edf1e39dd331aa3251e926bb483b0da1b9e4ffef0fba4aab510d41d5d38e"
+    },
+    {
+      "path": "learning-path/ch03.html",
+      "bytes": 1545682,
+      "sha256": "fdcdc686d1e021eaef4c511b0fd6c8d85dcf95ba7d883bd9fc148bc4c558e510"
+    },
+    {
+      "path": "learning-path/ch04.html",
+      "bytes": 3655429,
+      "sha256": "c0092053564cde03300c9644495dd027b878bc60944b6632444667b78d398762"
+    },
+    {
+      "path": "learning-path/ch05.html",
+      "bytes": 390189,
+      "sha256": "a2b51685e5c0b3098fb82b19fd8e0438b83dce5a7853fa54a6953e65f44dcf6f"
+    },
+    {
+      "path": "learning-path/ch06.html",
+      "bytes": 829825,
+      "sha256": "89bcf6577d29878e4e9b194a84e68135b88724ad7917ac451c7d662c90f677a6"
+    },
+    {
+      "path": "learning-path/ch07.html",
+      "bytes": 3065436,
+      "sha256": "e71f114d7c2c25395fb98a36e15dec2866c7c5935bf3da03d6375818b10e89ca"
+    },
+    {
+      "path": "learning-path/ch08.html",
+      "bytes": 977920,
+      "sha256": "2090f0148a81727678eb243e5bd2af61fb3e01484d17c446ced578ff9ecafca7"
+    },
+    {
+      "path": "learning-path/ch09.html",
+      "bytes": 1333250,
+      "sha256": "23a5d564eca6cf8178184a180c04b6d9d0795c568bd2aca4869f66d262f108e3"
+    },
+    {
+      "path": "learning-path/ch10.html",
+      "bytes": 1727364,
+      "sha256": "fdf97ba9629aeb4f90df371572a8fe81ad48a7e0b01b0fbf9222417ac1727db3"
+    },
+    {
+      "path": "learning-path/ch11.html",
+      "bytes": 2693511,
+      "sha256": "a35f81aeff70c3d08b6de0fee85c213f76289088572d72c9a12ed5e88e2a437e"
+    },
+    {
+      "path": "learning-path/ch12.html",
+      "bytes": 3155651,
+      "sha256": "8ea91f6527c0bc1f01e032377626b2ca6ba2e297785091aa7c0765bb6dafc04d"
+    },
+    {
+      "path": "learning-path/ext-applications.html",
+      "bytes": 1231342,
+      "sha256": "277de20c8940a35405593998a871442a18c4e0a8086bdcc517797c9d3d7e4e25"
+    },
+    {
+      "path": "learning-path/ext-classical-learning.html",
+      "bytes": 1500403,
+      "sha256": "88fad822a47a47bbc48f2ffc524c4d5e0823aa88494e3f3fed649df47aa33905"
+    },
+    {
+      "path": "learning-path/ext-data.html",
+      "bytes": 1762397,
+      "sha256": "c16c18abc5cd8424d1245b6b35824b8382aac09d432dacb65bdaa5c434f5bae2"
+    },
+    {
+      "path": "learning-path/ext-decisions.html",
+      "bytes": 1951755,
+      "sha256": "71417e0111399cb655e253f6c500341555163d99c3189f17d8f9427ed0b2add4"
+    },
+    {
+      "path": "learning-path/ext-generative.html",
+      "bytes": 1693557,
+      "sha256": "2d8b0d52a3eaae4c3905d4ea4338f2897070caf324f02bb92cb5f5a1816e6b4b"
+    },
+    {
+      "path": "learning-path/ext-graphs.html",
+      "bytes": 1003819,
+      "sha256": "1157814067cd19eab89c68ea71459b1f895550037e0046a3ee966b9e2a8f7e86"
+    },
+    {
+      "path": "learning-path/ext-latent-models.html",
+      "bytes": 1054085,
+      "sha256": "a607d243a9423e7a264e076168ddc1c039b1e8f96dca3afa15d1f2854e0d0769"
+    },
+    {
+      "path": "learning-path/ext-math.html",
+      "bytes": 801578,
+      "sha256": "ed1f675d8c7c00a3a0fc3070c4d0a9da0fb1ebf9ceb49686313cc1f8c4163ba9"
+    },
+    {
+      "path": "learning-path/ext-meta.html",
+      "bytes": 839757,
+      "sha256": "c375975ce13b4c46d24c20e15de26e9916c06b178e43fb2506b83770daab5d50"
+    },
+    {
+      "path": "learning-path/ext-optimization.html",
+      "bytes": 1050712,
+      "sha256": "60025f3efcee7e9311ed6b6b0845f402e387ff0cc4efd3e7bfafb3b74d97fcb1"
+    },
+    {
+      "path": "learning-path/ext-representations.html",
+      "bytes": 639361,
+      "sha256": "9b4483c305710c04911cb2d45abe4c9333a130be67f8826be304fdc1c616d7d9"
+    },
+    {
+      "path": "learning-path/ext-robotics.html",
+      "bytes": 3279963,
+      "sha256": "d2f604fc37f758fead418b38312ba300438fd6ee5ea2a1b385c67a935e53a33d"
+    },
+    {
+      "path": "learning-path/ext-sequence-models.html",
+      "bytes": 803097,
+      "sha256": "f08c2f2f628554b890177f8bea3ae3645e34880dafe413040881889e640d83e0"
+    },
+    {
+      "path": "learning-path/ext-speech.html",
+      "bytes": 1428568,
+      "sha256": "67e013aa43c4d45c84ecce83d9d8df60cb46b085abd5512db139617f3a5fbf9c"
+    },
+    {
+      "path": "learning-path/ext-statistics.html",
+      "bytes": 456612,
+      "sha256": "bab25620ad0459612842fd9a99f6b4bef0d69fe0699281e4faa6925b75483865"
+    },
+    {
+      "path": "learning-path/ext-video.html",
+      "bytes": 4944490,
+      "sha256": "919f13ea1803e44e119684c855fc4686d54a92e15c075660fb0b9770124c15fe"
+    },
+    {
+      "path": "learning-path/ext-vision.html",
+      "bytes": 2403546,
+      "sha256": "b0e5d0ebf4c4f6d19b798289081715b43af1214ac18bafbefab2c91aa1c9f1d2"
+    },
+    {
+      "path": "learning-path/ext-world-models.html",
+      "bytes": 6522310,
+      "sha256": "7f9f6743ff86765a23ce16cb9abe9ea1d975aa5f840c53de0bdb0ed1190e7bd9"
+    },
+    {
+      "path": "learning-path/ext-world-representation.html",
+      "bytes": 2594374,
+      "sha256": "d5ca84c90e14e46a8eddeb250fb3d2f279117ef46ce70ca7c54dff5de272d850"
+    },
+    {
+      "path": "learning-path/index.html",
+      "bytes": 9085,
+      "sha256": "fc873147333141a8c34f417483b4440b811142744e96509ea08e754ad732e14c"
+    },
+    {
+      "path": "learning-path/library.html",
+      "bytes": 17790,
+      "sha256": "24f7a5f880725f3992ea59cf1e78bd0aa22153ad0108678ed670ef982f3cec4a"
+    },
+    {
+      "path": "learning-path/source-map.html",
+      "bytes": 52249,
+      "sha256": "84c56ce8880ed15375053aa6820fead5351c3339745d1f7d9627ac3ab447ed0d"
+    },
+    {
+      "path": "learning-path/source-map.json",
+      "bytes": 137379,
+      "sha256": "769a2ded4345c0976df5b7468d36edebf70674c0f1f9915a003861a87d902867"
+    },
+    {
+      "path": "learning-path/sys-agent-deep-report.html",
+      "bytes": 125614,
+      "sha256": "50d3218c6d65ea0cb720cf4db13d7c7b30ce373cc517cfce7122a79b36705d88"
+    },
+    {
+      "path": "learning-path/sys-benchmark.html",
+      "bytes": 1569661,
+      "sha256": "fa9c7487c746ff59efe16a3e72cc664c8f142096dfb0fa2ee68330ac87160819"
+    },
+    {
+      "path": "learning-path/sys-blackbox-rl.html",
+      "bytes": 1118714,
+      "sha256": "ff2e5caec5e262a4afd909279c0b347957f409624a94db8df6aa9f582d920af3"
+    },
+    {
+      "path": "learning-path/sys-environment-data.html",
+      "bytes": 1799495,
+      "sha256": "97a2f2253c46e2331502c97d2aec49b4957c194da7e8ac759f62c3b80fc5f4cc"
+    },
+    {
+      "path": "learning-path/sys-gateway.html",
+      "bytes": 886727,
+      "sha256": "521c62398edb9da09966f11d034edd14941c6fbd78cc069ffdc5948011a9c9a9"
+    },
+    {
+      "path": "learning-path/sys-harness-products.html",
+      "bytes": 1625929,
+      "sha256": "7b2390d0a3dca9aef974c64e48c17620e807dff770ef4843537dd503d344f8fb"
+    },
+    {
+      "path": "learning-path/sys-memory.html",
+      "bytes": 1153919,
+      "sha256": "bb648dd8188e133b10eef99bdc208246249c05c858d6bd37b7a64ed80b2bc371"
+    },
+    {
+      "path": "learning-path/sys-prompt-search.html",
+      "bytes": 1123467,
+      "sha256": "d80a2ea00ab27d4e45c5c59613caad9567e37636c4bbc5185735e1b781127944"
+    },
+    {
+      "path": "learning-path/sys-relevance-search.html",
+      "bytes": 775567,
+      "sha256": "91a32976f6d9d633ee3ba960e8a11aed8922b0348c5ecf6567fc2f8bef8b7248"
+    },
+    {
+      "path": "learning-path/sys-science.html",
+      "bytes": 826592,
+      "sha256": "c3b598f16c19823c46e0f2bf011130a74787e126202d9ffcc5ddcce6ee682db9"
+    },
+    {
+      "path": "learning-path/sys-self-improvement.html",
+      "bytes": 1315120,
+      "sha256": "202be5c3590a44d14fbe7a15822855785c9d10aee6bb20c1fac7393c1b594af9"
+    },
+    {
+      "path": "learning-path/sys-serving.html",
+      "bytes": 589257,
+      "sha256": "1daa915e5e9c050858159244875c2b82a697ac18d8faf1b2ddea3d3939916e79"
+    },
+    {
+      "path": "learning-path/sys-skills.html",
+      "bytes": 268951,
+      "sha256": "c4ef9b12ddc248bddc060ca26eaa06d396a2fe6a3daa4e99b989af3bbc4681d7"
+    },
+    {
+      "path": "learning-path/sys-tool-server.html",
+      "bytes": 114362,
+      "sha256": "f28026b74b000904348df8a14714879a4780163e8efecf7cccf64f3ae3b6ef1b"
+    },
+    {
+      "path": "learning-path/sys-trace.html",
+      "bytes": 865697,
+      "sha256": "807e04ce95c805430581bbff4b1df36b436ff5ed87c47e319e401a3658643beb"
+    },
+    {
+      "path": "learning-path/sys-trajectory-rewrite.html",
+      "bytes": 147396,
+      "sha256": "427f1e324639dc6dfd04fd5486ce070c5cb4d1d3b8825acb3fca4a8cc1eefb2d"
+    },
+    {
+      "path": "learning-path/sys-video-state.html",
+      "bytes": 2295398,
+      "sha256": "f245d8f97728e77b3f37dcd5a0a5e98b30cef318ae895dd4102c6699d959889d"
+    },
+    {
+      "path": "learning-path/train-data-peft.html",
+      "bytes": 900680,
+      "sha256": "91519f5368a2611db8ee4e523aa7988bf0bde37555026342988e4b671e552537"
+    },
+    {
+      "path": "learning-path/train-distillation.html",
+      "bytes": 1428698,
+      "sha256": "a70316aaef208f3857523fda9141283f5d31f0a340b4f0f2ff1f042926b610e6"
+    },
+    {
+      "path": "learning-path/train-exploration-imitation.html",
+      "bytes": 2016433,
+      "sha256": "2a51e97469493626283849216d3bb49bd5e8450400ad216acb984cdea36de808"
+    },
+    {
+      "path": "learning-path/train-moe-route.html",
+      "bytes": 483501,
+      "sha256": "88710c282f82a849275146e5b1b3caad9205c3b1bb4f8646f88a21ef19456118"
+    },
+    {
+      "path": "learning-path/train-multi-teacher.html",
+      "bytes": 2017118,
+      "sha256": "0f11ff138b4f3caa4847d61d1ee65964b601891fe92f552af7b089afab1de87c"
+    },
+    {
+      "path": "learning-path/train-offline-multiagent.html",
+      "bytes": 774236,
+      "sha256": "17fd480fb10da625717fee70f25a65d5fb6d51dd61b681ea615a8baeffb97507"
+    },
+    {
+      "path": "learning-path/train-policy-trust.html",
+      "bytes": 2901286,
+      "sha256": "2e460d36de0cdea658038b861ee560d81623929047374b620eb19ebb0d4f12e0"
+    },
+    {
+      "path": "learning-path/train-reward-evidence.html",
+      "bytes": 1233886,
+      "sha256": "616c442aa945bd3a2ec479dba2d6255799b250e8bf103177d4bf4db4942a7e94"
+    },
+    {
+      "path": "learning-path/train-rl-foundations.html",
+      "bytes": 4569202,
+      "sha256": "4aa2b0a5ce9744b1f348e388f20140b2ac0a0bd61c0c53fc99a52eaa746aa4f4"
+    },
+    {
+      "path": "learning-path/train-stale-policy.html",
+      "bytes": 702571,
+      "sha256": "3d0b2c12c36084467e4f90dad2fe98bf1f957417fa66b8d6d79600aa5093f21a"
+    },
+    {
+      "path": "learning-path/train-systems.html",
+      "bytes": 1235910,
+      "sha256": "9ca20b878c4efca102da6504dbc3a23667b997a70944053aa00aa34f033fbb6a"
+    },
+    {
+      "path": "learning-path/train-trajectory.html",
+      "bytes": 1499065,
+      "sha256": "ee6872d6b39757acd892064b3c538d074457fdf2291a941b190dc1df2ea41874"
+    },
+    {
+      "path": "learning-path/train-value-control.html",
+      "bytes": 1354268,
+      "sha256": "54fd20fec6ca5319bb03f488bdb04a09de9288204f5b842227e7cd1463ab2c48"
+    },
+    {
+      "path": "outputs/Hy-Memory-30B-A3B-阅读报告.html",
+      "bytes": 915784,
+      "sha256": "3a92205744bcd3b8ea7f46fda6ea29be6bacba0cd602bc51f3a46aee8c7c417f"
+    },
+    {
+      "path": "outputs/MiniMax-M4-阅读报告.html",
+      "bytes": 1245145,
+      "sha256": "680c969ee178556302a46f2ffabe628a11253b392d7b09ecb76c0d7c5dc91f18"
+    },
+    {
+      "path": "outputs/MiniMax-M4-阅读报告.pdf",
+      "bytes": 3468536,
+      "sha256": "a544d07e6551a312d8be2bd6abb5d67466660c466a0618c5c11c7a4c6040ed76"
+    },
+    {
+      "path": "outputs/Qwen4-阅读报告.html",
+      "bytes": 2366777,
+      "sha256": "bbd730be918c59b6cd57a56a37aabd346101816d7f25940d18af945df8bc6ac9"
+    },
+    {
+      "path": "outputs/hy-memory-sources/Hy-Memory-30B-A3B.pdf",
+      "bytes": 732800,
+      "sha256": "ccb3b8c00f8544b0ce371b261969e73a6ba5cc4c9a68424ac417ce496e4a6d23"
+    },
+    {
+      "path": "outputs/hy-memory-sources/benchmarks.json",
+      "bytes": 6215,
+      "sha256": "a9f1c664d05a093ccbe3cdbce0552e30b415c281685024f9f60541fd2685fe6b"
+    },
+    {
+      "path": "outputs/hy-memory-sources/config.json",
+      "bytes": 1953,
+      "sha256": "3d549a8cfc66128f761c8d6108bd2bcdbb8e57555f2d1b259544a5902511b04a"
+    },
+    {
+      "path": "outputs/hy-memory-sources/hy_memory__agent__llm_provider.py",
+      "bytes": 27814,
+      "sha256": "ed831617c777f15779049c1bede423bc2af6b222bc7bdc86a567400a2a656305"
+    },
+    {
+      "path": "outputs/hy-memory-sources/hy_memory__client.py",
+      "bytes": 364164,
+      "sha256": "b4a64837d95f253f5e3840736ea97cdafa3b5df510e2f7237928bffc500beb01"
+    },
+    {
+      "path": "outputs/hy-memory-sources/hy_memory__config.py",
+      "bytes": 73403,
+      "sha256": "411b6ccc7014c44135ce88f78be5691e88f4ac48d94ba7516eaa992cbe310dfb"
+    },
+    {
+      "path": "outputs/hy-memory-sources/hy_memory__snapshot.py",
+      "bytes": 5336,
+      "sha256": "b20083598277129fb6a1b8bcc13b7e0df933513e9c2bcb6d122ad7fa286841d3"
+    },
+    {
+      "path": "outputs/hy-memory-sources/model-card.md",
+      "bytes": 9184,
+      "sha256": "71d069f780c6f31fc551be75cba25709d8f80421a1fa1dac5b488b7d4d0648c0"
+    },
+    {
+      "path": "outputs/hy-memory-sources/numerical-checks.json",
+      "bytes": 10872,
+      "sha256": "5ba6612c9ca3548adfde9a8f46154622a70b3f4e92c94f31d3ee16e09c870238"
+    },
+    {
+      "path": "outputs/hy-memory-sources/online-sources.json",
+      "bytes": 2533,
+      "sha256": "f8c9f045b09cdf7a7edc2569eaece970bb77428a2846cef765cac8758afaca83"
+    },
+    {
+      "path": "outputs/hy-memory-sources/paper-text.txt",
+      "bytes": 50616,
+      "sha256": "e8fe58c9ee0285874e3d94fa45bf55019265a1993bc71c23be2b4b1100f0d90d"
+    },
+    {
+      "path": "outputs/hy-memory-sources/repo-tree.json",
+      "bytes": 514192,
+      "sha256": "b578baf90a78e1c3efe2563c545baaf89535229dbc768b9d4210f0ccb9efa91c"
+    },
+    {
+      "path": "outputs/hy-memory-sources/repository.md",
+      "bytes": 18612,
+      "sha256": "6b43788f64a203e149a80579b95d870ff98025ca231b83097a7ebe02ca7f5c6a"
+    },
+    {
+      "path": "outputs/hy-memory-sources/source-manifest.json",
+      "bytes": 630,
+      "sha256": "329818ee254a44bb2fc15c098ec2213f64da8e4ec5b24dc35b21fd51bd44de93"
+    },
+    {
+      "path": "outputs/hy-memory-sources/verification.json",
+      "bytes": 1248,
+      "sha256": "82fcaa0073584080fcc93f47f5ecf70265d72f2077ac818ff7121d58a3b29e44"
+    },
+    {
+      "path": "outputs/jev-posttraining/V4-Flash-Jev-后训练实践指南.html",
+      "bytes": 124394,
+      "sha256": "c810a0c4537d3d55c8c22aefc44a5ad928a7b32d8028a9e69595ae35398f936d"
+    },
+    {
+      "path": "outputs/jev-posttraining/convert_to_sft.py",
+      "bytes": 4712,
+      "sha256": "eb223010a165303a69a44ff658ca2a21ea9e1b3863881d9518e1a416bef5735e"
+    },
+    {
+      "path": "outputs/jev-posttraining/evidence/suite_deepseek-v4-flash.json",
+      "bytes": 32797,
+      "sha256": "f77cb3a41a70888969439c14e55a5c462da4a6131ff60dabaf29b8be4f61ea3b"
+    },
+    {
+      "path": "outputs/jev-posttraining/evidence/summary.json",
+      "bytes": 388,
+      "sha256": "a27273010b1cacad378487444b40056181cc79e692485076829103b9a4bca241"
+    },
+    {
+      "path": "outputs/jev-posttraining/examples/decision_source.jsonl",
+      "bytes": 1519,
+      "sha256": "7ce5018c06dd754fb576d8b54d4b6bdab832892ed7c4c8ed45ba976ba3e61d82"
+    },
+    {
+      "path": "outputs/jev-posttraining/examples/rl_prompt.json",
+      "bytes": 1043,
+      "sha256": "751ca9d53da89d9e6bde798210c6043db8ddd4b2b4cfa782949c5ca7575e1cd0"
+    },
+    {
+      "path": "outputs/jev-posttraining/examples/sft_messages.jsonl",
+      "bytes": 1887,
+      "sha256": "39577325fbfde829dc0c03797a612f01ea3cc2a6786c3487552dfe8bf04ecdec"
+    },
+    {
+      "path": "outputs/jev-posttraining/examples/sft_metadata.jsonl",
+      "bytes": 502,
+      "sha256": "272e60d8e44ebf80e924b5745ddc2c03dcafa8397579c54b67c6db455e19550f"
+    },
+    {
+      "path": "outputs/minimax-m4-source/MiniMax_M4_Technical_Report.pdf",
+      "bytes": 15312019,
+      "sha256": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e"
+    },
+    {
+      "path": "outputs/qwen4-sources/README-tokenizer.md",
+      "bytes": 7431,
+      "sha256": "2470b1f6cfb53ba6315270c97cf290e8cd5458a491cc5cd5a47c64709428df75"
+    },
+    {
+      "path": "outputs/qwen4-sources/architecture.html",
+      "bytes": 465961,
+      "sha256": "4add577bea73a9075acab70b0c0a624c656b767df9bdffcbdbdca420e4b016cc"
+    },
+    {
+      "path": "outputs/qwen4-sources/architecture.raw.html.txt",
+      "bytes": 521298,
+      "sha256": "c5d6496f8fa06942cd1e02aa80678977533013530e9c1805403f67ecf7c967c7"
+    },
+    {
+      "path": "outputs/qwen4-sources/benchmarks.json",
+      "bytes": 1762,
+      "sha256": "491a7d9964f76618d4624c4958a56877d28606afe23fef5aa3a03ec93f950e2f"
+    },
+    {
+      "path": "outputs/qwen4-sources/config.json",
+      "bytes": 3831,
+      "sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba"
+    },
+    {
+      "path": "outputs/qwen4-sources/configuration_qwen4_moe.py",
+      "bytes": 16872,
+      "sha256": "5d714f2a1eed524da9b0d74daf425641733fb5028efb2868760b60660fd7334a"
+    },
+    {
+      "path": "outputs/qwen4-sources/encoding_qwen4.py",
+      "bytes": 32745,
+      "sha256": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7"
+    },
+    {
+      "path": "outputs/qwen4-sources/hf-release.html",
+      "bytes": 89736,
+      "sha256": "ee8ddc1d3667fb5273c30b6119526fcd0aa6db2f94d10524f7d6e3d1f1568e3f"
+    },
+    {
+      "path": "outputs/qwen4-sources/hf-release.raw.html.txt",
+      "bytes": 311523,
+      "sha256": "c460d425f151b10a8512bb7b5cc4243d120d7f600baa3861234e14134ded399b"
+    },
+    {
+      "path": "outputs/qwen4-sources/hub-model.json",
+      "bytes": 4790,
+      "sha256": "3f65cb567d9687a55b8e48ec50371c6a0c64c3a6220bfb7f0c76ae51e0acbdb5"
+    },
+    {
+      "path": "outputs/qwen4-sources/model-card.md",
+      "bytes": 16181,
+      "sha256": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42"
+    },
+    {
+      "path": "outputs/qwen4-sources/modeling_qwen4_exp.py",
+      "bytes": 129282,
+      "sha256": "9ed655aaff545e7d0d42587c5824ab595fe9864cca94cff78a476dc42848e04b"
+    },
+    {
+      "path": "outputs/qwen4-sources/modeling_qwen4_moe.py",
+      "bytes": 128141,
+      "sha256": "6e0bac4c340c90ece8ecfceb5e7ce461266c76c5ea762546377bbf83dee0d9ce"
+    },
+    {
+      "path": "outputs/qwen4-sources/official-benchmarks.png",
+      "bytes": 1953797,
+      "sha256": "2c404443325ece895145c0bddb38be88a1fb4772a3ab94412693e2711a22c663"
+    },
+    {
+      "path": "outputs/qwen4-sources/repository.md",
+      "bytes": 11070,
+      "sha256": "92a64a835aff36c081a55401e8e6b366f1d99bf9e0544fa75b9e032d76b38763"
+    },
+    {
+      "path": "outputs/qwen4-sources/sources.json",
+      "bytes": 4221,
+      "sha256": "2f9d97199c682c7e6c51ebc7595ce6b0ed253571aca743fc5931d7ce6d3c06ef"
+    },
+    {
+      "path": "outputs/qwen4-sources/transformers-qwen4-moe.md",
+      "bytes": 1617,
+      "sha256": "f807c8b50bdce76be9423f1a5817db749cfe61d34ad4da9a7c3d986887f58339"
+    },
+    {
+      "path": "outputs/qwen4-sources/verification-deep.json",
+      "bytes": 1207,
+      "sha256": "4957d693ff4311403f2694c80e8a60480e4fea666a1c219e78d32b1ae30bf81e"
+    },
+    {
+      "path": "outputs/qwen4-sources/vllm-recipe.md",
+      "bytes": 10774,
+      "sha256": "7e63933e9e11c57e1fd04bd7fa5eec6321af2385bba9cff6d58cd95297011a7d"
+    },
+    {
+      "path": "开始阅读.html",
+      "bytes": 2235,
+      "sha256": "717fd2b5296f6d77a2e80fe8a1290450b7e708f9cb0fb430056deca4549a6bcb"
+    },
+    {
+      "path": "阅读说明.txt",
+      "bytes": 1351,
+      "sha256": "5a796777dbedc1482600d12e1ce8bf1ee92e1b10a4728abe12802f3806862336"
+    }
+  ]
+}

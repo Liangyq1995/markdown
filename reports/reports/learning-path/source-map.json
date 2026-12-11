@@ -1,0 +1,3409 @@
+[
+  {
+    "source": {
+      "id": "s001",
+      "path": "Agent-RL训练深度报告.html",
+      "title": "Agent RL 训练：深度技术报告",
+      "group": "systems",
+      "sha256": "f1ff2b2c0f156522c3e91ec0e970e2287835c6c6f722a52786082c6602d0d172",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/Agent-RL训练深度报告.html"
+    },
+    "destinations": [
+      "ch11",
+      "sys-blackbox-rl"
+    ]
+  },
+  {
+    "source": {
+      "id": "s002",
+      "path": "ClawGym-II-阅读报告.html",
+      "title": "ClawGym II 论文阅读报告",
+      "group": "systems",
+      "sha256": "da9c81ba34c4e2a4269c6212893cf03fd6324e4f669e7b6166345294aef25a5a",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/ClawGym-II-阅读报告.html"
+    },
+    "destinations": [
+      "ch11",
+      "sys-blackbox-rl"
+    ]
+  },
+  {
+    "source": {
+      "id": "s003",
+      "path": "Gateway-in-AgentRL-深度报告.html",
+      "title": "LLM Gateway 在 Agent RL 训练中的应用",
+      "group": "systems",
+      "sha256": "400a8e4488ad3030678596a15717ff273d794850926f07418930f43f9c817096",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/Gateway-in-AgentRL-深度报告.html"
+    },
+    "destinations": [
+      "ch11",
+      "sys-gateway"
+    ]
+  },
+  {
+    "source": {
+      "id": "s004",
+      "path": "IndexCache-阅读报告.html",
+      "title": "IndexCache 论文阅读报告",
+      "group": "architecture",
+      "sha256": "fcac83656145183fae6882241ae976945133826809f9abf2a8fb02fe1287c4ab",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/IndexCache-阅读报告.html"
+    },
+    "destinations": [
+      "ch02",
+      "arch-sparse"
+    ]
+  },
+  {
+    "source": {
+      "id": "s005",
+      "path": "LLM-Gateway-深度技术报告.html",
+      "title": "LLM Gateway 深度技术报告",
+      "group": "systems",
+      "sha256": "43bed56b9e60980c2f4b9e8d8d3292fcc498cabc7217b39073b16b514b10b34c",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/LLM-Gateway-深度技术报告.html"
+    },
+    "destinations": [
+      "ch08",
+      "sys-gateway"
+    ]
+  },
+  {
+    "source": {
+      "id": "s006",
+      "path": "LLM-MTP训练技术报告.html",
+      "title": "LLM 多令牌预测（MTP）训练技术报告",
+      "group": "architecture",
+      "sha256": "bbb314cdf0f8d78d1e68ee096d1dfff92991edeaeae7233ebaf670b18accf890",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/LLM-MTP训练技术报告.html"
+    },
+    "destinations": [
+      "ch03",
+      "arch-mtp"
+    ]
+  },
+  {
+    "source": {
+      "id": "s007",
+      "path": "MoE-LLM-RL训练报告.html",
+      "title": "MoE LLM 强化学习训练：经验、问题与解决方法",
+      "group": "training",
+      "sha256": "9b47f36336d6c16e80c454ba9a43aa2aa78ed1168c8d3028898ef21705132a84",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/MoE-LLM-RL训练报告.html"
+    },
+    "destinations": [
+      "train-moe-route"
+    ]
+  },
+  {
+    "source": {
+      "id": "s008",
+      "path": "RSI-递归自我改进-技术报告.html",
+      "title": "RSI（递归自我改进）技术报告",
+      "group": "systems",
+      "sha256": "6a8ac0abc32a04b01c4175c07ba0c43d25bfb7a6308ebd2d3dd6eded7f2c2780",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/RSI-递归自我改进-技术报告.html"
+    },
+    "destinations": [
+      "ch12",
+      "sys-self-improvement"
+    ]
+  },
+  {
+    "source": {
+      "id": "s009",
+      "path": "SAO-阅读报告.html",
+      "title": "SAO 论文阅读报告",
+      "group": "training",
+      "sha256": "41781dbd5cd1b5a33dbd8a937caccae4005bdc687766a6432c3a7b049891373b",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/SAO-阅读报告.html"
+    },
+    "destinations": [
+      "train-stale-policy"
+    ]
+  },
+  {
+    "source": {
+      "id": "s010",
+      "path": "agent-systems/Agent-Harness-技术解析.html",
+      "title": "Agent Harness 技术全景解析",
+      "group": "systems",
+      "sha256": "7587e1e5e9c2432935c5c6a32f7c865f7270cfd5c405d2ac4a0e97da5f599116",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/agent-systems/Agent-Harness-技术解析.html"
+    },
+    "destinations": [
+      "ch10",
+      "sys-harness-products"
+    ]
+  },
+  {
+    "source": {
+      "id": "s011",
+      "path": "agent-systems/Codex-ClaudeCode-DeepSeek-Harness-深度技术报告.html",
+      "title": "Agent Harness 工程与研究深度报告",
+      "group": "systems",
+      "sha256": "34e838188da4f8a0c3dc7867ee7224a7d8a3c381d3af69a8b59c6ca1976c5a1c",
+      "links": [
+        "https://openai.com/index/unlocking-the-codex-harness/",
+        "https://www.anthropic.com/research/managed-agents",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/README.md",
+        "https://learn.chatgpt.com/docs/app-server",
+        "https://github.com/openai/codex/blob/main/codex-rs/core/src/compact.rs",
+        "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "https://code.claude.com/docs/en/hooks",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/README.md",
+        "https://arxiv.org/abs/2608.25512",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/compaction-tool-result-pruner/README.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/compaction-basic/README.md",
+        "https://learn.chatgpt.com/docs/build-skills",
+        "https://code.claude.com/docs/en/skills",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill/README.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md",
+        "https://code.claude.com/docs/en/agent-sdk/tool-search",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.md",
+        "https://code.claude.com/docs/en/agent-sdk/custom-tools",
+        "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+        "https://www.anthropic.com/research/advanced-tool-use",
+        "https://arxiv.org/html/2611.12122v1",
+        "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "https://code.claude.com/docs/en/sub-agents",
+        "https://arxiv.org/abs/2605.24220",
+        "https://arxiv.org/html/2608.16798v1",
+        "https://arxiv.org/html/2609.32459v1",
+        "https://arxiv.org/html/2611.06254v1",
+        "https://arxiv.org/abs/2610.14224",
+        "https://arxiv.org/abs/2610.15150",
+        "https://arxiv.org/abs/2611.07372",
+        "https://github.com/deepseek-ai/deepseek-harness",
+        "https://github.com/SWE-agent/mini-swe-agent",
+        "https://opencode.ai/docs/",
+        "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "https://openai.com/index/harness-engineering/"
+      ],
+      "archived_path": "待删除-旧报告-20261126/agent-systems/Codex-ClaudeCode-DeepSeek-Harness-深度技术报告.html"
+    },
+    "destinations": [
+      "ch10",
+      "ch12",
+      "sys-harness-products"
+    ]
+  },
+  {
+    "source": {
+      "id": "s012",
+      "path": "agent-systems/LLM-Agent-RL深度解析.html",
+      "title": "LLM Agent 强化学习深度解析",
+      "group": "systems",
+      "sha256": "dc4fe8d2ba92336aa7f7d7e494998a5f3808a6c068c82607b83c91ce60e31c67",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/agent-systems/LLM-Agent-RL深度解析.html"
+    },
+    "destinations": [
+      "ch11",
+      "sys-blackbox-rl"
+    ]
+  },
+  {
+    "source": {
+      "id": "s013",
+      "path": "agent-systems/LLM-Powered-Autonomous-Agents-技术解析.html",
+      "title": "LLM 驱动的自主智能体 — 技术解析",
+      "group": "systems",
+      "sha256": "1950955ed380ffb02652104741c66a772ad02512176af98effc3014f94834391",
+      "links": [
+        "https://lilianweng.github.io/posts/2023-06-23-agent/"
+      ],
+      "archived_path": "待删除-旧报告-20261126/agent-systems/LLM-Powered-Autonomous-Agents-技术解析.html"
+    },
+    "destinations": [
+      "ch09"
+    ]
+  },
+  {
+    "source": {
+      "id": "s014",
+      "path": "agent-systems/Perplexity-Agent-Skills报告.html",
+      "title": "Perplexity Agent Skills 工程实践深度解析",
+      "group": "systems",
+      "sha256": "bc7f4bd9b75a8caa86e3df764c7113ca3acca054182c0141809c0d4a391364ab",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/agent-systems/Perplexity-Agent-Skills报告.html"
+    },
+    "destinations": [
+      "ch10",
+      "sys-skills"
+    ]
+  },
+  {
+    "source": {
+      "id": "s015",
+      "path": "agent-systems/llm-agent-进展报告.html",
+      "title": "LLM Agent 进展报告 2024–2025",
+      "group": "systems",
+      "sha256": "c9b8d4778a78df75e9853b4224a314c846a6ab50f43289e06162c939528e9dc5",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/agent-systems/llm-agent-进展报告.html"
+    },
+    "destinations": [
+      "ch09",
+      "sys-benchmark"
+    ]
+  },
+  {
+    "source": {
+      "id": "s016",
+      "path": "blog-digests/lilianweng-reports/01-强化学习基础.html",
+      "title": "强化学习基础 — Lilian Weng 博客精选",
+      "group": "training",
+      "sha256": "104bbe5a343f0223933bee2fdc1b6657f78723c6f9b7c2797a14f964562aa0fa",
+      "links": [
+        "https://lilianweng.github.io/posts/2018-02-19-rl-overview/",
+        "https://lilianweng.github.io/posts/2018-01-23-multi-armed-bandit/",
+        "https://lilianweng.github.io/posts/2018-04-08-policy-gradient/",
+        "https://lilianweng.github.io/posts/2020-01-29-curriculum-rl/",
+        "https://lilianweng.github.io/posts/2020-06-07-exploration-drl/",
+        "https://lilianweng.github.io/posts/2018-05-05-drl-implementation/",
+        "https://spinningup.openai.com/"
+      ],
+      "archived_path": "待删除-旧报告-20261126/blog-digests/lilianweng-reports/01-强化学习基础.html"
+    },
+    "destinations": [
+      "train-exploration-imitation"
+    ]
+  },
+  {
+    "source": {
+      "id": "s017",
+      "path": "blog-digests/lilianweng-reports/02-Meta学习与迁移.html",
+      "title": "Meta学习与迁移 — Lilian Weng 博客精选",
+      "group": "extensions",
+      "sha256": "4662cc66b2344ae8da80e7589de3a13f88f6628a13976cca4b63337d4bda4e9e",
+      "links": [
+        "https://lilianweng.github.io/posts/2018-11-30-meta-learning/",
+        "https://lilianweng.github.io/posts/2019-06-23-meta-rl/",
+        "https://lilianweng.github.io/posts/2019-05-05-domain-randomization/",
+        "https://lilianweng.github.io/posts/2019-09-05-evolution-strategies/"
+      ],
+      "archived_path": "待删除-旧报告-20261126/blog-digests/lilianweng-reports/02-Meta学习与迁移.html"
+    },
+    "destinations": [
+      "ext-meta"
+    ]
+  },
+  {
+    "source": {
+      "id": "s018",
+      "path": "blog-digests/lilianweng-reports/03-Transformer与LLM架构.html",
+      "title": "Transformer与LLM架构 — Lilian Weng 博客精选",
+      "group": "architecture",
+      "sha256": "e1146110378303ad8d01a06e8f1111fac1c7171738f9c35b71d831c011bb16b1",
+      "links": [
+        "https://lilianweng.github.io"
+      ],
+      "archived_path": "待删除-旧报告-20261126/blog-digests/lilianweng-reports/03-Transformer与LLM架构.html"
+    },
+    "destinations": [
+      "ch01",
+      "arch-history"
+    ]
+  },
+  {
+    "source": {
+      "id": "s019",
+      "path": "blog-digests/lilianweng-reports/04-LLM应用与对齐.html",
+      "title": "LLM应用与对齐 — Lilian Weng 博客精选",
+      "group": "systems",
+      "sha256": "928676ebe2d45aefdfd84dbda068cbd42329f07d915581c7ccc73ee3da5cb5fb",
+      "links": [
+        "https://lilianweng.github.io"
+      ],
+      "archived_path": "待删除-旧报告-20261126/blog-digests/lilianweng-reports/04-LLM应用与对齐.html"
+    },
+    "destinations": [
+      "ch09",
+      "ch10",
+      "ch11",
+      "sys-prompt-search"
+    ]
+  },
+  {
+    "source": {
+      "id": "s020",
+      "path": "blog-digests/lilianweng-reports/05-生成模型.html",
+      "title": "深度生成模型 — Lilian Weng 博客精选",
+      "group": "extensions",
+      "sha256": "3e77db98867285164fd8cfb31662ba35662142a0e6de45d661788d375e89b16f",
+      "links": [
+        "https://lilianweng.github.io/posts/2017-08-20-gan/",
+        "https://lilianweng.github.io/posts/2018-08-12-vae/",
+        "https://lilianweng.github.io/posts/2018-10-13-flow-models/",
+        "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/",
+        "https://lilianweng.github.io/posts/2024-04-12-diffusion-video/"
+      ],
+      "archived_path": "待删除-旧报告-20261126/blog-digests/lilianweng-reports/05-生成模型.html"
+    },
+    "destinations": [
+      "ext-generative"
+    ]
+  },
+  {
+    "source": {
+      "id": "s021",
+      "path": "blog-digests/lilianweng-reports/06-自监督学习与数据.html",
+      "title": "自监督学习与数据 — Lilian Weng 博客精选",
+      "group": "extensions",
+      "sha256": "472a3b8d7d51c182f8983f85b9053400f70e38284c9ba337e1c3d555b2fc7b8a",
+      "links": [
+        "https://lilianweng.github.io/posts/2019-11-10-self-supervised/",
+        "https://lilianweng.github.io/posts/2021-05-31-contrastive/",
+        "https://lilianweng.github.io/posts/2021-12-05-semi-supervised/",
+        "https://lilianweng.github.io/posts/2022-02-20-active-learning/",
+        "https://lilianweng.github.io/posts/2022-04-15-data-gen/",
+        "https://lilianweng.github.io/posts/2024-02-05-human-data-quality/",
+        "https://lilianweng.github.io/posts/2024-07-07-hallucination/"
+      ],
+      "archived_path": "待删除-旧报告-20261126/blog-digests/lilianweng-reports/06-自监督学习与数据.html"
+    },
+    "destinations": [
+      "ext-data"
+    ]
+  },
+  {
+    "source": {
+      "id": "s022",
+      "path": "blog-digests/lilianweng-reports/07-目标检测与视觉.html",
+      "title": "目标检测与视觉 — Lilian Weng 博客精选",
+      "group": "extensions",
+      "sha256": "6e6fd36f7029f501433b0eb4693d89aa0461532dc816260d3ac3d957d7c39364",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/blog-digests/lilianweng-reports/07-目标检测与视觉.html"
+    },
+    "destinations": [
+      "ext-vision"
+    ]
+  },
+  {
+    "source": {
+      "id": "s023",
+      "path": "blog-digests/lilianweng-reports/08-ML基础理论.html",
+      "title": "ML基础理论 — Lilian Weng 博客精选",
+      "group": "extensions",
+      "sha256": "1a2591fc4bdba046322a05613ce6e49d9b17d0f9a9ff33fdfe1561c01eb38f5d",
+      "links": [
+        "https://lilianweng.github.io"
+      ],
+      "archived_path": "待删除-旧报告-20261126/blog-digests/lilianweng-reports/08-ML基础理论.html"
+    },
+    "destinations": [
+      "arch-pretrain-practice",
+      "ext-applications",
+      "ext-sequence-models",
+      "ext-optimization",
+      "ext-representations"
+    ]
+  },
+  {
+    "source": {
+      "id": "s024",
+      "path": "llm-tool-server-evaluation.html",
+      "title": "LLM 工具服务器评估指南 — 使用方视角",
+      "group": "systems",
+      "sha256": "08bd7ff30b33aafd4d64e1ab750fce624258ca304983946daedf5ad8af1f6162",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llm-tool-server-evaluation.html"
+    },
+    "destinations": [
+      "ch10",
+      "sys-tool-server"
+    ]
+  },
+  {
+    "source": {
+      "id": "s025",
+      "path": "llmbook/第10章_提示学习.html",
+      "title": "第10章 提示学习 | 大语言模型",
+      "group": "systems",
+      "sha256": "850d941fe55deb8e6cde0257c2d6aface7b9bfdc28739353cb85716a48283b45",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第10章_提示学习.html"
+    },
+    "destinations": [
+      "ch09",
+      "sys-prompt-search"
+    ]
+  },
+  {
+    "source": {
+      "id": "s026",
+      "path": "llmbook/第11章_规划与Agent.html",
+      "title": "第11章 规划与智能体 | 大语言模型",
+      "group": "systems",
+      "sha256": "6cd61520c4c6a5ff20613e7e2555a4d0cc9685a6b6394518fd488ac677b73d30",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第11章_规划与Agent.html"
+    },
+    "destinations": [
+      "ch09",
+      "sys-prompt-search"
+    ]
+  },
+  {
+    "source": {
+      "id": "s027",
+      "path": "llmbook/第12章_评测.html",
+      "title": "第12章 评测 | 大语言模型",
+      "group": "systems",
+      "sha256": "7ad28e13b7cfd6337fa677941a7571671ba75e3c667ce2da4b2bac3824df271f",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第12章_评测.html"
+    },
+    "destinations": [
+      "sys-benchmark"
+    ]
+  },
+  {
+    "source": {
+      "id": "s028",
+      "path": "llmbook/第13章_应用.html",
+      "title": "第13章 应用 | 大语言模型",
+      "group": "extensions",
+      "sha256": "4556de14246f0106bdfa098df1fe22081d630a2154ac7d9c3a559b3bbc4c73fa",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第13章_应用.html"
+    },
+    "destinations": [
+      "ext-applications"
+    ]
+  },
+  {
+    "source": {
+      "id": "s029",
+      "path": "llmbook/第14章_总结与展望.html",
+      "title": "第14章 总结与展望 | 大语言模型",
+      "group": "extensions",
+      "sha256": "f39c88aa9da7e76d5bc4d08d507ad9ddd20339416cc0cfb04c6c10b9540a3404",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第14章_总结与展望.html"
+    },
+    "destinations": [
+      "ext-applications"
+    ]
+  },
+  {
+    "source": {
+      "id": "s030",
+      "path": "llmbook/第1章_概述.html",
+      "title": "第1章 概述 | 大语言模型",
+      "group": "architecture",
+      "sha256": "0cde7afa3081a6987cee8c8fb1c097a6554f615bf139bb09231b8a86b902a5c7",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第1章_概述.html"
+    },
+    "destinations": [
+      "ch01",
+      "arch-history"
+    ]
+  },
+  {
+    "source": {
+      "id": "s031",
+      "path": "llmbook/第2章_大语言模型背景.html",
+      "title": "第2章 基础介绍 | 大语言模型",
+      "group": "architecture",
+      "sha256": "f8427cb663dba66c5ab5aa1bc77536430d0136908ae46dbceb17018e76c4d389",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第2章_大语言模型背景.html"
+    },
+    "destinations": [
+      "ch03",
+      "arch-history"
+    ]
+  },
+  {
+    "source": {
+      "id": "s032",
+      "path": "llmbook/第3章_大语言模型系统.html",
+      "title": "第3章 大语言模型资源 | 大语言模型",
+      "group": "architecture",
+      "sha256": "5a8db7f5e08eceac0d75259e4e630d9ba7d5948a195d8df19b60ca419baa1273",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第3章_大语言模型系统.html"
+    },
+    "destinations": [
+      "arch-pretrain-practice"
+    ]
+  },
+  {
+    "source": {
+      "id": "s033",
+      "path": "llmbook/第4章_数据工程.html",
+      "title": "第4章 数据准备 | 大语言模型",
+      "group": "architecture",
+      "sha256": "e46f13269ecafa9d43bf5058bb20960ba42785b718dc7e432d1c75e20d7e9c4f",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第4章_数据工程.html"
+    },
+    "destinations": [
+      "ch03",
+      "arch-pretrain-practice"
+    ]
+  },
+  {
+    "source": {
+      "id": "s034",
+      "path": "llmbook/第5章_模型架构.html",
+      "title": "第5章 模型架构 | 大语言模型",
+      "group": "architecture",
+      "sha256": "71d5b5f094756de3c8355bcbba3d676a157690f1724a97e894f3054eda9d1d89",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第5章_模型架构.html"
+    },
+    "destinations": [
+      "ch01",
+      "arch-history"
+    ]
+  },
+  {
+    "source": {
+      "id": "s035",
+      "path": "llmbook/第6章_模型预训练.html",
+      "title": "第6章 模型预训练 | 大语言模型",
+      "group": "architecture",
+      "sha256": "8096a50253b0373802e4141899c271c3a6619964c5363686afca7b05708ba385",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第6章_模型预训练.html"
+    },
+    "destinations": [
+      "ch01",
+      "ch03",
+      "arch-pretrain-practice"
+    ]
+  },
+  {
+    "source": {
+      "id": "s036",
+      "path": "llmbook/第7章_指令微调.html",
+      "title": "第7章 指令微调 | 大语言模型",
+      "group": "training",
+      "sha256": "c22335a667ac2adaa961f2f4991d0d0c32f9182c390f4c94dcd16c93a8c42118",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第7章_指令微调.html"
+    },
+    "destinations": [
+      "ch05",
+      "train-data-peft"
+    ]
+  },
+  {
+    "source": {
+      "id": "s037",
+      "path": "llmbook/第8章_人类反馈强化学习.html",
+      "title": "第8章 人类对齐（RLHF） | 大语言模型",
+      "group": "training",
+      "sha256": "541d97abb62cc960e1f3ae07a43c611c0b7e97ede2254d221ed4e61958553aa6",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第8章_人类反馈强化学习.html"
+    },
+    "destinations": [
+      "ch06",
+      "train-reward-evidence"
+    ]
+  },
+  {
+    "source": {
+      "id": "s038",
+      "path": "llmbook/第9章_应用配置与推理.html",
+      "title": "第9章 解码与部署 | 大语言模型",
+      "group": "systems",
+      "sha256": "6e647d7d0882a99a84b8c713ec97d1cde41c20b25c57b8aa40c39a80522975a3",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/llmbook/第9章_应用配置与推理.html"
+    },
+    "destinations": [
+      "ch08",
+      "sys-serving"
+    ]
+  },
+  {
+    "source": {
+      "id": "s039",
+      "path": "ml-foundations/图神经网络-综合报告.html",
+      "title": "图神经网络与概率图模型综合报告",
+      "group": "extensions",
+      "sha256": "5d739735830c1bdf51085f364c38087e0d4f0f66a3df0f729edd2b27ce3ccf13",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/ml-foundations/图神经网络-综合报告.html"
+    },
+    "destinations": [
+      "ext-graphs"
+    ]
+  },
+  {
+    "source": {
+      "id": "s040",
+      "path": "ml-foundations/数学基础-学习报告.html",
+      "title": "数学基础 · 学习报告",
+      "group": "extensions",
+      "sha256": "6af00840b24cca938c477d6a6ab1e21f7dfaeb36e95f7e3ed6a971c18e52ce00",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/ml-foundations/数学基础-学习报告.html"
+    },
+    "destinations": [
+      "ext-math"
+    ]
+  },
+  {
+    "source": {
+      "id": "s041",
+      "path": "ml-foundations/深度学习-综合报告.html",
+      "title": "深度学习综合报告",
+      "group": "extensions",
+      "sha256": "5616b19e04d4cc27b1643b77c5c4a333760a21651629685c968e4788fae85445",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/ml-foundations/深度学习-综合报告.html"
+    },
+    "destinations": [
+      "ext-statistics",
+      "ext-meta",
+      "ext-generative",
+      "ext-sequence-models",
+      "ext-optimization",
+      "ext-representations",
+      "ch07"
+    ]
+  },
+  {
+    "source": {
+      "id": "s042",
+      "path": "ml-foundations/统计学习算法-综合报告.html",
+      "title": "统计学习算法综合报告",
+      "group": "extensions",
+      "sha256": "27df7a6a943b88df1792f702aedf16fdc052d7bf898bf13c659df143259dd190",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/ml-foundations/统计学习算法-综合报告.html"
+    },
+    "destinations": [
+      "ext-statistics",
+      "ext-latent-models",
+      "ext-sequence-models",
+      "ext-classical-learning"
+    ]
+  },
+  {
+    "source": {
+      "id": "s043",
+      "path": "model-reports/Claude-Code-Harness-技术解析.html",
+      "title": "Claude Code Harness 工程解析",
+      "group": "systems",
+      "sha256": "3c9f998130bd48e573ae340e4a77a7dd1b42dff1173611a5318c1b14e6aa1f96",
+      "links": [
+        "https://github.com/obra/superpowers"
+      ],
+      "archived_path": "待删除-旧报告-20261126/model-reports/Claude-Code-Harness-技术解析.html"
+    },
+    "destinations": [
+      "ch10",
+      "sys-skills",
+      "sys-harness-products"
+    ]
+  },
+  {
+    "source": {
+      "id": "s044",
+      "path": "model-reports/CosyVoice-系列-阅读报告.html",
+      "title": "CosyVoice 系列深度阅读报告",
+      "group": "extensions",
+      "sha256": "f6dc915dd94004b03a63b601128019ece5883a754a372a2ec85c8b1313fa2d2e",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/model-reports/CosyVoice-系列-阅读报告.html"
+    },
+    "destinations": [
+      "ext-speech"
+    ]
+  },
+  {
+    "source": {
+      "id": "s045",
+      "path": "model-reports/DeepSeek-V4.1-Flash-阅读报告.html",
+      "title": "DeepSeek-V4.1-Flash 阅读报告",
+      "group": "architecture",
+      "sha256": "99656a4ba0aa0876687424ebb9e23a377074834cb370ee19338df988e0deec0c",
+      "links": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+      ],
+      "archived_path": "待删除-旧报告-20261126/model-reports/DeepSeek-V4.1-Flash-阅读报告.html"
+    },
+    "destinations": [
+      "ch04",
+      "arch-deepseek"
+    ]
+  },
+  {
+    "source": {
+      "id": "s046",
+      "path": "model-reports/DeepSeek-技术详解报告.html",
+      "title": "DeepSeek 系列技术详解报告",
+      "group": "architecture",
+      "sha256": "aa989b4c154df7dd699a9ceef8b45a3f64cabd24284b2d6579c2d41d90706aff",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/model-reports/DeepSeek-技术详解报告.html"
+    },
+    "destinations": [
+      "ch04",
+      "arch-deepseek"
+    ]
+  },
+  {
+    "source": {
+      "id": "s047",
+      "path": "model-reports/GLM-系列技术详解报告.html",
+      "title": "GLM 系列技术详解报告",
+      "group": "architecture",
+      "sha256": "84f78258204c19ca37723961378116c7d90f91aa41519916a1800d6a94b499ad",
+      "links": [
+        "https://github.com/THUDM/slime"
+      ],
+      "archived_path": "待删除-旧报告-20261126/model-reports/GLM-系列技术详解报告.html"
+    },
+    "destinations": [
+      "ch04",
+      "arch-kimi-glm"
+    ]
+  },
+  {
+    "source": {
+      "id": "s048",
+      "path": "model-reports/Kimi-K3-GLM-5.3-阅读报告.html",
+      "title": "Kimi K3 与 GLM-5.3 阅读报告：开源前沿的两条路线",
+      "group": "architecture",
+      "sha256": "efd8323240344593bb23832087a4e4898da271768f4e56652d50d2adafae4195",
+      "links": [
+        "https://www.kimi.ai/blog/kimi-k3",
+        "https://z.ai/blog/glm-5.3",
+        "https://github.com/MoonshotAI/Kimi-K3",
+        "https://arxiv.org/abs/2510.26692",
+        "https://arxiv.org/html/2607.07508v1",
+        "https://z.ai/blog/glm-5.2",
+        "https://arxiv.org/html/2607.05378v1",
+        "https://blog.doubleword.ai/you-could-have-come-up-with-kimi-delta-attention",
+        "https://docs.z.ai/guides/llm/glm-5.3",
+        "https://www.together.ai/blog/kimi-k3-guide",
+        "https://www.interconnects.ai/p/glm-53-how-chinese-labs-keep-stride",
+        "https://kingy.ai/blog/glm-5-3-specs-benchmarks-api-how-to-use",
+        "https://www.firecrawl.dev/blog/kimi-k3",
+        "https://huggingface.co/blog/ResterChed/kimi-k3-model-overview-mxfp4-quantization-open-wei",
+        "https://apidog.com/blog/what-is-glm-5-3"
+      ],
+      "archived_path": "待删除-旧报告-20261126/model-reports/Kimi-K3-GLM-5.3-阅读报告.html"
+    },
+    "destinations": [
+      "ch04",
+      "arch-kimi-glm"
+    ]
+  },
+  {
+    "source": {
+      "id": "s049",
+      "path": "model-reports/Kimi-技术详解报告.html",
+      "title": "Kimi 技术详解报告",
+      "group": "architecture",
+      "sha256": "1c581ae3011890f97a04a8082a244067eca9d327e8b1805d53c0aa6c2e8eaf24",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/model-reports/Kimi-技术详解报告.html"
+    },
+    "destinations": [
+      "ch04",
+      "arch-kimi-glm"
+    ]
+  },
+  {
+    "source": {
+      "id": "s050",
+      "path": "model-reports/LLaMA-技术详解报告.html",
+      "title": "LLaMA 系列技术详解报告",
+      "group": "architecture",
+      "sha256": "00f0861c270271d7aa62d1b3444458e372602c6550fce5e7e2c2447a7790ca89",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/model-reports/LLaMA-技术详解报告.html"
+    },
+    "destinations": [
+      "ch02",
+      "ch04",
+      "arch-llama"
+    ]
+  },
+  {
+    "source": {
+      "id": "s051",
+      "path": "model-reports/Qwen-技术详解报告.html",
+      "title": "Qwen 系列技术详解报告",
+      "group": "architecture",
+      "sha256": "81a528fcd9acaf8783a2444b58e53b12722fcce4ba1527f8fab69872c3dcae10",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/model-reports/Qwen-技术详解报告.html"
+    },
+    "destinations": [
+      "ch04",
+      "arch-qwen"
+    ]
+  },
+  {
+    "source": {
+      "id": "s052",
+      "path": "model-reports/Qwen3-ASR-TTS-阅读报告.html",
+      "title": "Qwen3-ASR & Qwen3-TTS 深度阅读报告",
+      "group": "extensions",
+      "sha256": "f9ec60b64e8f16b4a5b4c5d933fbcd65a7bb2cac2cb79fe0b3ea93c8fbfd507b",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/model-reports/Qwen3-ASR-TTS-阅读报告.html"
+    },
+    "destinations": [
+      "ext-speech"
+    ]
+  },
+  {
+    "source": {
+      "id": "s053",
+      "path": "model-reports/Qwen3.8-Flash-Next-阅读报告.html",
+      "title": "Qwen3.8-Flash-Next 架构设计阅读报告",
+      "group": "architecture",
+      "sha256": "8c08240169d7be33e09af7ccddf8763ffad868850e89a62e77d0fe3534390690",
+      "links": [
+        "https://github.com/QwenLM/FlashQLA"
+      ],
+      "archived_path": "待删除-旧报告-20261126/model-reports/Qwen3.8-Flash-Next-阅读报告.html"
+    },
+    "destinations": [
+      "ch04",
+      "arch-qwen"
+    ]
+  },
+  {
+    "source": {
+      "id": "s054",
+      "path": "model-reports/Transformer-架构演进报告.html",
+      "title": "Transformer 架构演进技术报告 2017–2025",
+      "group": "architecture",
+      "sha256": "c892bdbda50cf6e104b9e5c1b355cd91ca084d3c71cb199f7c6b48a748b36268",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/model-reports/Transformer-架构演进报告.html"
+    },
+    "destinations": [
+      "ch02",
+      "arch-history"
+    ]
+  },
+  {
+    "source": {
+      "id": "s055",
+      "path": "model-reports/claude-skills-deep-dive-技术解析.html",
+      "title": "Claude Agent Skills 深度解析",
+      "group": "systems",
+      "sha256": "64b86da70a6e99f41f3702990bb59fd050fd9e468ace900cde4c7d8f8e3e41f0",
+      "links": [
+        "https://leehanchung.github.io/blogs/2025/10/26/claude-skills-deep-dive/",
+        "https://www.anthropic.com/news/skills",
+        "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+        "https://docs.claude.com/en/docs/claude-code/overview",
+        "https://docs.anthropic.com/en/api/messages",
+        "https://github.com/anthropics/skills/tree/main/skill-creator"
+      ],
+      "archived_path": "待删除-旧报告-20261126/model-reports/claude-skills-deep-dive-技术解析.html"
+    },
+    "destinations": [
+      "ch10",
+      "sys-skills"
+    ]
+  },
+  {
+    "source": {
+      "id": "s056",
+      "path": "model-reports/diffusion-models-技术解析.html",
+      "title": "What are Diffusion Models? 技术解析",
+      "group": "extensions",
+      "sha256": "30d6754ca00d56ec7180c4425c371685191f8be73f5714d62f257875d786ae53",
+      "links": [
+        "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/"
+      ],
+      "archived_path": "待删除-旧报告-20261126/model-reports/diffusion-models-技术解析.html"
+    },
+    "destinations": [
+      "ext-generative"
+    ]
+  },
+  {
+    "source": {
+      "id": "s057",
+      "path": "model-reports/smol-training-playbook-技术解析.html",
+      "title": "The Smol Training Playbook 技术解析",
+      "group": "architecture",
+      "sha256": "6a9a5a6d9ef8c39681559aa8eb625fce71d32f8086ea76656bfceb28cc81291e",
+      "links": [
+        "https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook"
+      ],
+      "archived_path": "待删除-旧报告-20261126/model-reports/smol-training-playbook-技术解析.html"
+    },
+    "destinations": [
+      "ch03",
+      "arch-pretrain-practice"
+    ]
+  },
+  {
+    "source": {
+      "id": "s058",
+      "path": "model-reports/ultrascale-playbook-技术解析.html",
+      "title": "The Ultra-Scale Playbook 技术解析",
+      "group": "architecture",
+      "sha256": "ee8683fe4d2df2ac2d53559aa7d8fd1cc83881bbaec85263d76803c43d44ba74",
+      "links": [
+        "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+        "https://github.com/huggingface/nanotron"
+      ],
+      "archived_path": "待删除-旧报告-20261126/model-reports/ultrascale-playbook-技术解析.html"
+    },
+    "destinations": [
+      "ch03",
+      "arch-pretrain-practice"
+    ]
+  },
+  {
+    "source": {
+      "id": "s059",
+      "path": "model-reports/多模态模型-综合研究报告.html",
+      "title": "多模态模型综合技术研究报告",
+      "group": "extensions",
+      "sha256": "093bd58503aa99440fdbd900031711c5b8568983eba6736473eeeee25318df6e",
+      "links": [
+        "https://waymo.com/blog/2024/10/introducing-emma",
+        "https://arxiv.org/abs/2410.23262",
+        "https://arxiv.org/abs/2304.08485",
+        "https://arxiv.org/abs/2310.03744",
+        "https://arxiv.org/abs/2310.11441",
+        "https://arxiv.org/abs/2301.12597",
+        "https://arxiv.org/abs/2204.14198",
+        "https://arxiv.org/abs/2311.03079",
+        "https://arxiv.org/abs/2409.12191",
+        "https://arxiv.org/abs/2312.00784",
+        "https://arxiv.org/abs/2311.17911",
+        "https://arxiv.org/abs/2312.14565",
+        "https://arxiv.org/abs/2310.11397",
+        "https://arxiv.org/abs/2405.09818",
+        "https://arxiv.org/html/2411.17040v2",
+        "https://arxiv.org/html/2505.00284v1"
+      ],
+      "archived_path": "待删除-旧报告-20261126/model-reports/多模态模型-综合研究报告.html"
+    },
+    "destinations": [
+      "ext-vision"
+    ]
+  },
+  {
+    "source": {
+      "id": "s060",
+      "path": "paper-reading/Agent-World-阅读报告.html",
+      "title": "Agent-World 深度阅读报告",
+      "group": "systems",
+      "sha256": "d7333db3fe2ef48db069754c2e2c8214ee95012e702c099064c52a0a3bd008c9",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/Agent-World-阅读报告.html"
+    },
+    "destinations": [
+      "ch11",
+      "sys-environment-data"
+    ]
+  },
+  {
+    "source": {
+      "id": "s061",
+      "path": "paper-reading/AutoSearch-阅读报告.html",
+      "title": "AutoSearch 深度阅读报告",
+      "group": "systems",
+      "sha256": "873b873aa651cea467b2cd76f7b4400804caa1cac284bbe116e8b0532614a852",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/AutoSearch-阅读报告.html"
+    },
+    "destinations": [
+      "ch11",
+      "sys-relevance-search"
+    ]
+  },
+  {
+    "source": {
+      "id": "s062",
+      "path": "paper-reading/FIPO-阅读报告.html",
+      "title": "FIPO 深度阅读报告",
+      "group": "training",
+      "sha256": "f755398f52ddf859b9be0b25881df7606c4a19faa8b1f2baed9112f3b5ab827b",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/FIPO-阅读报告.html"
+    },
+    "destinations": [
+      "train-reward-evidence"
+    ]
+  },
+  {
+    "source": {
+      "id": "s063",
+      "path": "paper-reading/LLM推理PD分离-技术解析.html",
+      "title": "LLM 推理 PD 分离 — Prefill-Decode 解耦技术深度解析",
+      "group": "systems",
+      "sha256": "b8e669cc0e1c778087926f09e719b3b6a0d909ef30b58a4216a4586a49bcb81d",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/LLM推理PD分离-技术解析.html"
+    },
+    "destinations": [
+      "ch08",
+      "sys-serving"
+    ]
+  },
+  {
+    "source": {
+      "id": "s064",
+      "path": "paper-reading/LORE-阅读报告.html",
+      "title": "LORE 深度阅读报告",
+      "group": "systems",
+      "sha256": "88599572b247cecdfef21a4d3f3857210ee48aa1cb15a3bc8cdd90d6daf8688d",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/LORE-阅读报告.html"
+    },
+    "destinations": [
+      "sys-relevance-search"
+    ]
+  },
+  {
+    "source": {
+      "id": "s065",
+      "path": "paper-reading/LocalSearchBench-阅读报告.html",
+      "title": "LocalSearchBench 阅读报告",
+      "group": "systems",
+      "sha256": "6bb6ca805e34c23f26a591593ef84b97922d5ce8817ff90e3cd6009275994cde",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/LocalSearchBench-阅读报告.html"
+    },
+    "destinations": [
+      "sys-relevance-search",
+      "sys-benchmark"
+    ]
+  },
+  {
+    "source": {
+      "id": "s066",
+      "path": "paper-reading/Meta-Harness-阅读报告.html",
+      "title": "Meta-Harness 深度阅读报告",
+      "group": "systems",
+      "sha256": "750a2d198e5d45a2c98f3358969502e3ef2096a7aa32fd1710f1a1c47ffad885",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/Meta-Harness-阅读报告.html"
+    },
+    "destinations": [
+      "ch12",
+      "sys-self-improvement"
+    ]
+  },
+  {
+    "source": {
+      "id": "s067",
+      "path": "paper-reading/MoBA-阅读报告.html",
+      "title": "MoBA 深度阅读报告",
+      "group": "architecture",
+      "sha256": "926dc9a61f661637a806b3ac16fc59d4d187e3012f9b11054136e3cbf6c2c0ba",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/MoBA-阅读报告.html"
+    },
+    "destinations": [
+      "ch02",
+      "arch-sparse"
+    ]
+  },
+  {
+    "source": {
+      "id": "s068",
+      "path": "paper-reading/On-Policy-Distillation-综合阅读报告.html",
+      "title": "On-Policy Distillation · 综合技术报告",
+      "group": "training",
+      "sha256": "51362f64d568965569391e58bb06b9d485af0d89dfdfe2c3df036680d7732f9e",
+      "links": [
+        "https://github.com/nick7nlp/Awesome-LLM-On-Policy-Distillation",
+        "https://github.com/chrisliu298/awesome-on-policy-distillation",
+        "https://github.com/thunlp/OPD",
+        "https://thinkingmachines.ai/blog/on-policy-distillation"
+      ],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/On-Policy-Distillation-综合阅读报告.html"
+    },
+    "destinations": [
+      "train-distillation"
+    ]
+  },
+  {
+    "source": {
+      "id": "s069",
+      "path": "paper-reading/R3-阅读报告.html",
+      "title": "R3 深度阅读报告",
+      "group": "training",
+      "sha256": "7243676e9a284eb0798d5f7d202ed75d6362446b71cdbce949f27ba480cd91b5",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/R3-阅读报告.html"
+    },
+    "destinations": [
+      "train-moe-route"
+    ]
+  },
+  {
+    "source": {
+      "id": "s070",
+      "path": "paper-reading/REDSearcher-阅读报告.html",
+      "title": "REDSearcher 阅读报告",
+      "group": "systems",
+      "sha256": "c47fc13a619985a177d7f91740b02fada100e8745d2d5c59a555438904d11110",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/REDSearcher-阅读报告.html"
+    },
+    "destinations": [
+      "ch11",
+      "sys-relevance-search"
+    ]
+  },
+  {
+    "source": {
+      "id": "s071",
+      "path": "paper-reading/Rethinking-Memory-Mechanisms-阅读报告.html",
+      "title": "重思 Foundation Agent 记忆机制 深度阅读报告",
+      "group": "systems",
+      "sha256": "ac53513b7b28210f36cc0073d1b43d5b33d2f1fb4ca2c522e863e9536e0511db",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/Rethinking-Memory-Mechanisms-阅读报告.html"
+    },
+    "destinations": [
+      "ch09",
+      "sys-memory"
+    ]
+  },
+  {
+    "source": {
+      "id": "s072",
+      "path": "paper-reading/Reward-Models-in-DRL-阅读报告.html",
+      "title": "Reward Models in DRL 深度阅读报告",
+      "group": "training",
+      "sha256": "6cd9e980188d99d892af50109f96d614efb5a3df86d23ddf7ec373fe3451ff1f",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/Reward-Models-in-DRL-阅读报告.html"
+    },
+    "destinations": [
+      "ch06",
+      "train-reward-evidence"
+    ]
+  },
+  {
+    "source": {
+      "id": "s073",
+      "path": "paper-reading/TRPO-阅读报告.html",
+      "title": "TRPO 深度阅读报告：v3 错误分析与正确推导",
+      "group": "training",
+      "sha256": "ed666e1ab0f7b1693bd04925bc30f3ad52aa329ffe7f79d76d8a75da12393fec",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/TRPO-阅读报告.html"
+    },
+    "destinations": [
+      "train-policy-trust"
+    ]
+  },
+  {
+    "source": {
+      "id": "s074",
+      "path": "paper-reading/The-Latent-Space-阅读报告.html",
+      "title": "The Latent Space 深度阅读报告",
+      "group": "systems",
+      "sha256": "5fb768764adabd0c4b6552dee8a5838de38ac39526f61be6fd8675057261344a",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/The-Latent-Space-阅读报告.html"
+    },
+    "destinations": [
+      "sys-memory"
+    ]
+  },
+  {
+    "source": {
+      "id": "s075",
+      "path": "paper-reading/Transformer位置编码-技术解析.html",
+      "title": "Transformer 位置编码 — 技术解析",
+      "group": "architecture",
+      "sha256": "fcf7da5e6c6278b8ccfad57eadb14d2d97befb221714d9d69b1972384506685b",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/Transformer位置编码-技术解析.html"
+    },
+    "destinations": [
+      "ch02",
+      "arch-position"
+    ]
+  },
+  {
+    "source": {
+      "id": "s076",
+      "path": "paper-reading/Tree-of-Thoughts-阅读报告.html",
+      "title": "Tree of Thoughts 深度阅读报告",
+      "group": "systems",
+      "sha256": "db38f3b95050fcdf1becf465dbb6dcf01ab96ab772ddd1440da6e70ea1cb9fa6",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/Tree-of-Thoughts-阅读报告.html"
+    },
+    "destinations": [
+      "ch09",
+      "sys-prompt-search"
+    ]
+  },
+  {
+    "source": {
+      "id": "s077",
+      "path": "paper-reading/VitaBench-VitaBench2.0-阅读报告.html",
+      "title": "VitaBench 与 VitaBench 2.0 阅读报告：从复杂交互任务到个性化主动式 Agent 基准",
+      "group": "systems",
+      "sha256": "79ae7a669ca7b4b2981bb96efbfe95310a994653e7f3a04ff1fb40e907e876a0",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/VitaBench-VitaBench2.0-阅读报告.html"
+    },
+    "destinations": [
+      "sys-benchmark"
+    ]
+  },
+  {
+    "source": {
+      "id": "s078",
+      "path": "paper-reading/Weak-Driven-Learning-阅读报告.html",
+      "title": "Weak-Driven Learning 深度阅读报告",
+      "group": "training",
+      "sha256": "18b70f2e857b0ba4a4e89c193c27ecd587ee888f18940b33ab92aab0ae4a01ae",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/Weak-Driven-Learning-阅读报告.html"
+    },
+    "destinations": [
+      "ch05",
+      "train-data-peft"
+    ]
+  },
+  {
+    "source": {
+      "id": "s079",
+      "path": "paper-reading/注意力机制演化-技术解析.html",
+      "title": "注意力机制演化：从 QKV 到 2026 主流方案 — 技术解析",
+      "group": "architecture",
+      "sha256": "4110fd6701aea6361ba98d47d9b1e622223eebc22a2f524bad26d9da0c4ffd13",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/paper-reading/注意力机制演化-技术解析.html"
+    },
+    "destinations": [
+      "ch02",
+      "arch-sparse"
+    ]
+  },
+  {
+    "source": {
+      "id": "s080",
+      "path": "rl-training/Agent-Harness-RL训练-技术解析.html",
+      "title": "Agent Harness 场景下的 RL 训练：深度技术解析",
+      "group": "training",
+      "sha256": "6409d4e09f84300c55b16bc866f0463fcf82877d61678346c9c2f6a815b488a5",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/Agent-Harness-RL训练-技术解析.html"
+    },
+    "destinations": [
+      "train-trajectory"
+    ]
+  },
+  {
+    "source": {
+      "id": "s081",
+      "path": "rl-training/LLM-RL训练技术深度解析.html",
+      "title": "LLM 强化学习：MDP 建模与算法深度解析",
+      "group": "training",
+      "sha256": "ab0ce8d69bc3d7233f1d3fc304b767b1ebd33ae02e94f9da52d240174b9fdc88",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/LLM-RL训练技术深度解析.html"
+    },
+    "destinations": [
+      "ch07",
+      "train-policy-trust"
+    ]
+  },
+  {
+    "source": {
+      "id": "s082",
+      "path": "rl-training/LLM后训练技术全景-技术解析.html",
+      "title": "LLM 后训练技术全景 — 深度技术解析",
+      "group": "training",
+      "sha256": "b55d4537e47d79d91990d899aed0d9d5f3a847c14e280443bb6f3a8bf39ed1c1",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/LLM后训练技术全景-技术解析.html"
+    },
+    "destinations": [
+      "ch05",
+      "ch06",
+      "train-data-peft"
+    ]
+  },
+  {
+    "source": {
+      "id": "s083",
+      "path": "rl-training/easy-rl-reports/第10-11章-稀疏奖励与模仿学习.html",
+      "title": "第10-11章 稀疏奖励与模仿学习",
+      "group": "training",
+      "sha256": "ca6bd4413084f45546d720f5018ac1a554650ce4aafe57ef372ab69f409a5eb3",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/easy-rl-reports/第10-11章-稀疏奖励与模仿学习.html"
+    },
+    "destinations": [
+      "train-exploration-imitation"
+    ]
+  },
+  {
+    "source": {
+      "id": "s084",
+      "path": "rl-training/easy-rl-reports/第12章-DDPG与TD3.html",
+      "title": "第12章 DDPG与TD3",
+      "group": "training",
+      "sha256": "791a60d17d383696f4c939bb4061cbe108ccb942d8abd74fcb162d9aca188c00",
+      "links": [
+        "https://spinningup.openai.com/en/latest/algorithms/ddpg.html",
+        "https://github.com/sfujim/TD3"
+      ],
+      "archived_path": "待删除-旧报告-20261126/rl-training/easy-rl-reports/第12章-DDPG与TD3.html"
+    },
+    "destinations": [
+      "train-value-control"
+    ]
+  },
+  {
+    "source": {
+      "id": "s085",
+      "path": "rl-training/easy-rl-reports/第13章-AlphaStar解读.html",
+      "title": "第13章 AlphaStar论文解读",
+      "group": "training",
+      "sha256": "f7950e6f84993a594dae7d714095bab22822a5889c4828fbe194a6716e70caee",
+      "links": [
+        "https://www.nature.com/articles/s41586-019-1724-z"
+      ],
+      "archived_path": "待删除-旧报告-20261126/rl-training/easy-rl-reports/第13章-AlphaStar解读.html"
+    },
+    "destinations": [
+      "train-offline-multiagent"
+    ]
+  },
+  {
+    "source": {
+      "id": "s086",
+      "path": "rl-training/easy-rl-reports/第1章-强化学习基础.html",
+      "title": "第1章 强化学习基础",
+      "group": "training",
+      "sha256": "d45b8607d68193e58f665bbe475f46a0cc8b2a6c21a7c689b2a7f728d2777031",
+      "links": [
+        "https://datawhalechina.github.io/easy-rl/#/chapter1/chapter1",
+        "https://gym.openai.com"
+      ],
+      "archived_path": "待删除-旧报告-20261126/rl-training/easy-rl-reports/第1章-强化学习基础.html"
+    },
+    "destinations": [
+      "train-rl-foundations"
+    ]
+  },
+  {
+    "source": {
+      "id": "s087",
+      "path": "rl-training/easy-rl-reports/第2-3章-MDP与表格型方法.html",
+      "title": "第2-3章 马尔可夫决策过程与表格型方法",
+      "group": "training",
+      "sha256": "d7fe82dc58ae95dd43cb08201bb2897f4b35486a6dc13a5cd048bbfd2349c369",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/easy-rl-reports/第2-3章-MDP与表格型方法.html"
+    },
+    "destinations": [
+      "train-rl-foundations"
+    ]
+  },
+  {
+    "source": {
+      "id": "s088",
+      "path": "rl-training/easy-rl-reports/第4-5章-策略梯度与PPO.html",
+      "title": "第4-5章 策略梯度与PPO算法",
+      "group": "training",
+      "sha256": "24e3d4911d457d9fb0d15251bf8510cc176ab67f813c006594783a901f9fab9c",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/easy-rl-reports/第4-5章-策略梯度与PPO.html"
+    },
+    "destinations": [
+      "ch07",
+      "train-policy-trust"
+    ]
+  },
+  {
+    "source": {
+      "id": "s089",
+      "path": "rl-training/easy-rl-reports/第6-7-8章-DQN系列.html",
+      "title": "第6-7-8章 深度Q网络系列",
+      "group": "training",
+      "sha256": "956e36f207a6866d36ebffb107b4b523cedad218af670aa97865c59dd9991f19",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/easy-rl-reports/第6-7-8章-DQN系列.html"
+    },
+    "destinations": [
+      "train-value-control"
+    ]
+  },
+  {
+    "source": {
+      "id": "s090",
+      "path": "rl-training/easy-rl-reports/第9章-演员评论员算法.html",
+      "title": "第9章 演员-评论员算法",
+      "group": "training",
+      "sha256": "4411c11edd0cd1159fe2c62459a35b7b713d623ee84c2d8eabe7d2d2cc40eb37",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/easy-rl-reports/第9章-演员评论员算法.html"
+    },
+    "destinations": [
+      "ch07",
+      "train-policy-trust"
+    ]
+  },
+  {
+    "source": {
+      "id": "s091",
+      "path": "rl-training/reinforce/DDPG与SAC-技术解析.html",
+      "title": "DDPG 与 SAC · 动手学强化学习 第13-14章",
+      "group": "training",
+      "sha256": "4b38da5d86cc0d3fdf7afa8aa0471a3b3ae63713e9cdbba22437f0db0e460d71",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/reinforce/DDPG与SAC-技术解析.html"
+    },
+    "destinations": [
+      "train-value-control"
+    ]
+  },
+  {
+    "source": {
+      "id": "s092",
+      "path": "rl-training/reinforce/DQN算法-技术解析.html",
+      "title": "DQN 算法与改进 · 动手学强化学习 第7-8章",
+      "group": "training",
+      "sha256": "3c3dd6da2f82e2f169ea802502d89fc9e27fd55cf90c5831f465229979fda218",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/reinforce/DQN算法-技术解析.html"
+    },
+    "destinations": [
+      "train-value-control"
+    ]
+  },
+  {
+    "source": {
+      "id": "s093",
+      "path": "rl-training/reinforce/Score-Centering-阅读报告.html",
+      "title": "Score Centering 稳定 Off-policy 强化学习 — 阅读报告",
+      "group": "training",
+      "sha256": "5878beaaf7d5c3e2086a92b2735e257f3f2893a97f5806f12550a1b29bfc874a",
+      "links": [
+        "https://github.com/martin-marek/score-centering",
+        "https://newsletter.semianalysis.com/p/rl-systems-mind-the-gap-matching",
+        "https://huggingface.co/blog/async-rl-training-landscape",
+        "https://neurips.cc/virtual/2025/poster/117538",
+        "https://docs.vllm.ai/en/stable/training/async_rl"
+      ],
+      "archived_path": "待删除-旧报告-20261126/rl-training/reinforce/Score-Centering-阅读报告.html"
+    },
+    "destinations": [
+      "train-stale-policy"
+    ]
+  },
+  {
+    "source": {
+      "id": "s094",
+      "path": "rl-training/reinforce/TRPO与PPO-技术解析.html",
+      "title": "TRPO 与 PPO · 动手学强化学习 第11-12章",
+      "group": "training",
+      "sha256": "fe56e24996bda0337370735ed77cd599b213f02e724dabb51436ef3b92160342",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/reinforce/TRPO与PPO-技术解析.html"
+    },
+    "destinations": [
+      "ch07",
+      "train-policy-trust"
+    ]
+  },
+  {
+    "source": {
+      "id": "s095",
+      "path": "rl-training/reinforce/初探强化学习-技术解析.html",
+      "title": "初探强化学习 · 动手学强化学习 第1章",
+      "group": "training",
+      "sha256": "8893845fafd79be401d9e1ce7280dc6e9b37f41a05d48b1e6bee966f0e36c44d",
+      "links": [
+        "https://hrl.boyuai.com/chapter/1/%E5%88%9D%E6%8E%A2%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0"
+      ],
+      "archived_path": "待删除-旧报告-20261126/rl-training/reinforce/初探强化学习-技术解析.html"
+    },
+    "destinations": [
+      "train-rl-foundations"
+    ]
+  },
+  {
+    "source": {
+      "id": "s096",
+      "path": "rl-training/reinforce/动态规划与时序差分-技术解析.html",
+      "title": "动态规划与时序差分 - 技术解析",
+      "group": "training",
+      "sha256": "d1b595aac2700f80eac16eef3b3da89cd21a0e4928378c020c07fa5abc2000e4",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/reinforce/动态规划与时序差分-技术解析.html"
+    },
+    "destinations": [
+      "train-rl-foundations"
+    ]
+  },
+  {
+    "source": {
+      "id": "s097",
+      "path": "rl-training/reinforce/多臂老虎机-技术解析.html",
+      "title": "多臂老虎机 · 动手学强化学习",
+      "group": "training",
+      "sha256": "13e05474b81aaa56f40bef835d60c11172b62d96f11686d8cd6f2ce6339e3e3e",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/reinforce/多臂老虎机-技术解析.html"
+    },
+    "destinations": [
+      "train-exploration-imitation"
+    ]
+  },
+  {
+    "source": {
+      "id": "s098",
+      "path": "rl-training/reinforce/模仿与基于模型的RL-技术解析.html",
+      "title": "模仿学习与基于模型的强化学习 · 动手学强化学习 第15-17章",
+      "group": "training",
+      "sha256": "89200a5f5fad21bab66c22985fe95ef1f134132123f07967f0aa2fe43343a85c",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/reinforce/模仿与基于模型的RL-技术解析.html"
+    },
+    "destinations": [
+      "train-exploration-imitation"
+    ]
+  },
+  {
+    "source": {
+      "id": "s099",
+      "path": "rl-training/reinforce/离线目标导向多智能体RL-技术解析.html",
+      "title": "离线RL · 目标导向RL · 多智能体RL — 动手学强化学习 第18-21章",
+      "group": "training",
+      "sha256": "4d170426266a2257e2951ac21d7f9de32bc9eb422cfa5db33dfadbccaada4e59",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/reinforce/离线目标导向多智能体RL-技术解析.html"
+    },
+    "destinations": [
+      "train-offline-multiagent"
+    ]
+  },
+  {
+    "source": {
+      "id": "s100",
+      "path": "rl-training/reinforce/策略梯度与AC-技术解析.html",
+      "title": "策略梯度与 Actor-Critic · 动手学强化学习 第9-10章",
+      "group": "training",
+      "sha256": "07cf5ee0e8bfe9e3b6b25d126c06573867912de10c0ad8c3d58e3fa9979fbc6e",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/reinforce/策略梯度与AC-技术解析.html"
+    },
+    "destinations": [
+      "ch07",
+      "train-policy-trust"
+    ]
+  },
+  {
+    "source": {
+      "id": "s101",
+      "path": "rl-training/reinforce/马尔可夫决策过程-技术解析.html",
+      "title": "马尔可夫决策过程 · 技术解析",
+      "group": "training",
+      "sha256": "6f0912707576c6798e8dec44add5140a7e9da23a525eaea51d8aaefa770e5bcf",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/reinforce/马尔可夫决策过程-技术解析.html"
+    },
+    "destinations": [
+      "train-rl-foundations"
+    ]
+  },
+  {
+    "source": {
+      "id": "s102",
+      "path": "rl-training/verl-rl-algorithms-report.html",
+      "title": "verl RL 算法全景分析报告",
+      "group": "training",
+      "sha256": "d0be00d1d8d068fac8983b234632642695a17e2183b980824bb1bcbdc6baf289",
+      "links": [
+        "https://arxiv.org/abs/1707.06347",
+        "https://arxiv.org/abs/1912.09729",
+        "https://arxiv.org/abs/2402.03300",
+        "https://arxiv.org/abs/2402.14740",
+        "https://arxiv.org/abs/2501.03262",
+        "https://arxiv.org/abs/2310.10505",
+        "https://arxiv.org/abs/2503.14476",
+        "https://arxiv.org/abs/2507.18071",
+        "https://arxiv.org/abs/2602.04879",
+        "https://arxiv.org/abs/2504.02546",
+        "https://arxiv.org/abs/2505.23585",
+        "https://arxiv.org/abs/2602.07078",
+        "https://arxiv.org/abs/2601.05242",
+        "https://arxiv.org/abs/2506.13585",
+        "https://arxiv.org/abs/2511.20347",
+        "https://arxiv.org/abs/2507.20673",
+        "https://github.com/verl-project/verl"
+      ],
+      "archived_path": "待删除-旧报告-20261126/rl-training/verl-rl-algorithms-report.html"
+    },
+    "destinations": [
+      "ch07",
+      "train-systems"
+    ]
+  },
+  {
+    "source": {
+      "id": "s103",
+      "path": "rl-training/多轮交互RL训练-技术解析.html",
+      "title": "多轮交互 RL 训练：深度技术解析",
+      "group": "training",
+      "sha256": "00cc4a1d961785a57c72e271881491bdbad3707c1c57031fd0cbbde61ea987e0",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/多轮交互RL训练-技术解析.html"
+    },
+    "destinations": [
+      "train-trajectory"
+    ]
+  },
+  {
+    "source": {
+      "id": "s104",
+      "path": "rl-training/奖励模型演进报告.html",
+      "title": "奖励模型演进技术报告 2017–2025",
+      "group": "training",
+      "sha256": "bf2e7f214ba4b9286e05d05faeafce786a9a208ae5054505398d6cab9cf995fa",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/奖励模型演进报告.html"
+    },
+    "destinations": [
+      "ch06",
+      "train-reward-evidence"
+    ]
+  },
+  {
+    "source": {
+      "id": "s105",
+      "path": "rl-training/强化学习与LLM技术报告.html",
+      "title": "强化学习与大语言模型技术报告",
+      "group": "training",
+      "sha256": "65c8125da1edd9d50d17e9727127026ed1863ee2199b16b310248d06bc992b35",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/强化学习与LLM技术报告.html"
+    },
+    "destinations": [
+      "ch07",
+      "train-rl-foundations"
+    ]
+  },
+  {
+    "source": {
+      "id": "s106",
+      "path": "rl-training/强化学习算法演进报告.html",
+      "title": "强化学习算法演进技术报告 1992–2025",
+      "group": "training",
+      "sha256": "3f3fa411600c5ddebf271576d67aea5c818eba0fe08108494328081bbf68a446",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/强化学习算法演进报告.html"
+    },
+    "destinations": [
+      "ch07",
+      "train-rl-foundations"
+    ]
+  },
+  {
+    "source": {
+      "id": "s107",
+      "path": "rl-training/黑盒Harness-RL-技术解析.html",
+      "title": "黑盒 Harness RL 深度技术解析",
+      "group": "training",
+      "sha256": "46c61222fb870d78ad32277780b9466b37200fcbf6d0ca9f95d57731a96aae4d",
+      "links": [],
+      "archived_path": "待删除-旧报告-20261126/rl-training/黑盒Harness-RL-技术解析.html"
+    },
+    "destinations": [
+      "train-trajectory"
+    ]
+  },
+  {
+    "source": {
+      "id": "s108",
+      "path": "outputs/weekly-papers-content-revision/2026-W41/cross-tokenizer-onpolicy-distillation-阅读报告.html",
+      "title": "阅读报告：Rethinking Cross-Tokenizer On-Policy Distillation",
+      "group": "training",
+      "sha256": "c88abf1beea71e30e3d34a0015a05f9e76f04a3294a21c94aa0eb21bdb37db7b",
+      "links": [
+        "https://anonymous.4open.science/r/Cross-Tokenizer-OPD",
+        "https://arxiv.org/abs/2610.08448",
+        "https://huggingface.co/papers/2610.08448",
+        "https://arxiv.org/html/2610.08448v1#S3",
+        "https://arxiv.org/html/2610.08448v1#S4",
+        "https://arxiv.org/html/2610.08448v1#S5",
+        "https://arxiv.org/html/2610.08448v1#S3.E6",
+        "https://arxiv.org/html/2610.08448v1#S3.E7",
+        "https://arxiv.org/html/2610.08448v1#S3.E8",
+        "https://arxiv.org/html/2610.08448v1#S3.E9",
+        "https://arxiv.org/html/2610.08448v1#S3.T1",
+        "https://arxiv.org/html/2610.08448v1#S4.T2",
+        "https://arxiv.org/pdf/2610.08448"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W41/cross-tokenizer-onpolicy-distillation-阅读报告.html"
+    },
+    "destinations": [
+      "train-distillation"
+    ]
+  },
+  {
+    "source": {
+      "id": "s109",
+      "path": "outputs/weekly-papers-content-revision/2026-W41/framemorrow-future-frame-selection-阅读报告.html",
+      "title": "FrameMorrow 阅读报告：面向长时程视频生成的未来引导帧选择",
+      "group": "extensions",
+      "sha256": "54d3b34f1487f13dbc77903965ff1a3510607ab04d3a5e2dd590e06c77e89c54",
+      "links": [
+        "https://yinbo0927.github.io/FrameMorrow/",
+        "https://arxiv.org/abs/2609.38839",
+        "https://huggingface.co/papers/2609.38839",
+        "https://arxiv.org/html/2609.38839v1#S3.SS1",
+        "https://arxiv.org/html/2609.38839v1#S3.SS2",
+        "https://arxiv.org/html/2609.38839v1#S3.SS3",
+        "https://arxiv.org/html/2609.38839v1#S4",
+        "https://arxiv.org/html/2609.38839v1#S3.F2",
+        "https://arxiv.org/html/2609.38839v1#S3.E1",
+        "https://arxiv.org/html/2609.38839v1#S3.E2",
+        "https://arxiv.org/html/2609.38839v1#S3.E3",
+        "https://arxiv.org/html/2609.38839v1#S3.E4",
+        "https://arxiv.org/html/2609.38839v1#S3.T1",
+        "https://arxiv.org/html/2609.38839v1#S4.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W41/framemorrow-future-frame-selection-阅读报告.html"
+    },
+    "destinations": [
+      "ext-video"
+    ]
+  },
+  {
+    "source": {
+      "id": "s110",
+      "path": "outputs/weekly-papers-content-revision/2026-W41/kandinsky-video-audio-generation-阅读报告.html",
+      "title": "Kandinsky 6.0 Video：同步视频与音频生成基础模型 阅读报告",
+      "group": "extensions",
+      "sha256": "55809cf376f7e20779ee0dff5d15a8b9fca45b7d09ba58a8a5d26e7997431e0f",
+      "links": [
+        "https://github.com/kandinskylab/kandinsky-6",
+        "https://huggingface.co/collections/kandinskylab/kandinsky-60-diffusers",
+        "https://huggingface.co/papers/2610.05608",
+        "https://arxiv.org/abs/2610.05608",
+        "https://arxiv.org/html/2610.05608v1#S3",
+        "https://arxiv.org/html/2610.05608v1#S4",
+        "https://arxiv.org/html/2610.05608v1#S5",
+        "https://arxiv.org/html/2610.05608v1#S3.F3",
+        "https://arxiv.org/html/2610.05608v1#S3.Ex1",
+        "https://arxiv.org/html/2610.05608v1#S4.Ex4",
+        "https://arxiv.org/html/2610.05608v1#S4.Ex5",
+        "https://arxiv.org/html/2610.05608v1#S4.Ex6",
+        "https://arxiv.org/html/2610.05608v1#S2.T1",
+        "https://arxiv.org/html/2610.05608v1#S3.T2",
+        "https://arxiv.org/pdf/2610.05608",
+        "https://arxiv.org/abs/2210.02747"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W41/kandinsky-video-audio-generation-阅读报告.html"
+    },
+    "destinations": [
+      "ext-video"
+    ]
+  },
+  {
+    "source": {
+      "id": "s111",
+      "path": "outputs/weekly-papers-content-revision/2026-W41/logra-lowrank-gradient-sketches-阅读报告.html",
+      "title": "LoGRA: Scaling LLM Reinforcement Learning with Low-Rank Gradient Sketches — 阅读报告",
+      "group": "training",
+      "sha256": "d8e37cec163d226571570c8fb21bbd085fd3422c8fd6248a236a6a470edbcbd4",
+      "links": [
+        "https://arxiv.org/abs/2610.06647",
+        "https://huggingface.co/papers/2610.06647",
+        "https://arxiv.org/html/2610.06647v1#S2.SS1",
+        "https://arxiv.org/html/2610.06647v1#S2.SS3",
+        "https://arxiv.org/html/2610.06647v1#S3.SS2",
+        "https://arxiv.org/html/2610.06647v1#S3.SS3",
+        "https://arxiv.org/html/2610.06647v1#S3.F5",
+        "https://arxiv.org/html/2610.06647v1#S2.E1",
+        "https://arxiv.org/html/2610.06647v1#S2.E2",
+        "https://arxiv.org/html/2610.06647v1#S2.E3",
+        "https://arxiv.org/html/2610.06647v1#S2.E4",
+        "https://arxiv.org/html/2610.06647v1#S3.T1",
+        "https://arxiv.org/html/2610.06647v1#S3.T2",
+        "https://arxiv.org/pdf/2610.06647"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W41/logra-lowrank-gradient-sketches-阅读报告.html"
+    },
+    "destinations": [
+      "train-systems"
+    ]
+  },
+  {
+    "source": {
+      "id": "s112",
+      "path": "outputs/weekly-papers-content-revision/2026-W41/motormind-zeroshot-robot-manipulation-阅读报告.html",
+      "title": "MotorMind：通用 VLM 零样本机器人操作 — 阅读报告",
+      "group": "extensions",
+      "sha256": "df154a53c5e3f5f17b978aba209e4d1588c0c936dcbeac540f50a65313759670",
+      "links": [
+        "https://motor-mind.github.io",
+        "https://arxiv.org/abs/2609.38078",
+        "https://huggingface.co/papers/2609.38078",
+        "https://arxiv.org/html/2609.38078v1#S2",
+        "https://arxiv.org/html/2609.38078v1#S3.SS2",
+        "https://arxiv.org/html/2609.38078v1#S3.SS4",
+        "https://arxiv.org/html/2609.38078v1#S4",
+        "https://arxiv.org/html/2609.38078v1#S5",
+        "https://arxiv.org/html/2609.38078v1#S3.F3",
+        "https://arxiv.org/html/2609.38078v1#S3.Ex1",
+        "https://arxiv.org/html/2609.38078v1#S4.Ex2",
+        "https://arxiv.org/html/2609.38078v1#bib.bib1",
+        "https://arxiv.org/html/2609.38078v1#bib.bib9",
+        "https://arxiv.org/html/2609.38078v1#bib.bib18",
+        "https://arxiv.org/html/2609.38078v1#bib.bib23",
+        "https://arxiv.org/html/2609.38078v1#bib.bib10",
+        "https://arxiv.org/html/2609.38078v1#bib.bib5",
+        "https://arxiv.org/html/2609.38078v1#bib.bib31",
+        "https://arxiv.org/html/2609.38078v1#A1",
+        "https://arxiv.org/html/2609.38078v1#S1.T1",
+        "https://arxiv.org/html/2609.38078v1#bib.bib26",
+        "https://arxiv.org/html/2609.38078v1#bib.bib28",
+        "https://arxiv.org/html/2609.38078v1#bib.bib29",
+        "https://arxiv.org/html/2609.38078v1#bib.bib24",
+        "https://arxiv.org/html/2609.38078v1#bib.bib30",
+        "https://arxiv.org/html/2609.38078v1#bib.bib25",
+        "https://arxiv.org/html/2609.38078v1#S2.T2",
+        "https://proceedings.mlr.press/v305/black25a.html",
+        "https://www.roboticsproceedings.org/rss21/p010.html",
+        "https://proceedings.mlr.press/v270/kim25c.html",
+        "https://www.roboticsproceedings.org/rss21/p017.html",
+        "https://arxiv.org/abs/2405.12213",
+        "https://arxiv.org/abs/2605.02881",
+        "https://arxiv.org/abs/2603.22435",
+        "https://arxiv.org/abs/2606.16458",
+        "https://arxiv.org/abs/2607.00272",
+        "https://arxiv.org/abs/2606.07723",
+        "https://arxiv.org/abs/2607.08448",
+        "https://arxiv.org/abs/2609.10522",
+        "https://arxiv.org/abs/2607.11119",
+        "https://arxiv.org/abs/2606.18363",
+        "https://arxiv.org/abs/2609.22966",
+        "https://arxiv.org/abs/2510.19752",
+        "https://arxiv.org/abs/2511.16719",
+        "https://arxiv.org/abs/2510.03827"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W41/motormind-zeroshot-robot-manipulation-阅读报告.html"
+    },
+    "destinations": [
+      "ext-robotics"
+    ]
+  },
+  {
+    "source": {
+      "id": "s113",
+      "path": "outputs/weekly-papers-content-revision/2026-W41/protein-folding-broad-reasoning-阅读报告.html",
+      "title": "Does Learning Protein Folding Generalize to Broader Reasoning? — 阅读报告",
+      "group": "extensions",
+      "sha256": "c8847b5c769526bcc4814b469935644508d9eadae00cf1059e4b03e8e3a72fdf",
+      "links": [
+        "https://github.com/GENTEL-lab/Fold2Reason",
+        "https://arxiv.org/abs/2609.38879",
+        "https://huggingface.co/papers/2609.38879",
+        "https://arxiv.org/html/2609.38879v1#S3",
+        "https://arxiv.org/html/2609.38879v1#S4",
+        "https://arxiv.org/html/2609.38879v1#S5.SS1",
+        "https://arxiv.org/html/2609.38879v1#S5.SS4",
+        "https://arxiv.org/html/2609.38879v1#S3.F2",
+        "https://arxiv.org/html/2609.38879v1#S3.E1",
+        "https://arxiv.org/html/2609.38879v1#S3.E2",
+        "https://arxiv.org/html/2609.38879v1#S3.E3",
+        "https://arxiv.org/html/2609.38879v1#S4.E5",
+        "https://arxiv.org/html/2609.38879v1#S0.F1",
+        "https://arxiv.org/html/2609.38879v1#S5.T1",
+        "https://arxiv.org/html/2609.38879v1#S5.T2",
+        "https://arxiv.org/pdf/2609.38879"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W41/protein-folding-broad-reasoning-阅读报告.html"
+    },
+    "destinations": [
+      "ext-data"
+    ]
+  },
+  {
+    "source": {
+      "id": "s114",
+      "path": "outputs/weekly-papers-content-revision/2026-W41/prowam-progressive-visual-planning-阅读报告.html",
+      "title": "ProWAM：渐进式视觉规划的世界-动作模型 阅读报告",
+      "group": "extensions",
+      "sha256": "97b4fcf3ccb2420b72c6466cc5266ef9bf0cf6f4286750bb62a33dcf49fbfd32",
+      "links": [
+        "https://sii-ferenas.github.io/ProWAM-page",
+        "https://arxiv.org/abs/2610.02508",
+        "https://huggingface.co/papers/2610.02508",
+        "https://arxiv.org/html/2610.02508v1#S3",
+        "https://arxiv.org/html/2610.02508v1#S4.SS2",
+        "https://arxiv.org/html/2610.02508v1#S4.SS3",
+        "https://arxiv.org/html/2610.02508v1#S4.SS4",
+        "https://arxiv.org/html/2610.02508v1#S3.F2",
+        "https://arxiv.org/html/2610.02508v1#S3.E4",
+        "https://arxiv.org/html/2610.02508v1#S3.E5",
+        "https://arxiv.org/html/2610.02508v1#S3.E6",
+        "https://arxiv.org/html/2610.02508v1#S3.E7",
+        "https://arxiv.org/html/2610.02508v1#bib.bib7",
+        "https://arxiv.org/html/2610.02508v1#bib.bib42",
+        "https://arxiv.org/html/2610.02508v1#bib.bib57",
+        "https://arxiv.org/html/2610.02508v1#bib.bib8",
+        "https://arxiv.org/html/2610.02508v1#bib.bib54",
+        "https://arxiv.org/html/2610.02508v1#bib.bib46",
+        "https://arxiv.org/html/2610.02508v1#bib.bib59",
+        "https://arxiv.org/html/2610.02508v1#bib.bib62",
+        "https://arxiv.org/html/2610.02508v1#bib.bib34",
+        "https://arxiv.org/html/2610.02508v1#bib.bib16",
+        "https://arxiv.org/html/2610.02508v1#bib.bib31",
+        "https://arxiv.org/html/2610.02508v1#bib.bib60",
+        "https://arxiv.org/html/2610.02508v1#bib.bib21",
+        "https://arxiv.org/html/2610.02508v1#bib.bib45",
+        "https://arxiv.org/html/2610.02508v1#bib.bib12",
+        "https://arxiv.org/html/2610.02508v1#S4.T2",
+        "https://arxiv.org/html/2610.02508v1#bib.bib48",
+        "https://arxiv.org/html/2610.02508v1#bib.bib15",
+        "https://arxiv.org/html/2610.02508v1#S4.T3",
+        "https://arxiv.org/pdf/2610.02508"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W41/prowam-progressive-visual-planning-阅读报告.html"
+    },
+    "destinations": [
+      "ext-world-models"
+    ]
+  },
+  {
+    "source": {
+      "id": "s115",
+      "path": "outputs/weekly-papers-content-revision/2026-W41/recursive-self-rewrite-trajectories-阅读报告.html",
+      "title": "Scaling Trajectories for Complex Tasks through Recursive Self-Rewrite 阅读报告",
+      "group": "systems",
+      "sha256": "31036853256d0fd3805487b6ce89d613aeb0c7a37bef0ae3348bdd3f955e2bc2",
+      "links": [
+        "https://huggingface.co/IntelligenceLab/RSR-27B",
+        "https://arxiv.org/abs/2610.02826",
+        "https://huggingface.co/papers/2610.02826",
+        "https://arxiv.org/html/2610.02826v1#S2.SS1",
+        "https://arxiv.org/html/2610.02826v1#S2.SS2",
+        "https://arxiv.org/html/2610.02826v1#S3.SS3",
+        "https://arxiv.org/html/2610.02826v1#S3.SS7",
+        "https://arxiv.org/html/2610.02826v1#S3.T1",
+        "https://arxiv.org/html/2610.02826v1#S3.T2",
+        "https://arxiv.org/pdf/2610.02826"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W41/recursive-self-rewrite-trajectories-阅读报告.html"
+    },
+    "destinations": [
+      "sys-trajectory-rewrite"
+    ]
+  },
+  {
+    "source": {
+      "id": "s116",
+      "path": "outputs/weekly-papers-content-revision/2026-W41/stepquant-recurrent-state-quantization-阅读报告.html",
+      "title": "STEPQuant：Delta-Rule 循环状态量化阅读报告",
+      "group": "architecture",
+      "sha256": "cd306f63f6ec9f808d473ce6b25da06c4592c8f6c77db05f4dba497c031998bd",
+      "links": [
+        "https://github.com/Dreamer-Toby/STEPQuant",
+        "https://arxiv.org/abs/2609.38169",
+        "https://huggingface.co/papers/2609.38169",
+        "https://arxiv.org/html/2609.38169v1#S3",
+        "https://arxiv.org/html/2609.38169v1#S4",
+        "https://arxiv.org/html/2609.38169v1#S5",
+        "https://arxiv.org/html/2609.38169v1#S3.F2",
+        "https://arxiv.org/html/2609.38169v1#S3.E5",
+        "https://arxiv.org/html/2609.38169v1#S3.E6",
+        "https://arxiv.org/html/2609.38169v1#S3.E7",
+        "https://arxiv.org/html/2609.38169v1#S3.E8",
+        "https://arxiv.org/html/2609.38169v1#S5.T2",
+        "https://arxiv.org/html/2609.38169v1#S5.T3"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W41/stepquant-recurrent-state-quantization-阅读报告.html"
+    },
+    "destinations": [
+      "arch-state-quant"
+    ]
+  },
+  {
+    "source": {
+      "id": "s117",
+      "path": "outputs/weekly-papers-content-revision/2026-W42/agentic-data-terminal-intelligence-阅读报告.html",
+      "title": "Scaling Agentic Data for Long-Horizon Terminal Intelligence · 阅读报告",
+      "group": "systems",
+      "sha256": "eacceedb43c4dbebf6658073bf4d8ef5ea0688bc869396935f7bb2427eb25ca0",
+      "links": [
+        "https://arxiv.org/abs/2610.13166",
+        "https://huggingface.co/papers/2610.13166",
+        "https://arxiv.org/html/2610.13166v1#S2.SS2",
+        "https://arxiv.org/html/2610.13166v1#S2.SS3",
+        "https://arxiv.org/html/2610.13166v1#S3",
+        "https://arxiv.org/html/2610.13166v1#S4.SS3",
+        "https://arxiv.org/html/2610.13166v1#S2.F2",
+        "https://arxiv.org/html/2610.13166v1#S2.E2",
+        "https://arxiv.org/html/2610.13166v1#S2.E3",
+        "https://arxiv.org/html/2610.13166v1#S2.E4",
+        "https://arxiv.org/html/2610.13166v1#S2.E5",
+        "https://arxiv.org/html/2610.13166v1#bib.bib10",
+        "https://arxiv.org/html/2610.13166v1#bib.bib2",
+        "https://arxiv.org/html/2610.13166v1#bib.bib5",
+        "https://arxiv.org/html/2610.13166v1#bib.bib6",
+        "https://arxiv.org/html/2610.13166v1#bib.bib4",
+        "https://arxiv.org/html/2610.13166v1#bib.bib3",
+        "https://arxiv.org/html/2610.13166v1#bib.bib7",
+        "https://arxiv.org/html/2610.13166v1#bib.bib9",
+        "https://arxiv.org/html/2610.13166v1#bib.bib8",
+        "https://arxiv.org/html/2610.13166v1#bib.bib11",
+        "https://arxiv.org/html/2610.13166v1#bib.bib12",
+        "https://arxiv.org/html/2610.13166v1#bib.bib13",
+        "https://arxiv.org/html/2610.13166v1#bib.bib35",
+        "https://arxiv.org/html/2610.13166v1#bib.bib14",
+        "https://arxiv.org/html/2610.13166v1#S3.T1",
+        "https://arxiv.org/html/2610.13166v1#S4.T3"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W42/agentic-data-terminal-intelligence-阅读报告.html"
+    },
+    "destinations": [
+      "sys-environment-data"
+    ]
+  },
+  {
+    "source": {
+      "id": "s118",
+      "path": "outputs/weekly-papers-content-revision/2026-W42/cross-teacher-guarding-distillation-阅读报告.html",
+      "title": "论文阅读报告：Beyond Domain-Routed Supervision — Cross-Teacher Guarding for Multi-Teacher On-Policy Distillation",
+      "group": "training",
+      "sha256": "94b9d38704e4113b5ce6e089ca9b3cf8ae3b3a38fcfb0f1193bff0487b1cbe33",
+      "links": [
+        "https://huggingface.co/papers/2610.13521",
+        "https://arxiv.org/abs/2610.13521",
+        "https://arxiv.org/html/2610.13521v1#S3.SS2",
+        "https://arxiv.org/html/2610.13521v1#S3.SS3",
+        "https://arxiv.org/html/2610.13521v1#S4",
+        "https://arxiv.org/html/2610.13521v1#S3.F1",
+        "https://arxiv.org/html/2610.13521v1#S3.E4",
+        "https://arxiv.org/html/2610.13521v1#S3.E5",
+        "https://arxiv.org/html/2610.13521v1#S3.E6",
+        "https://arxiv.org/html/2610.13521v1#S3.E7",
+        "https://arxiv.org/html/2610.13521v1#S4.T1",
+        "https://arxiv.org/html/2610.13521v1#S4.T3"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W42/cross-teacher-guarding-distillation-阅读报告.html"
+    },
+    "destinations": [
+      "train-multi-teacher"
+    ]
+  },
+  {
+    "source": {
+      "id": "s119",
+      "path": "outputs/weekly-papers-content-revision/2026-W42/groundingpi-visual-primitives-阅读报告.html",
+      "title": "GroundingPI：面向物理智能的视觉基元 Grounding 基础模型 · 论文阅读报告",
+      "group": "extensions",
+      "sha256": "2514859149b40c40a8f4abb656bb46e8f2fba18c8949cca728f767fdbb60b86c",
+      "links": [
+        "https://groundingpi.github.io/",
+        "https://github.com/groundingpi/GroundingPI",
+        "https://huggingface.co/GroundingPI/GroundingPI",
+        "https://huggingface.co/papers/2609.39601",
+        "https://arxiv.org/abs/2609.39601",
+        "https://arxiv.org/html/2609.39601v1#S3",
+        "https://arxiv.org/html/2609.39601v1#S4",
+        "https://arxiv.org/html/2609.39601v1#S5.SS3",
+        "https://arxiv.org/html/2609.39601v1#S3.F1",
+        "https://arxiv.org/html/2609.39601v1#bib.bib31",
+        "https://arxiv.org/html/2609.39601v1#S12.SS1",
+        "https://arxiv.org/html/2609.39601v1#S12.SS3",
+        "https://arxiv.org/html/2609.39601v1#bib.bib92",
+        "https://arxiv.org/html/2609.39601v1#bib.bib8",
+        "https://arxiv.org/html/2609.39601v1#bib.bib44",
+        "https://arxiv.org/html/2609.39601v1#bib.bib2",
+        "https://arxiv.org/html/2609.39601v1#bib.bib60",
+        "https://arxiv.org/html/2609.39601v1#bib.bib75",
+        "https://arxiv.org/html/2609.39601v1#bib.bib27",
+        "https://arxiv.org/html/2609.39601v1#bib.bib38",
+        "https://arxiv.org/html/2609.39601v1#bib.bib25",
+        "https://arxiv.org/html/2609.39601v1#bib.bib63",
+        "https://arxiv.org/html/2609.39601v1#bib.bib62",
+        "https://arxiv.org/html/2609.39601v1#bib.bib72",
+        "https://arxiv.org/html/2609.39601v1#S5.T1",
+        "https://arxiv.org/html/2609.39601v1#S12.SS5",
+        "https://arxiv.org/html/2609.39601v1#S12.SS7",
+        "https://arxiv.org/html/2609.39601v1#bib.bib81",
+        "https://arxiv.org/html/2609.39601v1#bib.bib48",
+        "https://arxiv.org/html/2609.39601v1#bib.bib95",
+        "https://arxiv.org/html/2609.39601v1#bib.bib90",
+        "https://arxiv.org/html/2609.39601v1#bib.bib84",
+        "https://arxiv.org/html/2609.39601v1#bib.bib16",
+        "https://arxiv.org/html/2609.39601v1#bib.bib22",
+        "https://arxiv.org/html/2609.39601v1#S5.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W42/groundingpi-visual-primitives-阅读报告.html"
+    },
+    "destinations": [
+      "ext-robotics"
+    ]
+  },
+  {
+    "source": {
+      "id": "s120",
+      "path": "outputs/weekly-papers-content-revision/2026-W42/jeva-system-one-models-阅读报告.html",
+      "title": "Jeva：从第一性原理构建系统一模型 — 阅读报告",
+      "group": "extensions",
+      "sha256": "e701baf430e735271cd7685d2baaf136bc64f52e43d9bc886eb6e067dfd075c6",
+      "links": [
+        "https://huggingface.co/papers/2610.18773",
+        "https://arxiv.org/abs/2610.18773",
+        "https://arxiv.org/html/2610.18773v1#S3",
+        "https://arxiv.org/html/2610.18773v1#S4.SS2",
+        "https://arxiv.org/html/2610.18773v1#S4.SS3",
+        "https://arxiv.org/html/2610.18773v1#S4.SS4",
+        "https://arxiv.org/html/2610.18773v1#S3.E2",
+        "https://arxiv.org/html/2610.18773v1#S3.E5",
+        "https://arxiv.org/html/2610.18773v1#S3.E6",
+        "https://arxiv.org/html/2610.18773v1#S3.E7",
+        "https://arxiv.org/html/2610.18773v1#S3.T1",
+        "https://arxiv.org/html/2610.18773v1#S3.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W42/jeva-system-one-models-阅读报告.html"
+    },
+    "destinations": [
+      "ext-decisions"
+    ]
+  },
+  {
+    "source": {
+      "id": "s121",
+      "path": "outputs/weekly-papers-content-revision/2026-W42/player1-synthetic-experience-阅读报告.html",
+      "title": "Player-1: Learning to Play from Synthetic Experience — 论文阅读报告",
+      "group": "extensions",
+      "sha256": "6a81410951f9066de39cf7db0b3506fb85457594f80dabbc23fd170ab70fe5a5",
+      "links": [
+        "https://player-1-project.github.io/",
+        "https://github.com/TencentARC/Player-1",
+        "https://huggingface.co/papers/2610.20584",
+        "https://arxiv.org/abs/2610.20584",
+        "https://arxiv.org/html/2610.20584v1#S3",
+        "https://arxiv.org/html/2610.20584v1#S4.SS2",
+        "https://arxiv.org/html/2610.20584v1#S5",
+        "https://arxiv.org/html/2610.20584v1#S1.F1",
+        "https://arxiv.org/html/2610.20584v1#S3.Ex1",
+        "https://arxiv.org/html/2610.20584v1#S3.Ex2",
+        "https://arxiv.org/html/2610.20584v1#S3.Ex3",
+        "https://arxiv.org/html/2610.20584v1#S3.Ex4",
+        "https://arxiv.org/html/2610.20584v1#S1.T1",
+        "https://arxiv.org/html/2610.20584v1#S4.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W42/player1-synthetic-experience-阅读报告.html"
+    },
+    "destinations": [
+      "ext-world-models"
+    ]
+  },
+  {
+    "source": {
+      "id": "s122",
+      "path": "outputs/weekly-papers-content-revision/2026-W42/s-space-spatial-workspace-阅读报告.html",
+      "title": "S-Space：多模态语言模型中的空间工作区 — 阅读报告",
+      "group": "extensions",
+      "sha256": "5a2b33c0fa3a7c145a93c47c06c1cb1be32d0d7e9c4e8613df2878658c4209c7",
+      "links": [
+        "https://mirros.ai/blog/s-space",
+        "https://github.com/mirros-lab/s-space",
+        "https://huggingface.co/papers/2610.13527",
+        "https://arxiv.org/abs/2610.13527",
+        "https://arxiv.org/html/2610.13527v1#S2",
+        "https://arxiv.org/html/2610.13527v1#S3",
+        "https://arxiv.org/html/2610.13527v1#S5",
+        "https://arxiv.org/html/2610.13527v1#S1.F1",
+        "https://arxiv.org/html/2610.13527v1#S2.E1",
+        "https://arxiv.org/html/2610.13527v1#S2.E2",
+        "https://arxiv.org/html/2610.13527v1#S2.E3",
+        "https://arxiv.org/html/2610.13527v1#S2.E4",
+        "https://arxiv.org/html/2610.13527v1#S5.T1",
+        "https://arxiv.org/html/2610.13527v1#A3.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W42/s-space-spatial-workspace-阅读报告.html"
+    },
+    "destinations": [
+      "ext-vision"
+    ]
+  },
+  {
+    "source": {
+      "id": "s123",
+      "path": "outputs/weekly-papers-content-revision/2026-W42/thinking-inertia-llms-阅读报告.html",
+      "title": "Thinking Inertia: LLMs Keep Thinking When Told Not To — 中文阅读报告",
+      "group": "extensions",
+      "sha256": "cd7c0a2f1d70ceb665cb53f840a5a7c00c5474cb4b6b6c968c5dbf1b9d2c70a9",
+      "links": [
+        "https://huggingface.co/papers/2610.11765",
+        "https://arxiv.org/abs/2610.11765",
+        "https://arxiv.org/html/2610.11765v1#S2",
+        "https://arxiv.org/html/2610.11765v1#S3.SS5",
+        "https://arxiv.org/html/2610.11765v1#S3.SS6",
+        "https://arxiv.org/html/2610.11765v1#S5.SS1",
+        "https://arxiv.org/html/2610.11765v1#F1",
+        "https://arxiv.org/html/2610.11765v1#S2.E1",
+        "https://arxiv.org/html/2610.11765v1#S2.E2",
+        "https://arxiv.org/html/2610.11765v1#S2.E3",
+        "https://arxiv.org/html/2610.11765v1#S2.E4",
+        "https://arxiv.org/html/2610.11765v1#T1",
+        "https://arxiv.org/html/2610.11765v1#T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W42/thinking-inertia-llms-阅读报告.html"
+    },
+    "destinations": [
+      "ext-decisions"
+    ]
+  },
+  {
+    "source": {
+      "id": "s124",
+      "path": "outputs/weekly-papers-content-revision/2026-W42/videojev-system-one-video-阅读报告.html",
+      "title": "VideoJev: System One Model for Video Understanding and Interaction — 阅读报告",
+      "group": "extensions",
+      "sha256": "95e5314e9a0592d21b3e293e96aa985c7be23e8ddeda29dfeb3ac7e67ea94a74",
+      "links": [
+        "https://huggingface.co/papers/2610.18615",
+        "https://arxiv.org/abs/2610.18615",
+        "https://arxiv.org/html/2610.18615v1#S2",
+        "https://arxiv.org/html/2610.18615v1#S3.SS2",
+        "https://arxiv.org/html/2610.18615v1#S3.SS3",
+        "https://arxiv.org/html/2610.18615v1#S3.SS4",
+        "https://arxiv.org/html/2610.18615v1#S2.F2",
+        "https://arxiv.org/html/2610.18615v1#S2.E1",
+        "https://arxiv.org/html/2610.18615v1#S2.E2",
+        "https://arxiv.org/html/2610.18615v1#S2.E3",
+        "https://arxiv.org/html/2610.18615v1#S2.E4",
+        "https://arxiv.org/html/2610.18615v1#A1",
+        "https://arxiv.org/html/2610.18615v1#bib.bib31",
+        "https://arxiv.org/html/2610.18615v1#bib.bib13",
+        "https://arxiv.org/html/2610.18615v1#bib.bib8",
+        "https://arxiv.org/html/2610.18615v1#bib.bib3",
+        "https://arxiv.org/html/2610.18615v1#bib.bib45",
+        "https://arxiv.org/html/2610.18615v1#bib.bib33",
+        "https://arxiv.org/html/2610.18615v1#bib.bib25",
+        "https://arxiv.org/html/2610.18615v1#bib.bib26",
+        "https://arxiv.org/html/2610.18615v1#bib.bib61",
+        "https://arxiv.org/html/2610.18615v1#bib.bib30",
+        "https://arxiv.org/html/2610.18615v1#bib.bib34",
+        "https://arxiv.org/html/2610.18615v1#S3.T1",
+        "https://arxiv.org/html/2610.18615v1#bib.bib4",
+        "https://arxiv.org/html/2610.18615v1#S3.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W42/videojev-system-one-video-阅读报告.html"
+    },
+    "destinations": [
+      "ext-decisions"
+    ]
+  },
+  {
+    "source": {
+      "id": "s125",
+      "path": "outputs/weekly-papers-content-revision/2026-W42/world-state-agentic-video-阅读报告.html",
+      "title": "ATAS：以世界状态为中心的智能体视频生成框架 · 阅读报告",
+      "group": "systems",
+      "sha256": "c0293fc00c8fe5e0ec595fa55e54e787d692cb990bec5f54ca6cbce3e02e9905",
+      "links": [
+        "http://lhmd.top/atas",
+        "https://github.com/ziplab/ATAS",
+        "https://huggingface.co/papers/2610.20571",
+        "https://arxiv.org/abs/2610.20571",
+        "https://arxiv.org/pdf/2610.20571",
+        "https://arxiv.org/pdf/2610.20571#page=1"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W42/world-state-agentic-video-阅读报告.html"
+    },
+    "destinations": [
+      "sys-video-state"
+    ]
+  },
+  {
+    "source": {
+      "id": "s126",
+      "path": "outputs/weekly-papers-content-revision/2026-W43/bizagentbench-long-horizon-agents-阅读报告.html",
+      "title": "BizAgentBench：面向真实业务长程 Agent 的隐藏挑战 — 深度阅读报告",
+      "group": "systems",
+      "sha256": "4b10ddc8244261f3b861549774d5657a107ae0bc21ad18a74ef2444639292822",
+      "links": [
+        "https://huggingface.co/papers/2610.20424",
+        "https://arxiv.org/abs/2610.20424",
+        "https://arxiv.org/pdf/2610.20424",
+        "https://arxiv.org/pdf/2610.20424#page=2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W43/bizagentbench-long-horizon-agents-阅读报告.html"
+    },
+    "destinations": [
+      "sys-benchmark"
+    ]
+  },
+  {
+    "source": {
+      "id": "s127",
+      "path": "outputs/weekly-papers-content-revision/2026-W43/egoxperience-egocentric-representations-阅读报告.html",
+      "title": "EgoXperience：从人类经验学习世界系自我中心表示 — 深度阅读报告",
+      "group": "extensions",
+      "sha256": "27cd51c8ced6bc9a5d56c3789850b22f092d1c9697d3871ad0c381cfd9e24a8a",
+      "links": [
+        "https://ropedia.github.io/EgoXperience",
+        "https://github.com/Ropedia/EgoXperience",
+        "https://huggingface.co/collections/ropedia-ai/egoxperience",
+        "https://huggingface.co/papers/2610.26625",
+        "https://arxiv.org/abs/2610.26625",
+        "https://arxiv.org/html/2610.26625v1#S3.SS1",
+        "https://arxiv.org/html/2610.26625v1#S3.SS3",
+        "https://arxiv.org/html/2610.26625v1#S4.SS2",
+        "https://arxiv.org/html/2610.26625v1#S4.SS3",
+        "https://arxiv.org/html/2610.26625v1#S3.F2",
+        "https://arxiv.org/html/2610.26625v1#S3.E1",
+        "https://arxiv.org/html/2610.26625v1#S3.E2",
+        "https://arxiv.org/html/2610.26625v1#bib.bib25",
+        "https://arxiv.org/html/2610.26625v1#bib.bib33",
+        "https://arxiv.org/html/2610.26625v1#bib.bib12",
+        "https://arxiv.org/html/2610.26625v1#bib.bib17",
+        "https://arxiv.org/html/2610.26625v1#bib.bib20",
+        "https://arxiv.org/html/2610.26625v1#bib.bib1",
+        "https://arxiv.org/html/2610.26625v1#bib.bib49",
+        "https://arxiv.org/html/2610.26625v1#bib.bib41",
+        "https://arxiv.org/html/2610.26625v1#bib.bib42",
+        "https://arxiv.org/html/2610.26625v1#bib.bib3",
+        "https://arxiv.org/html/2610.26625v1#S3.T1",
+        "https://arxiv.org/html/2610.26625v1#S4.T3"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W43/egoxperience-egocentric-representations-阅读报告.html"
+    },
+    "destinations": [
+      "ext-world-representation"
+    ]
+  },
+  {
+    "source": {
+      "id": "s128",
+      "path": "outputs/weekly-papers-content-revision/2026-W43/gpt6-astra-embodied-intelligence-阅读报告.html",
+      "title": "Has GPT-6-Astra Achieved Embodied Intelligence? 深度阅读报告",
+      "group": "extensions",
+      "sha256": "cb6ad824aaa93e3b5abaea3fe48bbb0d1557345453cd8f296f7f5ceffaaf2a9b",
+      "links": [
+        "https://www.sensenova.ai/has-gpt-6-astra-achieved-embodied-intelligence",
+        "https://huggingface.co/papers/2610.22471",
+        "https://arxiv.org/abs/2610.22471",
+        "https://arxiv.org/html/2610.22471v1#S2.SS1",
+        "https://arxiv.org/html/2610.22471v1#S2.SS2",
+        "https://arxiv.org/html/2610.22471v1#S2.SS3",
+        "https://arxiv.org/html/2610.22471v1#S3",
+        "https://arxiv.org/html/2610.22471v1#S4",
+        "https://arxiv.org/html/2610.22471v1#S0.F1",
+        "https://arxiv.org/html/2610.22471v1#S11",
+        "https://arxiv.org/html/2610.22471v1#S4.T1",
+        "https://arxiv.org/html/2610.22471v1#bib.bib90",
+        "https://arxiv.org/html/2610.22471v1#bib.bib41",
+        "https://arxiv.org/html/2610.22471v1#bib.bib42",
+        "https://arxiv.org/html/2610.22471v1#bib.bib9",
+        "https://arxiv.org/html/2610.22471v1#bib.bib138",
+        "https://arxiv.org/html/2610.22471v1#bib.bib181",
+        "https://arxiv.org/html/2610.22471v1#bib.bib91",
+        "https://arxiv.org/html/2610.22471v1#bib.bib139",
+        "https://arxiv.org/html/2610.22471v1#bib.bib114",
+        "https://arxiv.org/html/2610.22471v1#bib.bib115",
+        "https://arxiv.org/html/2610.22471v1#bib.bib140",
+        "https://arxiv.org/html/2610.22471v1#bib.bib93",
+        "https://arxiv.org/html/2610.22471v1#bib.bib30",
+        "https://arxiv.org/html/2610.22471v1#bib.bib92",
+        "https://arxiv.org/html/2610.22471v1#bib.bib95",
+        "https://arxiv.org/html/2610.22471v1#bib.bib141",
+        "https://arxiv.org/html/2610.22471v1#bib.bib142",
+        "https://arxiv.org/html/2610.22471v1#bib.bib103",
+        "https://arxiv.org/html/2610.22471v1#bib.bib96",
+        "https://arxiv.org/html/2610.22471v1#bib.bib143",
+        "https://arxiv.org/html/2610.22471v1#S9.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W43/gpt6-astra-embodied-intelligence-阅读报告.html"
+    },
+    "destinations": [
+      "ext-robotics"
+    ]
+  },
+  {
+    "source": {
+      "id": "s129",
+      "path": "outputs/weekly-papers-content-revision/2026-W43/holi-world-ego-intelligence-阅读报告.html",
+      "title": "Holi-World：从人类自我中心经验构建整体性世界智能 — 深度阅读报告",
+      "group": "extensions",
+      "sha256": "d9c1085e8df861c4a566512de716814733cee9537d9d7afc9f490152f8485547",
+      "links": [
+        "https://github.com/Ropedia/holi-world",
+        "https://huggingface.co/ropedia-ai/holiworld-vl",
+        "https://huggingface.co/datasets/ropedia-ai/holiworld-data",
+        "https://huggingface.co/papers/2610.26549",
+        "https://arxiv.org/abs/2610.26549",
+        "https://arxiv.org/pdf/2610.26549",
+        "https://arxiv.org/pdf/2610.26549#page=1"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W43/holi-world-ego-intelligence-阅读报告.html"
+    },
+    "destinations": [
+      "ext-world-representation"
+    ]
+  },
+  {
+    "source": {
+      "id": "s130",
+      "path": "outputs/weekly-papers-content-revision/2026-W43/matrix-game-playable-worlds-阅读报告.html",
+      "title": "Matrix-Game 4.0 深度阅读报告：实时可玩游戏世界",
+      "group": "extensions",
+      "sha256": "12bb0de33a399af47003ac81e3894f9dbab751d8025cb825f764e37072f950af",
+      "links": [
+        "https://arxiv.org/abs/2610.27999",
+        "https://huggingface.co/papers/2610.27999",
+        "https://arxiv.org/html/2610.27999v1#S2",
+        "https://arxiv.org/html/2610.27999v1#S4",
+        "https://arxiv.org/html/2610.27999v1#S5",
+        "https://arxiv.org/html/2610.27999v1#S6",
+        "https://arxiv.org/html/2610.27999v1#S2.F3",
+        "https://arxiv.org/html/2610.27999v1#S3.T1",
+        "https://arxiv.org/html/2610.27999v1#S5.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W43/matrix-game-playable-worlds-阅读报告.html"
+    },
+    "destinations": [
+      "ext-world-models"
+    ]
+  },
+  {
+    "source": {
+      "id": "s131",
+      "path": "outputs/weekly-papers-content-revision/2026-W43/open-scientific-research-agents-阅读报告.html",
+      "title": "Into the Unknown：开放科学问题上的 AI Agent 基准 · 深度阅读报告",
+      "group": "systems",
+      "sha256": "116a69bbfdf1be3e9772dd6b8acfe0f48692f5e5c95932f2a693047e427f550b",
+      "links": [
+        "https://huggingface.co/papers/2610.19159",
+        "https://arxiv.org/abs/2610.19159",
+        "https://arxiv.org/html/2610.19159v1#S2",
+        "https://arxiv.org/html/2610.19159v1#S2.SS1",
+        "https://arxiv.org/html/2610.19159v1#S1.F1",
+        "https://arxiv.org/html/2610.19159v1#S2.Ex1",
+        "https://arxiv.org/html/2610.19159v1#S2.Ex2",
+        "https://arxiv.org/html/2610.19159v1#S2.Ex3",
+        "https://arxiv.org/html/2610.19159v1#S2.SS1.SSS0.Px4.tab1"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W43/open-scientific-research-agents-阅读报告.html"
+    },
+    "destinations": [
+      "sys-science"
+    ]
+  },
+  {
+    "source": {
+      "id": "s132",
+      "path": "outputs/weekly-papers-content-revision/2026-W43/par-length-generalization-阅读报告.html",
+      "title": "PAR: Progress-Aligned Recurrence 深度阅读报告",
+      "group": "architecture",
+      "sha256": "f10d9ca466f1073992ba4f07f9acc4a17a746b1b3c176c5f5fce0293acdc6d85",
+      "links": [
+        "https://huggingface.co/papers/2610.27628",
+        "https://arxiv.org/abs/2610.27628",
+        "https://arxiv.org/pdf/2610.27628",
+        "https://arxiv.org/pdf/2610.27628#page=3"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W43/par-length-generalization-阅读报告.html"
+    },
+    "destinations": [
+      "arch-recurrence"
+    ]
+  },
+  {
+    "source": {
+      "id": "s133",
+      "path": "outputs/weekly-papers-content-revision/2026-W43/peft-brain-encoding-阅读报告.html",
+      "title": "Scaling Parameter-Efficient Fine-Tuning for Brain Encoding（BrainLoRA）阅读报告",
+      "group": "extensions",
+      "sha256": "d4b2b4d8dcd573673064c839ab2d5d12c1de7955d8ebc3776a7e28a36f5a42a1",
+      "links": [
+        "https://github.com/zfying/brain-lora",
+        "https://huggingface.co/papers/2610.26802",
+        "https://arxiv.org/abs/2610.26802",
+        "https://arxiv.org/html/2610.26802v1#S4",
+        "https://arxiv.org/html/2610.26802v1#S5.SS1",
+        "https://arxiv.org/html/2610.26802v1#S5.SS2",
+        "https://arxiv.org/html/2610.26802v1#S5.SS3",
+        "https://arxiv.org/html/2610.26802v1#S12",
+        "https://arxiv.org/html/2610.26802v1#S4.F2",
+        "https://arxiv.org/html/2610.26802v1#S10",
+        "https://arxiv.org/html/2610.26802v1#bib.bib10",
+        "https://arxiv.org/html/2610.26802v1#bib.bib16",
+        "https://arxiv.org/html/2610.26802v1#bib.bib6",
+        "https://arxiv.org/html/2610.26802v1#S5.T1",
+        "https://arxiv.org/html/2610.26802v1#S5.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W43/peft-brain-encoding-阅读报告.html"
+    },
+    "destinations": [
+      "ext-data"
+    ]
+  },
+  {
+    "source": {
+      "id": "s134",
+      "path": "outputs/weekly-papers-content-revision/2026-W43/ropedia-w0-world-models-阅读报告.html",
+      "title": "Ropedia W0 跨本体运动操作世界模型 深度阅读报告",
+      "group": "extensions",
+      "sha256": "488bcfb6369913ba9b39843bfc09628b48267700da0546dc3b7ac6a2b8b97989",
+      "links": [
+        "https://ropedia.github.io/ropedia-w0/",
+        "https://arxiv.org/abs/2610.26855",
+        "https://huggingface.co/papers/2610.26855",
+        "https://arxiv.org/html/2610.26855v1#S3",
+        "https://arxiv.org/html/2610.26855v1#S4",
+        "https://arxiv.org/html/2610.26855v1#S6.SS2",
+        "https://arxiv.org/html/2610.26855v1#S6.SS3",
+        "https://arxiv.org/html/2610.26855v1#S6.SS4",
+        "https://arxiv.org/html/2610.26855v1#S2.F2",
+        "https://arxiv.org/html/2610.26855v1#S4.E1",
+        "https://arxiv.org/html/2610.26855v1#S4.E2",
+        "https://arxiv.org/html/2610.26855v1#S4.E3",
+        "https://arxiv.org/html/2610.26855v1#S4.E4",
+        "https://arxiv.org/html/2610.26855v1#S5.T1",
+        "https://arxiv.org/html/2610.26855v1#bib.bib68",
+        "https://arxiv.org/html/2610.26855v1#bib.bib66",
+        "https://arxiv.org/html/2610.26855v1#bib.bib51",
+        "https://arxiv.org/html/2610.26855v1#bib.bib106",
+        "https://arxiv.org/html/2610.26855v1#A3.SS1",
+        "https://arxiv.org/html/2610.26855v1#S6.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W43/ropedia-w0-world-models-阅读报告.html"
+    },
+    "destinations": [
+      "ext-world-models"
+    ]
+  },
+  {
+    "source": {
+      "id": "s135",
+      "path": "outputs/weekly-papers-content-revision/2026-W43/streameval-streaming-video-阅读报告.html",
+      "title": "StreamEval：交互式流式视频生成模型评测基准 · 深度阅读报告",
+      "group": "extensions",
+      "sha256": "49428d66887e67710f8ad5d0f14beec1d7aa09a8a1d13cf6316cf94a60aaf339",
+      "links": [
+        "https://streameval.ai",
+        "https://github.com/StreamEval/StreamEval",
+        "https://huggingface.co/datasets/StreamEval/StreamEval",
+        "https://huggingface.co/papers/2610.28402",
+        "https://arxiv.org/abs/2610.28402",
+        "https://arxiv.org/html/2610.28402v1#S2",
+        "https://arxiv.org/html/2610.28402v1#S3.SS1",
+        "https://arxiv.org/html/2610.28402v1#S3.SS2",
+        "https://arxiv.org/html/2610.28402v1#S3.SS3",
+        "https://arxiv.org/html/2610.28402v1#S0.F1",
+        "https://arxiv.org/html/2610.28402v1#S3.E1",
+        "https://arxiv.org/html/2610.28402v1#S3.E2",
+        "https://arxiv.org/html/2610.28402v1#S3.E3",
+        "https://arxiv.org/html/2610.28402v1#bib.bib22",
+        "https://arxiv.org/html/2610.28402v1#bib.bib9",
+        "https://arxiv.org/html/2610.28402v1#bib.bib24",
+        "https://arxiv.org/html/2610.28402v1#bib.bib47",
+        "https://arxiv.org/html/2610.28402v1#bib.bib48",
+        "https://arxiv.org/html/2610.28402v1#bib.bib49",
+        "https://arxiv.org/html/2610.28402v1#bib.bib51",
+        "https://arxiv.org/html/2610.28402v1#bib.bib50",
+        "https://arxiv.org/html/2610.28402v1#bib.bib60",
+        "https://arxiv.org/html/2610.28402v1#bib.bib25",
+        "https://arxiv.org/html/2610.28402v1#bib.bib32",
+        "https://arxiv.org/html/2610.28402v1#bib.bib43",
+        "https://arxiv.org/html/2610.28402v1#bib.bib20",
+        "https://arxiv.org/html/2610.28402v1#bib.bib92",
+        "https://arxiv.org/html/2610.28402v1#bib.bib1",
+        "https://arxiv.org/html/2610.28402v1#bib.bib2",
+        "https://arxiv.org/html/2610.28402v1#bib.bib52",
+        "https://arxiv.org/html/2610.28402v1#bib.bib38",
+        "https://arxiv.org/html/2610.28402v1#bib.bib45",
+        "https://arxiv.org/html/2610.28402v1#S2.T1",
+        "https://arxiv.org/html/2610.28402v1#S3.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W43/streameval-streaming-video-阅读报告.html"
+    },
+    "destinations": [
+      "ext-world-models"
+    ]
+  },
+  {
+    "source": {
+      "id": "s136",
+      "path": "outputs/weekly-papers-content-revision/2026-W44/chrono-replay-spatial-intelligence-阅读报告.html",
+      "title": "ChronoReplay：流式空间智能阅读报告",
+      "group": "extensions",
+      "sha256": "95350a1966c5a1791a8c4af97bd190eaa308ba895a57b449bbdb5f1361c89545",
+      "links": [
+        "https://github.com/yihaohu0118/ChronoReplay",
+        "https://yihaohu0118.github.io/ChronoReplay/",
+        "https://huggingface.co/papers/2610.34283",
+        "https://arxiv.org/abs/2610.34283",
+        "https://arxiv.org/html/2610.34283v1#S3",
+        "https://arxiv.org/html/2610.34283v1#S4",
+        "https://arxiv.org/html/2610.34283v1#S5.SS3",
+        "https://arxiv.org/html/2610.34283v1#S5.SS4",
+        "https://arxiv.org/html/2610.34283v1#S4.F2",
+        "https://arxiv.org/html/2610.34283v1#S3.E1",
+        "https://arxiv.org/html/2610.34283v1#S4.E2",
+        "https://arxiv.org/html/2610.34283v1#S4.E3",
+        "https://arxiv.org/html/2610.34283v1#S4.E4",
+        "https://arxiv.org/html/2610.34283v1#S5.T1",
+        "https://arxiv.org/html/2610.34283v1#S5.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W44/chrono-replay-spatial-intelligence-阅读报告.html"
+    },
+    "destinations": [
+      "ext-world-representation"
+    ]
+  },
+  {
+    "source": {
+      "id": "s137",
+      "path": "outputs/weekly-papers-content-revision/2026-W44/memory-tax-agent-memory-阅读报告.html",
+      "title": "Memory Tax: Dissecting the Net Value of Agent Memory 阅读报告",
+      "group": "systems",
+      "sha256": "8099d65aca58583864b7072fe31e47036bb7c274d43c74af3c9a13a2310e59d8",
+      "links": [
+        "https://hexuan21.github.io/MemoryTax/",
+        "https://huggingface.co/papers/2610.34073",
+        "https://arxiv.org/abs/2610.34073",
+        "https://arxiv.org/html/2610.34073v1#S3",
+        "https://arxiv.org/html/2610.34073v1#S4",
+        "https://arxiv.org/html/2610.34073v1#S5",
+        "https://arxiv.org/html/2610.34073v1#S6",
+        "https://arxiv.org/html/2610.34073v1#S3.F1",
+        "https://arxiv.org/html/2610.34073v1#S4.SS5",
+        "https://arxiv.org/html/2610.34073v1#A1.SS5",
+        "https://arxiv.org/html/2610.34073v1#S3.T1",
+        "https://arxiv.org/html/2610.34073v1#S4.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W44/memory-tax-agent-memory-阅读报告.html"
+    },
+    "destinations": [
+      "ch12",
+      "sys-memory"
+    ]
+  },
+  {
+    "source": {
+      "id": "s138",
+      "path": "outputs/weekly-papers-content-revision/2026-W44/multiscale-policy-optimization-阅读报告.html",
+      "title": "阅读报告：Multiscale Policy Optimization for Long-Horizon LLM Agents",
+      "group": "training",
+      "sha256": "50a121a9a85cf1a15347d4e4bc4d77d6c0715d1cd1e6606c17953b68f6705d36",
+      "links": [
+        "https://huggingface.co/papers/2610.35013",
+        "https://arxiv.org/abs/2610.35013",
+        "https://arxiv.org/html/2610.35013v1#S3",
+        "https://arxiv.org/html/2610.35013v1#S4",
+        "https://arxiv.org/html/2610.35013v1#S5",
+        "https://arxiv.org/html/2610.35013v1#S6.SS5",
+        "https://arxiv.org/html/2610.35013v1#A3.F7",
+        "https://arxiv.org/html/2610.35013v1#S3.E1",
+        "https://arxiv.org/html/2610.35013v1#S3.E2",
+        "https://arxiv.org/html/2610.35013v1#S3.E3",
+        "https://arxiv.org/html/2610.35013v1#S3.E4",
+        "https://arxiv.org/html/2610.35013v1#S6.T1",
+        "https://arxiv.org/html/2610.35013v1#S6.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W44/multiscale-policy-optimization-阅读报告.html"
+    },
+    "destinations": [
+      "train-trajectory"
+    ]
+  },
+  {
+    "source": {
+      "id": "s139",
+      "path": "outputs/weekly-papers-content-revision/2026-W44/pdrvla-physical-dynamics-vla-阅读报告.html",
+      "title": "PDRVLA：带物理动力学表示的视觉-语言-动作模型 —— 阅读报告",
+      "group": "extensions",
+      "sha256": "108bfc467bed9f46d97fc39e300ffd9aa7a036710e02ece36a6cd5f85619910d",
+      "links": [
+        "https://huggingface.co/papers/2610.37381",
+        "https://arxiv.org/abs/2610.37381",
+        "https://arxiv.org/html/2610.37381v1#S3",
+        "https://arxiv.org/html/2610.37381v1#S4",
+        "https://arxiv.org/html/2610.37381v1#S5.SS3",
+        "https://arxiv.org/html/2610.37381v1#S0.F1",
+        "https://arxiv.org/html/2610.37381v1#S3.E2",
+        "https://arxiv.org/html/2610.37381v1#S3.E3",
+        "https://arxiv.org/html/2610.37381v1#S4.E4",
+        "https://arxiv.org/html/2610.37381v1#S4.E5",
+        "https://arxiv.org/html/2610.37381v1#S2.T1",
+        "https://arxiv.org/html/2610.37381v1#S2.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W44/pdrvla-physical-dynamics-vla-阅读报告.html"
+    },
+    "destinations": [
+      "ext-robotics"
+    ]
+  },
+  {
+    "source": {
+      "id": "s140",
+      "path": "outputs/weekly-papers-content-revision/2026-W44/streaming-av-target-speaker-extraction-阅读报告.html",
+      "title": "Falcon：面向真实声学场景的高效流式音视频目标说话人抽取 · 阅读报告",
+      "group": "extensions",
+      "sha256": "9955a06132fcef9bf03828906bd3c5fc2438daf485bcab77ec9c32382dbd3f6e",
+      "links": [
+        "https://cslikai.cn/Falcon/",
+        "https://huggingface.co/papers/2610.32749",
+        "https://arxiv.org/abs/2610.32749",
+        "https://arxiv.org/html/2610.32749v1#S3",
+        "https://arxiv.org/html/2610.32749v1#S4",
+        "https://arxiv.org/html/2610.32749v1#S6.SS2",
+        "https://arxiv.org/html/2610.32749v1#S6.SS3",
+        "https://arxiv.org/html/2610.32749v1#S6.SS4",
+        "https://arxiv.org/html/2610.32749v1#S4.F2",
+        "https://arxiv.org/html/2610.32749v1#S4.E1",
+        "https://arxiv.org/html/2610.32749v1#S4.E2",
+        "https://arxiv.org/html/2610.32749v1#S4.E3",
+        "https://arxiv.org/html/2610.32749v1#S4.E4",
+        "https://arxiv.org/html/2610.32749v1#bib.bib24",
+        "https://arxiv.org/html/2610.32749v1#bib.bib9",
+        "https://arxiv.org/html/2610.32749v1#bib.bib10",
+        "https://arxiv.org/html/2610.32749v1#bib.bib11",
+        "https://arxiv.org/html/2610.32749v1#bib.bib21",
+        "https://arxiv.org/html/2610.32749v1#S2.T1",
+        "https://arxiv.org/html/2610.32749v1#S3.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W44/streaming-av-target-speaker-extraction-阅读报告.html"
+    },
+    "destinations": [
+      "ext-speech"
+    ]
+  },
+  {
+    "source": {
+      "id": "s141",
+      "path": "outputs/weekly-papers-content-revision/2026-W44/streamvibe-proactive-video-agents-阅读报告.html",
+      "title": "StreamVibe: Proactive Video Agents for Evolving User Intent · 阅读报告",
+      "group": "systems",
+      "sha256": "e02fabbe63810008381e1164e55b9ebe3633bce6f3cacf3f07e9b9931568fee5",
+      "links": [
+        "https://stream-vibe.github.io",
+        "https://huggingface.co/papers/2610.34662",
+        "https://arxiv.org/abs/2610.34662",
+        "https://arxiv.org/html/2610.34662v1#S3",
+        "https://arxiv.org/html/2610.34662v1#S4",
+        "https://arxiv.org/html/2610.34662v1#S5",
+        "https://arxiv.org/html/2610.34662v1#A1",
+        "https://arxiv.org/html/2610.34662v1#S0.F1",
+        "https://arxiv.org/html/2610.34662v1#S4.E1",
+        "https://arxiv.org/html/2610.34662v1#S4.E2",
+        "https://arxiv.org/html/2610.34662v1#bib.bib54",
+        "https://arxiv.org/html/2610.34662v1#bib.bib22",
+        "https://arxiv.org/html/2610.34662v1#bib.bib38",
+        "https://arxiv.org/html/2610.34662v1#bib.bib25",
+        "https://arxiv.org/html/2610.34662v1#bib.bib43",
+        "https://arxiv.org/html/2610.34662v1#bib.bib29",
+        "https://arxiv.org/html/2610.34662v1#bib.bib60",
+        "https://arxiv.org/html/2610.34662v1#S3.T1",
+        "https://arxiv.org/html/2610.34662v1#S5.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W44/streamvibe-proactive-video-agents-阅读报告.html"
+    },
+    "destinations": [
+      "sys-video-state"
+    ]
+  },
+  {
+    "source": {
+      "id": "s142",
+      "path": "outputs/weekly-papers-content-revision/2026-W44/trajectory2gym-interaction-synthesis-阅读报告.html",
+      "title": "Trajectory2Gym：面向工具使用智能体的决策接地组合式交互合成 · 阅读报告",
+      "group": "systems",
+      "sha256": "105d62125edee176b91c34364217acd167d7472819da3f4b0ff2bbfe34765ff2",
+      "links": [
+        "https://yihaohu0118.github.io/Trajectory2Gym-page/",
+        "https://github.com/yihaohu0118/Trajectory2Gym",
+        "https://huggingface.co/datasets/mis2/Trajectory2gym",
+        "https://huggingface.co/papers/2610.33568",
+        "https://arxiv.org/abs/2610.33568",
+        "https://arxiv.org/html/2610.33568v1#S3",
+        "https://arxiv.org/html/2610.33568v1#S4",
+        "https://arxiv.org/html/2610.33568v1#S5",
+        "https://arxiv.org/html/2610.33568v1#A1",
+        "https://arxiv.org/html/2610.33568v1#S4.F2",
+        "https://arxiv.org/html/2610.33568v1#S3.E1",
+        "https://arxiv.org/html/2610.33568v1#S3.E2",
+        "https://arxiv.org/html/2610.33568v1#S4.E3",
+        "https://arxiv.org/html/2610.33568v1#S4.E4",
+        "https://arxiv.org/html/2610.33568v1#bib.bib27",
+        "https://arxiv.org/html/2610.33568v1#bib.bib44",
+        "https://arxiv.org/html/2610.33568v1#bib.bib95",
+        "https://arxiv.org/html/2610.33568v1#bib.bib11",
+        "https://arxiv.org/html/2610.33568v1#bib.bib94",
+        "https://arxiv.org/html/2610.33568v1#A6.SS1",
+        "https://arxiv.org/html/2610.33568v1#S5.T1",
+        "https://arxiv.org/html/2610.33568v1#bib.bib17",
+        "https://arxiv.org/html/2610.33568v1#S5.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W44/trajectory2gym-interaction-synthesis-阅读报告.html"
+    },
+    "destinations": [
+      "ch11",
+      "sys-environment-data"
+    ]
+  },
+  {
+    "source": {
+      "id": "s143",
+      "path": "outputs/weekly-papers-content-revision/2026-W44/trial-by-trace-agent-harness-阅读报告.html",
+      "title": "Trial by Trace：AI Agent Harness 可靠性基准阅读报告",
+      "group": "systems",
+      "sha256": "30fada6b66096a35603da6ae572d283ff974acc6a7fda88e477d66d846cf921c",
+      "links": [
+        "https://github.com/TraceLite-AI/TraceTrial-Bench",
+        "https://tracelite.ai/trial-by-trace",
+        "https://huggingface.co/TraceLite-AI",
+        "https://huggingface.co/papers/2610.32285",
+        "https://arxiv.org/abs/2610.32285",
+        "https://arxiv.org/html/2610.32285v1#S2",
+        "https://arxiv.org/html/2610.32285v1#S3",
+        "https://arxiv.org/html/2610.32285v1#S4",
+        "https://arxiv.org/html/2610.32285v1#S5",
+        "https://arxiv.org/html/2610.32285v1#S3.F2",
+        "https://arxiv.org/html/2610.32285v1#S2.E1",
+        "https://arxiv.org/html/2610.32285v1#S3.E2",
+        "https://arxiv.org/html/2610.32285v1#S3.E3",
+        "https://arxiv.org/html/2610.32285v1#S3.E4",
+        "https://arxiv.org/html/2610.32285v1#S3.T1",
+        "https://arxiv.org/html/2610.32285v1#S3.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W44/trial-by-trace-agent-harness-阅读报告.html"
+    },
+    "destinations": [
+      "ch12",
+      "sys-trace"
+    ]
+  },
+  {
+    "source": {
+      "id": "s144",
+      "path": "outputs/weekly-papers-content-revision/2026-W44/trinity-recursive-self-improvement-阅读报告.html",
+      "title": "The Trinity：能力驱动的多模态智能体递归自我改进 — 阅读报告",
+      "group": "systems",
+      "sha256": "5774b080963f7a3108a49e80530bd73dd3b66c7f05ade0922dad5dbe72e9e9d4",
+      "links": [
+        "https://trinity-rsi.github.io/",
+        "https://github.com/InfRec-Cardinal/The-Trinity",
+        "https://huggingface.co/papers/2610.36077",
+        "https://arxiv.org/abs/2610.36077",
+        "https://arxiv.org/html/2610.36077v1#S3",
+        "https://arxiv.org/html/2610.36077v1#S4.SS2",
+        "https://arxiv.org/html/2610.36077v1#S4.SS3",
+        "https://arxiv.org/html/2610.36077v1#S4.SS4",
+        "https://arxiv.org/html/2610.36077v1#S3.F2",
+        "https://arxiv.org/html/2610.36077v1#S3.E3",
+        "https://arxiv.org/html/2610.36077v1#S3.E4",
+        "https://arxiv.org/html/2610.36077v1#S3.E6",
+        "https://arxiv.org/html/2610.36077v1#S3.E7",
+        "https://arxiv.org/html/2610.36077v1#bib.bib77",
+        "https://arxiv.org/html/2610.36077v1#bib.bib92",
+        "https://arxiv.org/html/2610.36077v1#bib.bib102",
+        "https://arxiv.org/html/2610.36077v1#bib.bib87",
+        "https://arxiv.org/html/2610.36077v1#bib.bib90",
+        "https://arxiv.org/html/2610.36077v1#bib.bib66",
+        "https://arxiv.org/html/2610.36077v1#bib.bib99",
+        "https://arxiv.org/html/2610.36077v1#bib.bib107",
+        "https://arxiv.org/html/2610.36077v1#bib.bib114",
+        "https://arxiv.org/html/2610.36077v1#bib.bib72",
+        "https://arxiv.org/html/2610.36077v1#bib.bib82",
+        "https://arxiv.org/html/2610.36077v1#bib.bib97",
+        "https://arxiv.org/html/2610.36077v1#bib.bib98",
+        "https://arxiv.org/html/2610.36077v1#bib.bib80",
+        "https://arxiv.org/html/2610.36077v1#bib.bib85",
+        "https://arxiv.org/html/2610.36077v1#bib.bib83",
+        "https://arxiv.org/html/2610.36077v1#bib.bib113",
+        "https://arxiv.org/html/2610.36077v1#bib.bib111",
+        "https://arxiv.org/html/2610.36077v1#bib.bib73",
+        "https://arxiv.org/html/2610.36077v1#bib.bib75",
+        "https://arxiv.org/html/2610.36077v1#bib.bib84",
+        "https://arxiv.org/html/2610.36077v1#bib.bib94",
+        "https://arxiv.org/html/2610.36077v1#bib.bib93",
+        "https://arxiv.org/html/2610.36077v1#bib.bib67",
+        "https://arxiv.org/html/2610.36077v1#bib.bib79",
+        "https://arxiv.org/html/2610.36077v1#bib.bib95",
+        "https://arxiv.org/html/2610.36077v1#bib.bib96",
+        "https://arxiv.org/html/2610.36077v1#bib.bib101",
+        "https://arxiv.org/html/2610.36077v1#bib.bib103",
+        "https://arxiv.org/html/2610.36077v1#bib.bib104",
+        "https://arxiv.org/html/2610.36077v1#bib.bib105",
+        "https://arxiv.org/html/2610.36077v1#bib.bib71",
+        "https://arxiv.org/html/2610.36077v1#bib.bib74",
+        "https://arxiv.org/html/2610.36077v1#bib.bib86",
+        "https://arxiv.org/html/2610.36077v1#bib.bib78",
+        "https://arxiv.org/html/2610.36077v1#bib.bib88",
+        "https://arxiv.org/html/2610.36077v1#bib.bib89",
+        "https://arxiv.org/html/2610.36077v1#bib.bib91",
+        "https://arxiv.org/html/2610.36077v1#bib.bib108",
+        "https://arxiv.org/html/2610.36077v1#bib.bib109",
+        "https://arxiv.org/html/2610.36077v1#bib.bib110",
+        "https://arxiv.org/html/2610.36077v1#bib.bib100",
+        "https://arxiv.org/html/2610.36077v1#bib.bib81",
+        "https://arxiv.org/html/2610.36077v1#bib.bib112",
+        "https://arxiv.org/html/2610.36077v1#bib.bib106",
+        "https://arxiv.org/html/2610.36077v1#S4.T1",
+        "https://arxiv.org/html/2610.36077v1#S4.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W44/trinity-recursive-self-improvement-阅读报告.html"
+    },
+    "destinations": [
+      "ch12",
+      "sys-self-improvement"
+    ]
+  },
+  {
+    "source": {
+      "id": "s145",
+      "path": "outputs/weekly-papers-content-revision/2026-W44/video-world-interaction-literacy-阅读报告.html",
+      "title": "Reading, Writing, Sharing, and Interacting with the World through Video — 阅读报告",
+      "group": "extensions",
+      "sha256": "37a5c3a5ad3b9343e5f8065ec6e8b81275c36043074bd8264e60c9caca3401ad",
+      "links": [
+        "https://vid-gen.github.io/video-world-model-survey",
+        "https://github.com/vid-gen/awesome-video-world-model",
+        "https://huggingface.co/papers/2610.31668",
+        "https://arxiv.org/abs/2610.31668",
+        "https://arxiv.org/html/2610.31668v1#S3",
+        "https://arxiv.org/html/2610.31668v1#S4",
+        "https://arxiv.org/html/2610.31668v1#S5",
+        "https://arxiv.org/html/2610.31668v1#S6",
+        "https://arxiv.org/html/2610.31668v1#S7.F8",
+        "https://arxiv.org/html/2610.31668v1#S3.Ex1",
+        "https://arxiv.org/html/2610.31668v1#S3.Ex2",
+        "https://arxiv.org/html/2610.31668v1#S4.E1",
+        "https://arxiv.org/html/2610.31668v1#S4.E2",
+        "https://arxiv.org/html/2610.31668v1#S3.SS1",
+        "https://arxiv.org/html/2610.31668v1#S8.F10",
+        "https://arxiv.org/html/2610.31668v1#S4.SS2",
+        "https://arxiv.org/html/2610.31668v1#S4.SS3",
+        "https://arxiv.org/html/2610.31668v1#S2.T1",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx208",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx109",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx358",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx420",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx222",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx327",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx260",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx291",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx5",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx416",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx193",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx427",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx73",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx17",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx346",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx198",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx406",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx248",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx647",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx501",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx298",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx111",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx374",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx310",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx466",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx7",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx96",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx575",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx49",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx241",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx34",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx386",
+        "https://arxiv.org/html/2610.31668v1#bib.bibx614",
+        "https://arxiv.org/html/2610.31668v1#S3.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W44/video-world-interaction-literacy-阅读报告.html"
+    },
+    "destinations": [
+      "ext-world-models"
+    ]
+  },
+  {
+    "source": {
+      "id": "s146",
+      "path": "outputs/weekly-papers-content-revision/2026-W45/coworkos-agent-coworkers-阅读报告.html",
+      "title": "CoworkOS：面向真实世界自动化的可扩展 Agent 同事 · 阅读报告",
+      "group": "systems",
+      "sha256": "815586b0f103683634b77c3c9264daee6e3217fe87c0582447b6a78bdcceb11c",
+      "links": [
+        "https://github.com/RUC-NLPIR/CoworkOS",
+        "https://coworkos-ai.github.io",
+        "https://huggingface.co/papers/2611.03178",
+        "https://arxiv.org/abs/2611.03178",
+        "https://arxiv.org/html/2611.03178v1#S3.SS1",
+        "https://arxiv.org/html/2611.03178v1#S3.SS2",
+        "https://arxiv.org/html/2611.03178v1#S3.SS3",
+        "https://arxiv.org/html/2611.03178v1#S4.SS3",
+        "https://arxiv.org/html/2611.03178v1#S0.F1",
+        "https://arxiv.org/html/2611.03178v1#S3.E3",
+        "https://arxiv.org/html/2611.03178v1#S3.E4",
+        "https://arxiv.org/html/2611.03178v1#S3.E5",
+        "https://arxiv.org/html/2611.03178v1#S3.E6",
+        "https://arxiv.org/html/2611.03178v1#A1.SS1",
+        "https://arxiv.org/html/2611.03178v1#S4.T1",
+        "https://arxiv.org/html/2611.03178v1#A1.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W45/coworkos-agent-coworkers-阅读报告.html"
+    },
+    "destinations": [
+      "ch10",
+      "sys-harness-products"
+    ]
+  },
+  {
+    "source": {
+      "id": "s147",
+      "path": "outputs/weekly-papers-content-revision/2026-W45/moviedit-multishot-editing-阅读报告.html",
+      "title": "MoviEdit：长篇幅多镜头视频编辑阅读报告",
+      "group": "extensions",
+      "sha256": "c9f5b4b781a18f250d856b873d66d0a5f1b44b14e4ec693fcfe56b3487b57f63",
+      "links": [
+        "https://huggingface.co/papers/2611.02737",
+        "https://arxiv.org/abs/2611.02737",
+        "https://arxiv.org/html/2611.02737v1#S3.SS1",
+        "https://arxiv.org/html/2611.02737v1#S3.SS2",
+        "https://arxiv.org/html/2611.02737v1#S3.SS4",
+        "https://arxiv.org/html/2611.02737v1#S4",
+        "https://arxiv.org/html/2611.02737v1#S3.F3",
+        "https://arxiv.org/html/2611.02737v1#S3.E1",
+        "https://arxiv.org/html/2611.02737v1#S3.E2",
+        "https://arxiv.org/html/2611.02737v1#S3.E3",
+        "https://arxiv.org/html/2611.02737v1#S3.E4",
+        "https://arxiv.org/html/2611.02737v1#S3.T2",
+        "https://arxiv.org/html/2611.02737v1#S4.T3"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W45/moviedit-multishot-editing-阅读报告.html"
+    },
+    "destinations": [
+      "ext-video"
+    ]
+  },
+  {
+    "source": {
+      "id": "s148",
+      "path": "outputs/weekly-papers-content-revision/2026-W45/self-opaque-psychotherapy-simulation-阅读报告.html",
+      "title": "Words Caught in the Heart：为\"自我不透明\"来访者模拟个体化表达的阅读报告",
+      "group": "extensions",
+      "sha256": "267b86d70aed7de527ae8823614b37594b6a5c5a868f0bd66a281c9bf2f1d846",
+      "links": [
+        "https://github.com/whunextgen/Pandora",
+        "https://clain.org/Pandora/",
+        "https://huggingface.co/papers/2611.00617",
+        "https://arxiv.org/abs/2611.00617",
+        "https://arxiv.org/html/2611.00617v1#S3",
+        "https://arxiv.org/html/2611.00617v1#S4.SS2",
+        "https://arxiv.org/html/2611.00617v1#S4.SS3",
+        "https://arxiv.org/html/2611.00617v1#Sx1",
+        "https://arxiv.org/html/2611.00617v1#S1.F1",
+        "https://arxiv.org/html/2611.00617v1#S3.E1",
+        "https://arxiv.org/html/2611.00617v1#S3.E2",
+        "https://huggingface.co/datasets/qiuhuachuan/PsyDial-D4",
+        "https://github.com/uccollab/AnnoMI",
+        "https://github.com/MichiganNLP/Eeyore",
+        "https://github.com/IzzetYoung/ConsistentMIClientSimulator",
+        "https://arxiv.org/html/2611.00617v1#S4.T1",
+        "https://arxiv.org/html/2611.00617v1#S4.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W45/self-opaque-psychotherapy-simulation-阅读报告.html"
+    },
+    "destinations": [
+      "ext-applications"
+    ]
+  },
+  {
+    "source": {
+      "id": "s149",
+      "path": "outputs/weekly-papers-content-revision/2026-W46/confucius-streaming-asr-阅读报告.html",
+      "title": "Confucius4-R2T2 稳定前缀流式 ASR 阅读报告",
+      "group": "extensions",
+      "sha256": "560ef8a9971ffb0dfb7d0c32cc038f454bb3b6ac68496fa7a164c65a94d09af7",
+      "links": [
+        "https://huggingface.co/netease-youdao/Confucius4-R2T2",
+        "https://github.com/netease-youdao/Confucius4-R2T2",
+        "https://huggingface.co/papers/2611.06043",
+        "https://arxiv.org/abs/2611.06043",
+        "https://arxiv.org/html/2611.06043v1#S4.SS3",
+        "https://arxiv.org/html/2611.06043v1#S7",
+        "https://arxiv.org/html/2611.06043v1#S8",
+        "https://arxiv.org/html/2611.06043v1#S4.E4",
+        "https://arxiv.org/html/2611.06043v1#Thmdefinition3",
+        "https://arxiv.org/html/2611.06043v1#Thmdefinition4",
+        "https://arxiv.org/html/2611.06043v1#Thmdefinition2",
+        "https://arxiv.org/html/2611.06043v1#bib.bib16",
+        "https://arxiv.org/html/2611.06043v1#bib.bib33",
+        "https://arxiv.org/html/2611.06043v1#S4.T1",
+        "https://arxiv.org/html/2611.06043v1#S7.SS3",
+        "https://arxiv.org/html/2611.06043v1#S7.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W46/confucius-streaming-asr-阅读报告.html"
+    },
+    "destinations": [
+      "ext-speech"
+    ]
+  },
+  {
+    "source": {
+      "id": "s150",
+      "path": "outputs/weekly-papers-content-revision/2026-W46/evidence-linked-memory-阅读报告.html",
+      "title": "WikiTrace 证据链记忆阅读报告",
+      "group": "systems",
+      "sha256": "6330960c1c4cab0b99bdcef2b220bae916a11ca75f65ef08210884fe38274288",
+      "links": [
+        "https://github.com/yukyeongleee/wikitrace",
+        "https://huggingface.co/papers/2611.14320",
+        "https://arxiv.org/abs/2611.14320",
+        "https://arxiv.org/html/2611.14320v1#S3.SS3",
+        "https://arxiv.org/html/2611.14320v1#S3.SS4",
+        "https://arxiv.org/html/2611.14320v1#S4.SS2",
+        "https://arxiv.org/html/2611.14320v1#S5.SS1",
+        "https://arxiv.org/html/2611.14320v1#S2.F2",
+        "https://arxiv.org/html/2611.14320v1#S3.Ex2",
+        "https://arxiv.org/html/2611.14320v1#S3.T1",
+        "https://arxiv.org/html/2611.14320v1#S5.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W46/evidence-linked-memory-阅读报告.html"
+    },
+    "destinations": [
+      "ch12",
+      "sys-memory"
+    ]
+  },
+  {
+    "source": {
+      "id": "s151",
+      "path": "outputs/weekly-papers-content-revision/2026-W46/few-step-video-generation-阅读报告.html",
+      "title": "Few-Step Streaming Video Generation via Condition Shifting（APEX）阅读报告",
+      "group": "extensions",
+      "sha256": "633dbf19e92f9f669aaf5137151b1aed400154b15c5479c770c62c202343004c",
+      "links": [
+        "https://huggingface.co/papers/2611.14033",
+        "https://arxiv.org/abs/2611.14033",
+        "https://arxiv.org/html/2611.14033v1#S3",
+        "https://arxiv.org/html/2611.14033v1#S4",
+        "https://arxiv.org/html/2611.14033v1#S0.F1",
+        "https://arxiv.org/html/2611.14033v1#S3.E5",
+        "https://arxiv.org/html/2611.14033v1#S3.E6",
+        "https://arxiv.org/html/2611.14033v1#S3.E7",
+        "https://arxiv.org/html/2611.14033v1#S3.E8",
+        "https://arxiv.org/html/2611.14033v1#bib.bib23",
+        "https://arxiv.org/html/2611.14033v1#bib.bib95",
+        "https://arxiv.org/html/2611.14033v1#S4.T1",
+        "https://arxiv.org/html/2611.14033v1#S4.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W46/few-step-video-generation-阅读报告.html"
+    },
+    "destinations": [
+      "ext-video"
+    ]
+  },
+  {
+    "source": {
+      "id": "s152",
+      "path": "outputs/weekly-papers-content-revision/2026-W46/multi-teacher-distillation-阅读报告.html",
+      "title": "P²-MOPD 阅读报告：用参数先验加速多教师在线蒸馏",
+      "group": "training",
+      "sha256": "ab14289ff090a53424ae4ccbe1dd26d1b01fe75e7a2fd41d9acfc1a7ba7b7b0a",
+      "links": [
+        "https://github.com/SinuoWang/P2-MOPD",
+        "https://huggingface.co/papers/2611.03953",
+        "https://arxiv.org/abs/2611.03953",
+        "https://arxiv.org/html/2611.03953v1#S3.SS2",
+        "https://arxiv.org/html/2611.03953v1#S3.SS3",
+        "https://arxiv.org/html/2611.03953v1#S4",
+        "https://arxiv.org/html/2611.03953v1#S5",
+        "https://arxiv.org/html/2611.03953v1#S3.F2",
+        "https://arxiv.org/html/2611.03953v1#S3.E4",
+        "https://arxiv.org/html/2611.03953v1#S3.E5",
+        "https://arxiv.org/html/2611.03953v1#S3.E6",
+        "https://arxiv.org/html/2611.03953v1#S3.E7",
+        "https://arxiv.org/html/2611.03953v1#S4.T1",
+        "https://arxiv.org/html/2611.03953v1#S4.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W46/multi-teacher-distillation-阅读报告.html"
+    },
+    "destinations": [
+      "train-multi-teacher"
+    ]
+  },
+  {
+    "source": {
+      "id": "s153",
+      "path": "outputs/weekly-papers-content-revision/2026-W46/sage-taiyi-metacognition-阅读报告.html",
+      "title": "Sage-Taiyi：面向科学发现的元认知架构 · 论文阅读报告",
+      "group": "systems",
+      "sha256": "836e5d94381c1b476013cf54f9ccaa462f62322db4f71400e5a0da00392de7da",
+      "links": [
+        "https://arxiv.org/abs/2611.12762",
+        "https://huggingface.co/papers/2611.12762",
+        "https://arxiv.org/pdf/2611.12762",
+        "https://arxiv.org/pdf/2611.12762#page=1"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W46/sage-taiyi-metacognition-阅读报告.html"
+    },
+    "destinations": [
+      "ch12",
+      "sys-science"
+    ]
+  },
+  {
+    "source": {
+      "id": "s154",
+      "path": "outputs/weekly-papers-content-revision/2026-W46/splatanything-3dgs-阅读报告.html",
+      "title": "SplatAnything：面向任意场景的前馈式 3DGS 高斯间距归一化 · 阅读报告",
+      "group": "extensions",
+      "sha256": "9a59f6dbb918bb4e9c5e2581afc82276e3a7c262ebe7a74aca635ec6120ea7f6",
+      "links": [
+        "https://huggingface.co/papers/2611.08264",
+        "https://arxiv.org/abs/2611.08264",
+        "https://arxiv.org/html/2611.08264v1#S3.SS2",
+        "https://arxiv.org/html/2611.08264v1#S3.SS3",
+        "https://arxiv.org/html/2611.08264v1#S3.SS4",
+        "https://arxiv.org/html/2611.08264v1#S4",
+        "https://arxiv.org/html/2611.08264v1#S3.F3",
+        "https://arxiv.org/html/2611.08264v1#S3.E2",
+        "https://arxiv.org/html/2611.08264v1#S3.E3",
+        "https://arxiv.org/html/2611.08264v1#S3.E4",
+        "https://arxiv.org/html/2611.08264v1#S3.E5",
+        "https://arxiv.org/html/2611.08264v1#S4.T1",
+        "https://arxiv.org/html/2611.08264v1#S4.F6"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W46/splatanything-3dgs-阅读报告.html"
+    },
+    "destinations": [
+      "ext-vision"
+    ]
+  },
+  {
+    "source": {
+      "id": "s155",
+      "path": "outputs/weekly-papers-content-revision/2026-W46/tactile-dexterous-manipulation-阅读报告.html",
+      "title": "LingBot-Touch：异构触觉表示学习阅读报告",
+      "group": "extensions",
+      "sha256": "50ee1c8ab09f25238587e7af6a449ed8d2e5cd97d5f748cbe51f7e82ad59da54",
+      "links": [
+        "https://github.com/robbyant/lingbot-touch",
+        "https://huggingface.co/collections/robbyant/lingbot-touch",
+        "https://technology.robbyant.com/lingbot-touch",
+        "https://huggingface.co/papers/2611.12806",
+        "https://arxiv.org/abs/2611.12806",
+        "https://arxiv.org/pdf/2611.12806",
+        "https://arxiv.org/pdf/2611.12806#page=2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W46/tactile-dexterous-manipulation-阅读报告.html"
+    },
+    "destinations": [
+      "ext-robotics"
+    ]
+  },
+  {
+    "source": {
+      "id": "s156",
+      "path": "outputs/weekly-papers-content-revision/2026-W46/tree-ising-edits-阅读报告.html",
+      "title": "Tree-Ising：用位级 Ising 编辑修复语言模型 — 阅读报告",
+      "group": "architecture",
+      "sha256": "574b3aa2ca35b98061ae8f39ea07c9c09893484e034e41ae97bbb902f145fbac",
+      "links": [
+        "https://github.com/TheQuantumGOAT/Tree-Ising",
+        "https://huggingface.co/papers/2611.14210",
+        "https://arxiv.org/abs/2611.14210",
+        "https://arxiv.org/html/2611.14210v1#S3",
+        "https://arxiv.org/html/2611.14210v1#S4",
+        "https://arxiv.org/html/2611.14210v1#S5",
+        "https://arxiv.org/html/2611.14210v1#S6",
+        "https://arxiv.org/html/2611.14210v1#S8",
+        "https://arxiv.org/html/2611.14210v1#S3.E1",
+        "https://arxiv.org/html/2611.14210v1#S3.E2",
+        "https://arxiv.org/html/2611.14210v1#S3.E3",
+        "https://arxiv.org/html/2611.14210v1#S3.E4",
+        "https://arxiv.org/html/2611.14210v1#S4.SS3",
+        "https://arxiv.org/html/2611.14210v1#S4.T3",
+        "https://arxiv.org/html/2611.14210v1#S4.T4",
+        "https://arxiv.org/html/2611.14210v1#S4.T5",
+        "https://arxiv.org/html/2611.14210v1#bib.bib6",
+        "https://arxiv.org/html/2611.14210v1#S1.T1",
+        "https://arxiv.org/html/2611.14210v1#S3.T2"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W46/tree-ising-edits-阅读报告.html"
+    },
+    "destinations": [
+      "arch-tree-ising"
+    ]
+  },
+  {
+    "source": {
+      "id": "s157",
+      "path": "outputs/weekly-papers-content-revision/2026-W46/world-in-context-learning-阅读报告.html",
+      "title": "World In-Context Learning for Agentic Robot Manipulation 阅读报告",
+      "group": "extensions",
+      "sha256": "f16cd201d10967ef942a7be7ae13cebffa37331b35214bf30de9c051ee91ac53",
+      "links": [
+        "https://github.com/ArcheOne-AI/RoboScript",
+        "https://ArcheOne-AI.github.io/RoboScript",
+        "https://huggingface.co/papers/2611.12885",
+        "https://arxiv.org/abs/2611.12885",
+        "https://arxiv.org/pdf/2611.12885",
+        "https://arxiv.org/pdf/2611.12885#page=1"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W46/world-in-context-learning-阅读报告.html"
+    },
+    "destinations": [
+      "ext-robotics"
+    ]
+  },
+  {
+    "source": {
+      "id": "s158",
+      "path": "outputs/weekly-papers-content-revision/2026-W46/worldfoundry-infrastructure-阅读报告.html",
+      "title": "WorldFoundry：迈向世界智能的统一基础设施 —— 阅读报告",
+      "group": "extensions",
+      "sha256": "f80e10bd4ce6e454af96790d3966c6dc52b673ac58310bc89e8379a2afceb1d3",
+      "links": [
+        "https://github.com/OpenEnvision/WorldFoundry",
+        "https://openenvision.org/WorldFoundry/",
+        "https://huggingface.co/papers/2611.10771",
+        "https://arxiv.org/abs/2611.10771",
+        "https://arxiv.org/html/2611.10771v1#S1",
+        "https://arxiv.org/html/2611.10771v1#S2",
+        "https://arxiv.org/html/2611.10771v1#S1.F1",
+        "https://arxiv.org/html/2611.10771v1#S2.tab1"
+      ],
+      "archived_path": "待删除-旧报告-20261126/outputs/weekly-papers-content-revision/2026-W46/worldfoundry-infrastructure-阅读报告.html"
+    },
+    "destinations": [
+      "ext-world-models"
+    ]
+  }
+]

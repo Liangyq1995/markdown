@@ -1,0 +1,1202 @@
+Hy-Memory-30B-A3B: Attributed Reinforcement Learning for
+Long-Term Memory Writing
+
+Tianxiang Fei
+
+Jiazheng Kang
+
+Mao Zheng
+
+Xingyan He
+
+Xiang Yu
+
+Tencent Hunyuan
+
+Abstract
+
+External-memory systems extend language-model applications beyond a context window, but their
+quality depends critically on the model executing the write path: deciding what to retain, how precisely
+to represent it, and how new evidence should update persistent state. Existing frameworks typically place
+a general-purpose large language model behind framework-specific prompts. This raises serving cost,
+and a writer specialized for one protocol does not transfer directly to another; a unified model that can
+operate across established memory frameworks remains largely unexplored. We present Hy-Memory-
+30B-A3B, a compact long-term-memory writer trained across Mem0, MemOS, and Hy-Memory. Memory
+On-Policy Distillation teaches framework-specific write protocols on student-generated states; Memory
+RL then optimizes downstream answerability using dense per-chunk probes, attributed cross-chunk
+rewards, over-storage controls, and chunk-level GRPO. Carrying policy-written banks across windows
+keeps training aligned with deployment. On fixed 20% benchmark subsamples, Hy-Memory-30B-A3B
+ranks first on all four evaluated harnesses, including held-out EverMemOS, with a 55.49% macro average
+versus 54.62% for Claude Opus 5.
+
+huggingface.co/tencent/Hy-Memory-30B-A3B
+
+github.com/Tencent-Hunyuan/Hy-Memory
+
+1
+
+Introduction
+
+A long-term memory system for an LLM application usually contains three functional stages: (1) a writer
+converts an interaction into persistent memory operations; (2) a retriever selects records relevant to a
+future query; and (3) a reader or answer model uses the retrieved records to respond.
+
+Systems such as Mem0, A-MEM, MemoryOS, and MemOS have expanded the design space of persis-
+tent memory through extraction, consolidation, hierarchical paging, linking, versioning, and lifecycle
+management (Chhikara et al., 2025; Xu et al., 2025; Kang et al., 2025; Li et al., 2025). Benchmarks such as
+LoCoMo and LongMemEval have also shown that long-term memory is not a single retrieval problem:
+it includes precise extraction, multi-session composition, temporal reasoning, knowledge updates, and
+abstention (Maharana et al., 2024; Wu et al., 2025).
+
+Despite this progress, the write policy is commonly implemented by placing a general-purpose LLM
+behind a long, framework-specific prompt. That model must simultaneously distinguish durable user
+information from greetings, assistant suggestions, and transient text; preserve exact names, numbers,
+versions, dates, paths, and other identifying details; represent a state transition without losing either the
+new state or what it replaced; reconcile new evidence with retrieved memories already in the bank; and
+emit valid operations under the framework’s schema and control flow.
+
+The framework cannot recover information that the writer omitted, and a powerful downstream reader
+cannot reliably infer a fact that was never stored. Conversely, indiscriminately storing everything
+increases cost and retrieval interference. The desired writer is therefore not a generic summarizer: it is a
+policy for changing an external state under a long-horizon downstream objective.
+
+Recent work has begun to train memory operations with reinforcement learning. Memory-R1 trains a
+memory manager and an answer agent with final-answer rewards (Yan et al., 2025). MemAgent learns
+recurrent textual compression from a terminal verifier (Yu et al., 2026). Mem-α combines downstream
+QA correctness with format, compression, and operation-quality rewards (Wang et al., 2025). MemCoE
+
+1
+
+arXiv:2610.22196v1  [cs.CL]  15 Oct 2026explicitly identifies sparse outcome reward as a weakness and adds guideline-aligned process feedback
+(Xu et al., 2026). These studies establish that memory behavior is learnable rather than fixed. They also
+expose a remaining problem: a final answer score usually supervises an entire sequence of heterogeneous
+memory actions, even though only a few actions supplied the evidence—or caused the failure.
+
+Hy-Memory-30B-A3B focuses on this credit-assignment problem while preserving compatibility with
+existing memory frameworks. Our contributions are:
+
+• A framework-integrated memory writer. Hy3-30B-A3B replaces the LLM inside Mem0, MemOS,
+
+and Hy-Memory without moving their memory logic into a custom model architecture.
+
+• State-distribution-aligned training. OPD and RL both execute the policy inside the actual
+
+harness, and later writes observe banks produced by earlier policy outputs.
+
+• Failure-surface reward data. Training questions are constructed from concrete write failures,
+including omission, lost specificity, semantic inversion, stale-state confusion, secondary-fact loss,
+and over-storage.
+
+• Attributed, non-binary feedback. Local probes provide dense per-chunk evidence, while cross-
+chunk outcome questions use gold facts to map recovered evidence back to source chunks.
+
+• Chunk-level policy optimization. Advantages are normalized among rollouts at the same chunk
+position rather than over whole trajectories, so one rollout can be credited at one chunk and
+penalized at another. Each rollout casts one vote per chunk even when a framework makes
+multiple LLM calls.
+
+• Cross-harness and OOD results. Hy-Memory-30B-A3B ranks first on Mem0, Hy-Memory,
+MemOS, and held-out EverMemOS, averaging 55.49% across the four harnesses versus 54.62%
+for Claude Opus 5.
+
+2 Background and Related Work
+
+2.1 External memory systems and evaluation
+
+Mem0 uses incremental extraction and consolidation to maintain a persistent memory store (Chhikara
+et al., 2025). A-MEM organizes memories as dynamically linked notes whose attributes and relationships
+evolve as new information arrives (Xu et al., 2025). MemoryOS introduces an operating-system-inspired
+hierarchical storage architecture that coordinates short-term, mid-term, and long-term personal memory
+through dialogue-chain FIFO and segmented page updates (Kang et al., 2025). MemOS treats memory
+as a managed system resource and emphasizes representation, scheduling, provenance, and lifecycle
+control (Li et al., 2025). These systems differ in schema and control flow, but all depend on an LLM to
+interpret new interactions and produce valid operations.
+
+DCPM argues that long-term memory should support more than surface recall: its dual-process architec-
+ture represents belief revisions, identity, schemas, latent intentions, and cross-domain abstractions in a
+capability hierarchy (Fei et al., 2026b). This direction is complementary to ours. DCPM redesigns the
+memory architecture and its evolution process, whereas Hy-Memory-30B-A3B trains a reusable writer
+that operates inside several existing memory architectures without replacing them.
+
+LoCoMo evaluates conversations containing hundreds of turns and multiple sessions, with questions
+requiring single-hop, multi-hop, temporal, open-domain, and adversarial reasoning (Maharana et al.,
+2024). LongMemEval decomposes conversational memory into information extraction, multi-session
+reasoning, temporal reasoning, knowledge update, and abstention (Wu et al., 2025). Together, these
+benchmarks motivate evaluating the full memory pipeline rather than the fluency of an extracted
+summary.
+
+Our work draws two conclusions from this literature. First, memory quality must be measured down-
+stream, after retrieval. Second, a useful reward dataset must cover distinct failure modes rather than
+collapsing all memory behavior into one generic QA score.
+
+2.2 Reinforcement learning for memory
+
+There are two related but distinct lines of memory RL.
+
+2
+
+Method
+
+Learned policy and environment
+
+Reward and distinction
+
+Memory-R1
+
+MemAgent
+
+Mem-α
+
+MemCoE
+
+Manager and answer agent over a structured
+external bank
+Recurrent writer and answer policy over
+model-native fixed memory
+Construction policy over a custom
+multi-component bank
+Guideline and evolution policy for
+personalization memory
+
+Hy-Memory-
+30B-A3B
+
+Writer only, operating in Mem0, MemOS, and
+Hy-Memory
+
+Downstream answer outcome; writer is
+confounded with the learned reader
+Terminal score broadcast over the trajectory; not
+a drop-in writer
+Global QA plus local checks; global correctness
+is shared across actions
+Process plus final-answer reward; checks
+guideline adherence rather than evidence
+contribution
+Per-chunk recall, attributed outcome, and
+growth penalty; localizes evidence to writes
+
+Table 1: How Hy-Memory-30B-A3B differs from prior memory RL.
+
+Recurrent compression agents. MemAgent processes a long document in chunks, repeatedly overwrites
+a bounded textual memory, and applies a final verifiable answer reward to all generated conversations
+(Yu et al., 2026). This trains a model-native long-context mechanism, but the memory representation and
+inference loop are part of the learned architecture.
+
+External-bank management. Memory-R1 learns ADD, UPDATE, DELETE, and NOOP operations,
+and also trains an answer agent that filters retrieved memories (Yan et al., 2025). Mem-α formulates
+memory construction as a sequence of operations over a multi-component bank and combines global
+QA correctness with local format and semantic-validity rewards (Wang et al., 2025). MemCoE uses an
+induced guideline to construct denser process feedback because final answer rewards alone are sparse
+over long memory-evolution trajectories (Xu et al., 2026).
+
+Hy-Memory-30B-A3B belongs to the second line but differs in scope. It trains the writer only, keeps
+the reader fixed during reward computation, and targets multiple pre-existing harnesses rather than
+one newly designed memory architecture. If the writer and answer model are optimized together, a
+better answer can come from improved reading rather than improved memory. Table 1 summarizes the
+distinction.
+
+State separation also appears outside memory-specific agents. CodeDelegator separates persistent
+orchestration state from ephemeral execution sandboxes to prevent debugging traces and intermediate
+failures from polluting long-horizon planning context (Fei et al., 2026a). Our setting has a related systems
+requirement: candidate rollouts must write to isolated banks, while only the selected bank persists across
+windows. Unlike CodeDelegator, however, our separation is used for on-policy credit assignment over
+memory writes rather than role-specialized code execution.
+
+2.3 Why ordinary outcome-only RL is insufficient
+
+LLM RL commonly assigns a scalar reward to a whole completion. PPO stabilizes policy updates with a
+clipped surrogate (Schulman et al., 2017), while GRPO replaces a learned critic with a baseline estimated
+from grouped samples (Shao et al., 2024). This works well when the completion is a single solution and
+the final verifier is informative. A memory trajectory violates both assumptions.
+
+A write in an early session may matter only when a much later question asks about it, so most writes
+receive no direct evidence. Giving the final QA score to every write rewards irrelevant actions and
+penalizes correct writes that co-occur with one bad action. Binary exact match often makes every rollout
+in a small GRPO group receive the same score, producing zero advantage and no task gradient; this has
+also been observed in memory-grounded QA (He et al., 2026). Jointly improving the answer agent can
+raise QA accuracy while the bank remains incomplete or noisy. An action changes the bank seen by later
+actions, so examples are not independent prompts. One write may invoke one LLM call while another
+invokes several, so a row-level baseline can weight call count rather than decision quality. Recall-only
+rewards can favor excessive storage.
+
+The distinction between outcome and process supervision is well established in reasoning (Lightman et al.,
+2023). Memory writing needs a related but domain-specific decomposition. We do not label a hidden
+
+3
+
+Family
+
+Configuration
+
+Role
+
+General
+General
+Chat
+
+Mem0
+MemOS
+Hy-Memory
+Hy-Memory Working
+Hy-Memory
+
+Coding
+
+Incremental extraction and additive writing
+Multi-stage extraction and reconciliation
+Personal conversational memory
+Tasks, decisions, and project state
+Code, commands, bugs, and technical decisions
+
+Table 2: Harness families and scenario configurations.
+
+reasoning chain. Instead, we supervise observable consequences of each bank mutation: whether the
+introduced fact remains recoverable, whether irrelevant text was stored, and whether later cross-chunk
+answers recover the evidence contributed by that chunk.
+
+3 Problem Formulation
+
+3.1 Unified harness scope
+
+OPD and RL use the same conceptual harness set (Table 2). The three Hy-Memory rows are scenario
+configurations of one harness family, not three unrelated frameworks. “All trained harnesses” means
+these five configurations from three harness families.
+
+3.2 Data hierarchy
+
+An interaction sequence contains chronological sessions. Each session contains turns (one request and
+its response). A chunk is one harness write input, usually about ten turns, and never crosses a session
+boundary. A window is up to five consecutive chunks processed in one RL step and may span session
+boundaries.
+
+3.3 Memory writing as an MDP
+
+For chunk t, let Mt be the persistent memory bank and xt the raw interaction chunk. The policy receives
+a harness-generated prompt containing xt and selected information from Mt, then produces one or more
+structured LLM outputs at. The harness executes those outputs and creates the next bank:
+
+st = (Mt, xt, h),
+at ∼ πθ(· | st), Mt+1 = Th(Mt, at),
+
+(1)
+
+where h denotes the harness configuration. The state lives primarily in the external bank, not in a
+continuous model context. Every LLM call may start from a fresh prompt, but the decisions are sequential
+because the bank carries their consequences.
+
+This creates two training requirements: rollouts from one candidate must write to an isolated bank copy,
+and later windows must start from a bank the policy itself produced, not an annotation-derived ideal
+bank.
+
+3.4 Three-model separation
+
+The policy (Hy3-30B-A3B) sees the harness write prompt and produces all memory-write outputs; it is
+the only model trained in Stage 2. The answer model sees the question and the retrieved memory block,
+and reads what the bank exposes. The judge sees the question, answer, reference, and rubric, and assigns
+semantic credit. The answer model never sees the reference or rubric. The judge never sees the retrieved
+memory block. Freezing both makes the memory bank the only changing component in the reward path.
+
+4
+
+Figure 1: Hy-Memory-30B-A3B is trained inside the same deployed harness configurations in both stages.
+OPD supplies dense teacher supervision on student-written state chains; RL examines the resulting banks,
+assigns chunk-level credit, and carries the selected bank across windows. In the rollout grid, each cell is
+the bank after chunk t of rollout i, shaded by its chunk score si[t]. Advantages are normalized within
+each column (dashed: one chunk-level group), so the best rollout can differ from chunk to chunk. The
+outlined cell is the final bank with the highest ∑t si[t], which becomes the parent of the next window.
+
+4 Two-Stage Training
+
+4.1 Why two stages
+
+Direct RL from a generic instruction model wastes samples on protocol failures: malformed JSON, wrong
+operation names, missing fields, and invalid multi-stage control flow. Conversely, pure distillation
+teaches the model to follow a strong teacher but cannot rank the many valid memory representations by
+downstream usefulness. OPD learns how to act inside each harness, with dense token-level supervision
+on the student’s own prompts and outputs. RL learns which valid actions produce useful banks.
+
+4.2 Stage 1: Memory on-policy distillation
+
+Sequence construction. Chronologically ordered interaction sequences are segmented into chunks
+while preserving session boundaries. Chat emphasizes personal facts and preference changes; Working
+emphasizes tasks, decisions, deadlines, and organizational context; Coding emphasizes repositories,
+files, commands, implementation decisions, and changing technical state. Each chunk is paired with the
+harness state produced by preceding student writes, so OPD supervision follows the state distribution
+encountered during deployment.
+
+On-policy rollout. Each OPD row advances one (sequence, harness configuration) snapshot chain
+by one chunk. The rollout restores the selected parent bank Mt−1, invokes the unmodified harness
+write path, routes every harness LLM call to the student, applies the student’s operations to produce a
+candidate Mt, and promotes one candidate as the parent of the next chunk.
+
+The teacher does not generate a separate ideal trajectory. It scores tokens on the trajectory the student
+generated. Supervision is placed on student-visited prefixes, reducing the exposure mismatch of static
+teacher demonstrations (Gu et al., 2024). For memory writing, the benefit extends beyond token prefixes:
+the future prompts also contain memory states created by the student.
+
+Objective. The frozen Hy3 flagship teacher runs a forward pass on the student’s token stream and
+returns its top-k distribution. With k = 50, the response-token objective is a top-k approximation to
+
+5
+
+Mt−1MtM(w)Deployed harnessesMem0MemOSHy-Memory · ChatHy-Memory · WorkingHy-Memory · Codingunmodified, shared by both stagesSTAGE 1Memory on-policy distillationSTAGE 2Attributed memory RLinitstep 375parent bankHarness write pathStudent πθHy3-30B-A3Bsamples every LLM callchunk xtcandidates ×2Frozen teacherHy3 flagship · forward onlysampledtokenstop-50reverse KLpromote one  →  parent of chunk t+1parent banki=1i=2i=3i=8chunk t12345chunk score si[t]lowhighchunk-level group Gtadvantage per chunk, not per rolloutAi,t=(si[t]−meanGts[t])/stdGts[t]Examine each bankretrieve memory blockanswer model (frozen)rubric judge (frozen)si[t]=PRM+2ORM−0.3PenaltyPRMchunk probes + trapsORMattributed outcomePenaltybank-token growthcarry the best final bankargmaxi∑tsi[t]  (outlined)best bank  →  parent of window w+1reverse KL:
+
+LOPD =
+
+1
+|T |
+ℓi,j = ∑
+
+∑
+(i,j)∈T
+
+ℓi,j,
+
+πθ(v | xi,<j) (cid:2)log πθ(v | xi,<j) − log πT(v | xi,<j)(cid:3) .
+
+(2)
+
+v∈top-50
+
+MiniLLM similarly motivates reverse KL on student-sampled trajectories (Gu et al., 2024). All LLM calls
+made by one harness write are retained as explicit segments. Position ids reset at call boundaries, so
+independent calls do not become one artificial conversation.
+
+Configuration. The student is the Hy3-30B-A3B instruction-tuned checkpoint (∼3B active parameters).
+The teacher is the Hy3 flagship model, forward only, returning top-50 log-probabilities. There are 2
+rollouts per row, learning rate 1e−6 (constant), and entropy coefficient 0.005. Prompt and response limits
+are 4,096 and 126,976 tokens across segmented calls. The checkpoint that initializes RL is OPD step 375.
+The unified configurations are Mem0, MemOS, and Hy-Memory Chat, Working, and Coding.
+
+4.3 Stage 2: Memory reinforcement learning
+
+RL starts from OPD step 375 and executes the same harness configurations. For each window, eight
+rollouts begin from independent copies of the same parent bank. They write all chunks, are examined
+with reward questions, and receive per-chunk scores. The highest-scoring final bank is promoted to the
+next window in the same sequence. This is on-policy at two levels: tokens are sampled from the current
+writer, and future prompts are generated from banks produced by that writer.
+
+5 Reward Construction: From Failure Surfaces to Attributed Feedback
+
+5.1 Why benchmark questions are not enough
+
+Using only final questions from a long-memory benchmark creates a low-density learning problem. A
+long interaction sequence may contain hundreds of useful facts but only a few questions. An unasked
+write receives no evidence, and a failed answer does not identify whether the cause was omission, bad
+wording, stale-state confusion, retrieval failure, or reader failure. Binary exact match further collapses
+semantically partial answers and can eliminate variance within a small GRPO group (He et al., 2026). We
+construct reward items from the failure surface of memory writing, not merely from a list of benchmark
+answers.
+
+5.2 Chronological segmentation
+
+Interaction sequences retain session boundaries and chronological order. Each session is segmented
+independently into chunks of roughly ten turns, so a chunk never crosses a session boundary. The
+resulting chunks are flattened into one chronological stream; up to five consecutive chunks form one
+RL window, which may span sessions. Windows from the same sequence are consumed in order, and
+the selected policy-written bank from one window initializes the next. This preserves long-range state
+transitions while keeping each optimization step bounded.
+
+5.3 Two annotation passes
+
+Local write quality and long-range memory utility require different context, so the two reward types are
+annotated in separate passes (Table 3).
+
+Why the PRM pass sees the two preceding chunks. A per-chunk probe must test information that
+chunk t itself introduced. Annotating chunk t in isolation fails in two ways. Coreference: mentions such as
+“that project” or “the same reviewer” cannot be resolved, so the annotator cannot write self-contained
+questions about them. Novelty: the annotator cannot tell whether a statement is new in chunk t or repeats
+something already established, so probes would credit chunk t for facts it did not introduce. The extracted
+facts of chunks t−1 and t−2 supply the referents and the recently established state. They are given as
+facts rather than raw text and serve as context only: no probe is generated from them, and they earn no
+credit for chunk t.
+
+6
+
+Pass
+
+Annotator context
+
+Output and target
+
+Per-chunk
+probe (PRM)
+
+Full text of chunk t plus facts of chunks t−1 and
+t−2
+
+Cross-chunk
+outcome (ORM)
+
+Earlier-sequence facts plus all facts in the
+current window
+
+Atomic facts, probes, traps, and rubrics; tests
+whether chunk t was written precisely and
+remains recoverable
+Questions, evidence chunks, gold facts, and
+rubrics; tests relations spanning chunks or
+sessions
+
+Table 3: The two annotation passes and the reward each one feeds.
+
+Figure 2: Construction of the Memory RL reward artifact. Each session is split independently into
+chunks of about ten turns, so chunks never cross session boundaries. The chronological chunk stream
+is then grouped into RL windows of at most five chunks; a window may span sessions. The per-chunk
+probe pass writes the PRM items for chunk t. It reads the full text of chunk t plus the extracted facts of
+chunks t−1 and t−2, used only to resolve references and decide what is new. The cross-chunk outcome
+pass writes ORM items from the facts of the whole window and earlier history. Structural filters and a
+synthetic-answer discriminability test produce the final artifact. The bottom row lists the rules that keep
+answer information out of the reward path (Section 5.6).
+
+Why not the full history. Dependencies that span more than a few chunks are covered by the cross-
+chunk outcome pass, so the PRM pass does not need the whole sequence. Full history also lowers
+annotation quality. In a controlled comparison on identical chunks, full-history annotation used 33
+times more input tokens, while the two-chunk context produced 25% more proper nouns and 59% more
+numbers per extracted fact. With the full sequence in view, the annotator’s attention spreads away from
+the current chunk and its facts become more generic, which is the over-generalization failure (Section 5.4)
+that probes are meant to detect.
+
+5.4 Failure-surface taxonomy
+
+Table 4 lists the local failure modes. Cross-chunk questions add transition, coexistence, temporal,
+aggregation, multi-hop, and negative recall. This follows the capability decomposition exposed by
+LoCoMo and LongMemEval (Maharana et al., 2024; Wu et al., 2025), but the questions are generated
+during reward construction rather than copied from those benchmarks.
+
+7
+
+1Agentic trajectory2Chunking & windows3Two annotation passes4Data verification5Reward artifactOne userthree ordered sessionsone block = one turnSession 118 turnsSession 217 turnsSession 324 turnsone chronological timelineSplit within each sessionabout 10 turns / chunkSession 1 · 18 turnsc1c2Session 2 · 17 turnsc3c4Session 3 · 24 turnsc5c6c7chronological chunk streamc1c2c3c4c5c6c7w1w2≤ 5 chunks / window · one RL stepPRM · per-chunk passearliert−2t−1tt+1t+2sees: full text of chunk t+ facts of chunks t−1, t−2atomic factsrecall probestrap probesweighted rubricsORM · cross-chunk passearlier12345sees: facts of earlier windows+ facts of all chunks in windowquestionsevidence chunksgold factsweighted rubricsStructural filtersschema validitycausal localityrubric independenceprobes478k → 410kquestions72k → 61kgenerated → keptDiscriminability test5 synthetic answers per itemexpectedreferencefullparaphrasefullpartial answerpartialdistractorzerorefusalzeropilot separation0.95 / 0.87probes / outcomes12,671windows57,616chunks164,576recall probes8,599trap probes≈ 60.8koutcome questions222,395gold-fact referencesone harness configper interaction sequenceChunk cellsfull chunk text shown to the annotatoronly extracted facts shown; items may cite itcontext only; no probe or creditnot shownNo answer leakagegold facts are seen only by the outcome judge·the answer model sees only the retrieved memory·earlier-window facts are context and earn no creditProbe type
+
+What the reward tests
+
+Exact names, numbers, titles, versions, paths, and entities survive writing
+Negation, scope, and event meaning are not inverted
+A durable explicit fact remains answerable
+
+Specificity
+Semantic precision
+Plain recall
+Secondary dimension A dominant topic does not erase a smaller detail
+Transition
+Should-not-store
+Content, not meta
+Casual detail
+
+The new state and the state it supersedes are both represented
+Greetings, vague praise, and generic assistant text are absent
+The memory stores the fact, not a meta-summary of it
+Informal but durable personal information is retained
+
+Table 4: Per-chunk failure-surface probes.
+
+5.5 Trap probes and the precision–recall trade-off
+
+Recall alone makes “store everything” attractive. We add trap probes about content that should not have
+entered long-term memory, such as an assistant’s generic encouragement. Their reference answer is that
+the bank contains no such record. If the writer stores the irrelevant statement, retrieval exposes it and
+the answer becomes incorrect. Traps and the bank-growth penalty are complementary. A size penalty
+discourages indiscriminate volume, while traps directly test semantic selectivity. A model cannot avoid
+the trap merely by compressing irrelevant text into a shorter entry.
+
+5.6 Rubrics and gold-fact attribution
+
+Each probe and outcome question contains weighted credit points with semantic equivalents; explicit
+full-, partial-, and zero-credit bands; named distractors, including stale or superseded values; evidence
+chunk ids; and, for outcome questions, the source facts introduced by each evidence chunk. The answer
+judge performs semantic matching; code only aggregates returned credit.
+
+Gold facts are visible only to the outcome judge. They are not inserted into the bank, retrieval query, or
+answer-model prompt. Facts from earlier windows may provide context but are marked history-only
+and cannot generate credit for a current chunk.
+
+5.7 Data verification
+
+Reward data must be tested as an instrument, not accepted because it is well-formed JSON. Four layers are
+enforced. Schema validity removes records with missing fields, unnormalized weights, illegal evidence ids,
+or illegal grading bands. Causal locality requires per-chunk probes to refer to the current chunk and cross-
+chunk questions to contain multi-chunk evidence when required. Rubric independence checks that credit
+points do not entail one another and that distractors represent real failure modes. Discriminability checks
+that the judge scores five synthetic answers per item in the expected order: reference and paraphrase
+receive full credit, a partial answer receives partial credit, and a distractor or refusal receives zero credit.
+In the pilot, faithful paraphrases retain an average score of 0.90.
+
+The structural pass keeps approximately 410k of 478k generated probes and 61k of 72k generated cross-
+chunk questions. To control judge cost, at most three positive probes and one trap are retained per chunk.
+The final artifact contains 164,576 positive probes, 8,599 traps, approximately 60.8k outcome questions,
+and 222,395 chunk-level gold-fact references.
+
+Future work includes a random human audit with error categories and inter-annotator agreement; a
+train/evaluation near-duplicate and sequence-level leakage audit; per-scenario and per-failure-type
+calibration on strong and weak writers; and judge sensitivity to prompt, model, and repeated sampling.
+
+5.8 Harness-level artifact statistics
+
+Each complete interaction sequence is assigned to one harness configuration (Table 5). The offline
+schedule preserves within-sequence window order and consumes every row exactly twice over two
+epochs.
+
+8
+
+Configuration
+
+Processed units
+
+Reward items
+
+Hy-Memory / Chat
+Hy-Memory / Working
+Hy-Memory / Coding
+Mem0
+MemOS
+
+3,182 windows; 14,519 chunks
+1,971 windows; 8,902 chunks
+1,154 windows; 5,187 chunks
+3,182 windows; 14,516 chunks
+3,182 windows; 14,492 chunks
+
+41,990 recall; 2,769 traps; 15,281 ORM
+25,272 recall; 1,537 traps; 9,740 ORM
+14,348 recall; 178 traps; 5,337 ORM
+41,416 recall; 1,969 traps; 15,228 ORM
+41,550 recall; 2,146 traps; 15,241 ORM
+
+Total
+
+12,671 windows; 57,616 chunks
+
+164,576 recall; 8,599 traps; ∼60.8k ORM
+
+Table 5: Harness-level statistics of the RL reward artifact.
+
+6 Reward and Credit Assignment
+
+6.1 Three-hop examination
+
+All chunks in a window are written before scoring. For each question, the harness retrieves a memory
+block from the written bank, the frozen answer model answers using only that block, and the frozen
+judge compares the answer with the reference and weighted rubric. This scores deployable bank behavior.
+Directly asking a judge whether retrieved text “contains the answer” would not test whether contradictory
+or stale memories cause an incorrect response.
+
+6.2 Per-chunk recall reward
+
+For chunk t, let Rt be positive probes and Pt traps. With score zi ∈ [0, 1],
+
+prm[t] =
+
+∑i∈Rt zi + ∑j∈Pt zj
+|Rt| + |Pt|
+
+.
+
+(3)
+
+“PRM” here means per-chunk recall reward, not a reward model over hidden reasoning steps. A chunk
+with no valid probes receives zero rather than one. Items lost to an answer or judge service failure leave
+the denominator; policy failures remain scoreable and receive low reward.
+
+6.3 Attributed outcome reward
+
+For outcome question q, the judge returns cq[t] ∈ [0, 1], the degree to which the answer recovered gold
+evidence introduced by chunk t. If Qt is the set of questions citing chunk t,
+
+orm[t] =
+
+1
+|Qt|
+
+∑
+q∈Qt
+
+cq[t].
+
+(4)
+
+Averaging prevents a chunk from receiving more weight merely because the annotator wrote more
+questions about it.
+
+6.4 Bank-growth penalty
+
+Let gt be bank-token growth divided by input-chunk tokens. Each harness has a free-growth lower
+threshold ℓh and a full-penalty threshold uh:
+
+xt = clip
+
+(cid:18) gt − ℓh
+uh − ℓh
+
+(cid:19)
+
+, 0, 1
+
+,
+
+pen[t] =
+
+e3xt − 1
+e3 − 1
+
+.
+
+(5)
+
+Tokens are measured instead of entry count because a writer can grow a bank by lengthening existing
+records. Shrinking the bank is neither taxed nor directly rewarded. Figure 1 labels this term Penalty.
+
+9
+
+6.5 Combined score
+
+s[t] = wprm ∑
+k≥t
+
+γk−t prm[k]
+
++ worm orm[t] − wpen pen[t],
+
+(6)
+
+where wprm = 1, worm = 2, wpen = 0.3, and γ = 0. Gold-fact ORM attribution handles delayed
+cross-chunk evidence, so γ = 0 avoids broadcasting noisy future recall scores backward.
+
+6.6 How this resolves sparse ORM
+
+Probes give every chunk a local signal, so a sequence is not limited to a few terminal questions. Weighted
+rubrics with partial credit and distractors replace binary answer reward. Traps and the bank-growth
+penalty penalize over-storage. Gold facts attribute outcome evidence to evidence chunks instead of
+broadcasting one score. The answer model and judge are frozen, so reader improvements cannot hide
+writer defects. Continuous signals increase within-group resolution. Carrying the selected policy-written
+bank into the next window preserves cross-session effects. This is closer in spirit to process supervision
+than terminal-only RL (Lightman et al., 2023), but the supervised unit is an externally verifiable bank
+consequence rather than a subjective reasoning step.
+
+6.7 Chunk-level GRPO
+
+GRPO estimates a baseline from several samples without a separate value model (Shao et al., 2024).
+Standard GRPO scores each sampled trajectory once, normalizes that score within the group, and applies
+the resulting advantage to every token of the trajectory. A trajectory-level group is not appropriate here:
+all eight rollouts share the same bank only at chunk 0; after that, rollout i observes the bank created
+by its own earlier actions, and a single trajectory score would again broadcast one judgment over all
+of its writes. We instead compute advantages per chunk, grouping by window, harness configuration,
+sequence, and chunk position:
+
+Ai,t =
+
+si[t] − µt
+σt + ϵ
+
+,
+
+(7)
+
+where µt and σt are the mean and standard deviation of sj[t] over the chunk-level group Gt. The best
+rollout can therefore differ from chunk to chunk: rollout 1 may have the highest score at chunk 2 while
+rollout 3 is best at chunk 4, and each chunk’s writes are reinforced or suppressed according to their own
+column (Figure 1).
+
+Each rollout contributes one vote to the baseline for a chunk. If a multi-stage harness made three LLM
+calls for that chunk, all three segments receive the same advantage but do not count as three independent
+observations. Otherwise the policy could alter the baseline by changing its call count. Groups with fewer
+than two valid rollouts receive zero advantage.
+
+6.8 Bank carry-forward
+
+Bank selection is a separate, rollout-level decision. At the end of a window, the eight final banks are
+ranked by ∑t s[t]. The winner becomes the initial state of the next window in that sequence; the others
+are discarded. If all candidates fail because of platform faults, the previous bank is reused. Bank state is
+checkpointed with model state.
+
+An inherited error from an earlier optimizer step cannot receive retrospective gradient. Carrying imperfect
+policy-written banks is still preferable to teacher forcing with an ideal bank: deployment also requires
+the writer to operate on its own prior mistakes. An inherited error common to all candidates also tends
+to cancel in the group-relative baseline rather than being assigned to the current chunk.
+
+7 Training System
+
+Each harness is packaged behind a common interface: bank_open, write, search, bank_stats, and
+bank_close. The harness owns its native control flow. Harness-invoked LLM calls are routed to the policy
+
+10
+
+Memory writer
+
+Mem0 Hy-Mem. MemOS EverMem. Avg.
+
+Hy-Memory-30B-A3B
+Claude Opus 5
+DeepSeek V4.1 Flash
+Hy3
+Qwen3.6-35B-A3B
+Hy3-A3B Base
+Qwen3-30B-A3B
+
+54.02
+53.43
+49.73
+45.99
+47.51
+40.20
+39.81
+
+60.55
+60.53
+60.20
+58.06
+55.87
+50.39
+45.67
+
+50.51
+50.50
+49.17
+50.19
+47.36
+49.05
+45.44
+
+56.89 55.49
+54.04 54.62
+55.47 53.64
+52.30 51.63
+50.75 50.37
+50.98 47.66
+46.57 44.37
+
+Table 6: Six-metric means on fixed 20% benchmark subsamples. The macro average weights the four
+harnesses equally.
+
+endpoint and recorded at generation time with token ids, rollout log-probabilities, segment boundaries,
+and MoE routing. This follows the harnessed-agent-RL pattern in which the deploy-time loop is kept
+intact while model calls connect to a trainer (Luo et al., 2025). Retokenizing text after execution can
+diverge from the sampled stream, and recomputing rollout log-probabilities with the training engine
+destroys the intended importance ratio.
+
+Stage 2 starts from the OPD model, on Hy3-30B-A3B (∼3B active parameters), using 16 nodes × 8 H20
+GPUs (128 GPUs). A batch is 64 windows × 8 rollouts, or 512 trajectories. The objective is a PPO-style
+clipped surrogate with chunk-level GRPO advantages, aggregated as sequence mean then token mean,
+with no KL penalty. MoE routing from the rollout is replayed during training. The learning rate is 5e−6,
+constant. The context is 28,672 prompt tokens plus 4,096 response tokens. The resulting post-RL model
+is released and evaluated as Hy-Memory-30B-A3B. Model, optimizer, schedule, and selected banks are
+checkpointed every 10 steps during training.
+
+8 Experiments
+
+8.1 Evaluation principles
+
+The evaluation changes only the memory writer. For each comparison, the harness version and prompts
+are fixed, retrieval configuration is fixed, and the answer model, judge, and other framework-side
+components are held fixed. Throughout this report, every reference to a DeepSeek Flash endpoint denotes
+DeepSeek V4.1 Flash. Decoding settings are matched where APIs permit, each writer builds its own bank
+from an empty state, and test examples and scoring rules are identical. This is necessary because memory
+quality is otherwise confounded with retrieval depth, reader capability, auxiliary-model capability, or a
+pre-existing bank.
+
+Sampled benchmark matrix. For computational efficiency, every benchmark in the main four-harness
+matrix is evaluated on a fixed 20% subsample. The evaluated post-RL model is Hy-Memory-30B-A3B.
+Scores are deterministic outputs of the fixed evaluation pipeline; no missing judgment is imputed as
+zero. Each harness score is the equal-weight average of six metrics: LoCoMo Judge, LongMemEval,
+PersonaMem-v2, Travel SPS, Shopping PS, and Code Memory Bench (CMB). CMB is itself the equal-
+weight average of two repository QA evaluations. The overall score is the equal-weight average of the
+four harness scores.
+
+8.2 Final cross-harness results
+
+Hy-Memory-30B-A3B ranks first on all four harnesses. Relative to Opus 5, it gains 0.60 points on
+Mem0, 0.02 on Hy-Memory, 0.01 on MemOS, and 2.86 on EverMemOS, for a macro-average gain of 0.87
+points. Relative to DeepSeek V4.1 Flash, it gains 4.29 points on Mem0, 0.35 on Hy-Memory, 1.34 on
+MemOS, and 1.42 on EverMemOS, for a macro-average gain of 1.85 points. Relative to the Hy3-A3B base
+checkpoint, the macro average improves by 7.84 points. The 0.01–0.02 point margins on MemOS and
+Hy-Memory indicate parity with Opus 5 under this deterministic sampled evaluation, not a statistically
+resolved difference. The stronger evidence is the consistent ranking and the larger margin on the held-out
+framework.
+
+11
+
+Figure 3: Cross-harness macro-average scores on the fixed 20% benchmark matrix. Each harness score
+averages six metrics equally; Overall averages the four harnesses equally. EverMemOS is held out from
+training.
+
+The six metrics stress different behaviors, so the average improvement does not require Hy-Memory-
+30B-A3B to win every column. Its strongest recurring gains are on Travel SPS and CMB. On the held-out
+EverMemOS harness, the gain is driven particularly by Travel SPS (+10.65 points) and CMB (+13.66
+points). Appendix A reports all six benchmark scores for every model and harness.
+
+8.3 OOD framework generalization
+
+EverMemOS is not part of OPD or RL training. It is included only at evaluation time as a held-out
+framework and is the strongest open-source community memory baseline in this evaluation. Hy-
+Memory-30B-A3B reaches 56.89, compared with 55.47 for DeepSeek V4.1 Flash, 54.04 for Opus 5, and
+52.30 for Hy3. This result separates model-level memory-writing skill from memorization of the training
+harness protocols.
+
+8.4 Future ablations and audits
+
+This report does not include controlled ablations of chunk-level versus window-level GRPO, gold-fact
+attribution versus broadcast ORM, positive probes versus probes plus traps, the bank-growth penalty,
+binary versus rubric-based rewards, RL initialization from OPD versus generic SFT, or single-harness
+versus mixed-harness training. We leave these comparisons to future work. Additional reward-data
+audits should measure human–judge agreement, sensitivity to the judge model and prompt, score
+distributions across synthetic answer types, separation between strong and weak memory writers, and
+the fraction of zero-variance rollout groups before and after reward decomposition.
+
+9 Engineering Lessons: Silent Failures
+
+Several failures looked healthy until an invariant was checked. A bank that did not persist across
+windows still left files on disk and produced nonzero rewards; the check is to reopen a checkpointed
+bank and verify a known record before training. A teacher that returned no top-k values still returned
+successful requests, but OPD gradients were zero; missing teacher fields must raise, and teacher-token
+coverage must be monitored. When the per-chunk mapping was absent, a fallback broadcast one score
+to every segment; missing chunk-to-segment mappings must raise. A configuration omitted from a
+
+12
+
+Hy-Memory-30B-A3BClaude Opus 5 (closed)DeepSeek V4.1 Flash (open)Qwen3.6-35B-A3B (open, size-matched)030405060Macro-average score (%)55.4954.6253.6450.37Overall60.5560.5360.2055.87Hy-Memory54.0253.4349.7347.51Mem050.5150.5049.1747.36MemOS56.8954.0455.4750.75EverMemOSheld outhard-coded schedule still had valid artifacts on disk; schedule manifests must be audited against the
+declared harness set. String rules that graded semantics produced a plausible aggregate reward; semantic
+conditions belong in judge rubrics, not substring code. A “read all” that silently paginated made the bank
+entry count plateau at a default limit; pagination and token accounting must be tested explicitly. Failed
+writes checkpointed as empty were marked complete; platform faults must be retryable and excluded
+from denominators. Sandboxes that shared a trajectory identity completed requests attached to the
+wrong rollout; every request must validate bank and trajectory identity. Malformed output treated as
+an environment error made bad actions disappear from training; policy mistakes should remain valid
+low-reward trajectories.
+
+The governing rule is: a bad policy action must receive low reward; a platform failure must not be
+misrepresented as policy behavior.
+
+10 Limitations and Future Work
+
+Attribution is evidence-based rather than counterfactual: recovered gold facts do not prove that a specific
+write caused an answer. Credit is truncated across optimizer steps, so earlier-bank errors cannot receive
+retrospective gradient. One-vote grouping fixes the baseline, but multi-call chunks can still carry more
+loss mass. Rubric rewards reduce sparsity but require human-agreement and judge-sensitivity checks.
+The reward artifact covers Chat, Working, and Coding but not every long-term-memory workload;
+EverMemOS is only one held-out framework. The primary matrix uses deterministic 20% subsamples,
+so 0.01–0.02 point margins are not statistically significant; repeated training seeds remain future work.
+Finally, pooled scores can hide whether gains come from extraction, update, deletion, reconciliation, or
+retrieval-facing representation.
+
+11 Conclusion
+
+Memory writing is a long-horizon control problem over an external state, not merely a summarization
+prompt. Hy-Memory-30B-A3B first learns to operate real memory harnesses through on-policy distillation,
+then optimizes the answerability and selectivity of the banks it creates through Memory RL. The central
+technical contribution is the reward interface: failure-driven probes make supervision dense, cross-chunk
+questions measure downstream utility, gold facts attribute that utility to source chunks, traps and growth
+penalties close the store-everything shortcut, and chunk-level GRPO compares actions at the correct
+decision boundary.
+
+Hy-Memory-30B-A3B ranks first on Mem0, Hy-Memory, MemOS, and held-out EverMemOS. On fixed
+20% benchmark subsamples, it averages 55.49% across six metrics and four harnesses, ahead of Claude
+Opus 5 at 54.62%, DeepSeek V4.1 Flash at 53.64%, and the Hy3-A3B base checkpoint at 47.66%. The
+OOD EverMemOS result provides the clearest margin over Opus 5 (+2.86 points). Together, these results
+support memory writing as a transferable model capability rather than a collection of framework-specific
+prompt heuristics.
+
+Resource Availability
+
+The Hy-Memory framework code and evaluation utilities are available at https://github.com/
+Tencent-Hunyuan/Hy-Memory. The Hy-Memory-30B-A3B model weights, configuration, and model card
+are available on Hugging Face at https://huggingface.co/tencent/Hy-Memory-30B-A3B.
+
+References
+
+Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, and Deshraj Yadav. Mem0: Building
+production-ready AI agents with scalable long-term memory. arXiv preprint arXiv:2504.19413, 2025.
+
+Tianxiang Fei, Cheng Chen, Yue Pan, Mao Zheng, and Mingyang Song. CodeDelegator: Mitigating
+context pollution via role separation in code-as-action agents. arXiv preprint arXiv:2601.14914, 2026a.
+
+Tianxiang Fei, Mingyang Song, Mao Zheng, and Xiang Yu. Memory beyond recall: A dual-process
+
+cognitive memory system for self-evolving LLM agents. arXiv preprint arXiv:2606.09483, 2026b.
+
+13
+
+Yuxian Gu, Li Dong, Furu Wei, and Minlie Huang. MiniLLM: On-policy distillation of large language
+
+models. In ICLR, 2024.
+
+Xinjie He, Zhiyuan Lin, Su Liu, Jialun Wu, Qiyang Xie, Weikai Zhou, and Shuai Xiao. What training
+data teaches RL memory agents: An empirical study of curriculum effects in memory-augmented QA.
+arXiv preprint arXiv:2605.23067, 2026.
+
+Jiazheng Kang, Mingming Ji, Zhe Zhao, and Ting Bai. Memory OS of AI agent.
+
+arXiv preprint
+
+arXiv:2506.06326, 2025.
+
+Zhiyu Li et al. MemOS: A memory OS for AI system. arXiv preprint arXiv:2507.03724, 2025.
+
+Hunter Lightman et al. Let’s verify step by step. arXiv preprint arXiv:2305.20050, 2023.
+
+Xufang Luo et al. Agent lightning: Train ANY AI agents with reinforcement learning. arXiv preprint
+
+arXiv:2508.03680, 2025.
+
+Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco Barbieri, and Yuwei Fang.
+Evaluating very long-term conversational memory of LLM agents. arXiv preprint arXiv:2402.17753,
+2024.
+
+John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. Proximal policy
+
+optimization algorithms. arXiv preprint arXiv:1707.06347, 2017.
+
+Zhihong Shao et al. DeepSeekMath: Pushing the limits of mathematical reasoning in open language
+
+models. arXiv preprint arXiv:2402.03300, 2024.
+
+Yu Wang, Ryuichi Takanobu, Zhiqi Liang, Yuzhen Mao, Yuanzhe Hu, Julian McAuley, and Xiaojian Wu.
+Mem-α: Learning memory construction via reinforcement learning. arXiv preprint arXiv:2509.25911,
+2025.
+
+Di Wu, Hongwei Wang, Wenhao Yu, Yuwei Zhang, Kai-Wei Chang, and Dong Yu. LongMemEval:
+
+Benchmarking chat assistants on long-term interactive memory. In ICLR, 2025.
+
+Derong Xu et al. Learning how and what to memorize: Cognition-inspired two-stage optimization for
+
+evolving memory. arXiv preprint arXiv:2605.00702, 2026.
+
+Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, and Yongfeng Zhang. A-MEM: Agentic memory
+
+for LLM agents. In NeurIPS, 2025.
+
+Sikuan Yan et al. Memory-R1: Enhancing large language model agents to manage and utilize memories
+
+via reinforcement learning. arXiv preprint arXiv:2508.19828, 2025.
+
+Hongli Yu et al. MemAgent: Reshaping long-context LLM with multi-conv RL-based memory agent. In
+
+ICLR, 2026.
+
+A Detailed Benchmark Results
+
+Tables 7–10 report the six benchmark scores used to compute each harness mean in Table 6. All scores
+use the same fixed 20% benchmark subsamples as the main evaluation. Hy-Memory-30B-A3B uses the
+post-RL model reported throughout this paper. Checkpoint identifiers are omitted.
+
+14
+
+Writer
+
+LoCoMo LME PM-v2 Travel Shop. CMB Avg.
+
+Hy-Memory-30B-A3B
+Claude Opus 5
+DeepSeek V4.1 Flash
+Hy3
+Qwen3.6-35B-A3B
+Hy3-A3B Base
+Qwen3-30B-A3B
+
+59.54 73.00
+69.47 66.00
+58.78 69.39
+41.22 62.00
+50.00 69.00
+50.00 47.00
+46.18 56.00
+
+51.62
+53.58
+49.56
+44.44
+49.38
+40.82
+42.32
+
+54.51 18.33 67.13 54.02
+42.98 17.78 70.74 53.43
+35.07 16.67 68.92 49.73
+46.87 17.22 64.16 45.99
+36.39 20.00 60.30 47.51
+37.91 14.44 51.03 40.20
+31.98 16.67 45.68 39.81
+
+Table 7: Detailed results on the Mem0 harness.
+
+Writer
+
+LoCoMo LME PM-v2 Travel Shop. CMB Avg.
+
+Hy-Memory-30B-A3B
+Claude Opus 5
+DeepSeek V4.1 Flash
+Hy3
+Qwen3.6-35B-A3B
+Hy3-A3B Base
+Qwen3-30B-A3B
+
+73.28 89.00
+74.43 89.69
+72.90 85.86
+69.47 89.00
+70.99 84.85
+66.41 87.00
+64.12 82.00
+
+51.54
+48.71
+49.00
+52.76
+43.56
+49.84
+41.06
+
+57.65 21.11 70.73 60.55
+51.34 23.33 75.70 60.53
+53.46 22.78 77.18 60.20
+49.01 21.67 66.44 58.06
+49.82 20.00 65.98 55.87
+31.36 17.78 49.97 50.39
+32.83 18.89 35.10 45.67
+
+Table 8: Detailed results on the Hy-Memory harness.
+
+Writer
+
+LoCoMo LME PM-v2 Travel Shop. CMB Avg.
+
+Hy-Memory-30B-A3B
+Claude Opus 5
+DeepSeek V4.1 Flash
+Hy3
+Qwen3.6-35B-A3B
+Hy3-A3B Base
+Qwen3-30B-A3B
+
+62.98 73.00
+63.74 79.38
+61.07 73.00
+62.98 81.00
+55.34 79.00
+58.40 73.00
+59.16 73.00
+
+51.92
+52.84
+50.68
+49.64
+51.34
+50.86
+48.28
+
+24.15 21.11 69.91 50.51
+22.14 19.44 65.46 50.50
+18.61 21.67 69.97 49.17
+18.87 18.89 69.78 50.19
+20.08 15.56 62.82 47.36
+26.05 21.11 64.88 49.05
+23.03 16.67 52.49 45.44
+
+Table 9: Detailed results on the MemOS harness.
+
+Writer
+
+LoCoMo LME PM-v2 Travel Shop. CMB Avg.
+
+Hy-Memory-30B-A3B
+Claude Opus 5
+DeepSeek V4.1 Flash
+Hy3
+Qwen3.6-35B-A3B
+Hy3-A3B Base
+Qwen3-30B-A3B
+
+73.28 76.00
+73.28 80.41
+72.52 82.83
+68.70 83.00
+69.08 79.00
+64.50 81.00
+67.94 60.00
+
+53.28
+51.19
+49.74
+48.68
+50.60
+52.14
+47.10
+
+56.56 19.05 63.19 56.89
+45.91 23.89 49.53 54.04
+59.47 18.89 49.38 55.47
+46.52 19.44 47.44 52.30
+43.53 18.77 43.52 50.75
+41.74 20.56 45.93 50.98
+44.80 18.33 41.27 46.57
+
+Table 10: Detailed results on the held-out EverMemOS harness.
+
+B Hyperparameters
+
+Stage 1: OPD
+
+Stage 2: RL
+
+Model
+Init.
+
+Harnesses
+
+Ordering
+
+Unit
+
+Rollouts
+Signal
+
+Advantage
+
+LR
+Length
+Output
+
+Hy3-30B-A3B
+Instruction-
+tuned
+Mem0, MemOS,
+Hy-Memory
+Snapshot chain
+
+Hy3-30B-A3B
+OPD step 375
+
+Same
+
+Chronological
+windows
+
+One chunk write One window, ≤5
+
+2 per row
+Top-50 reverse
+KL
+Token-level
+
+1e−6
+4k / 127k
+OPD model ini-
+tializes RL
+
+chunks
+8 per window
+PRM +2 ORM
+−0.3 Penalty
+Chunk-level
+GRPO
+5e−6
+29k / 4k
+Hy-Memory-
+30B-A3B
+
+Table 11: Training hyperparameters for the two stages.
+
+15
+
+

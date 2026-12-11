@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>工具服务器怎样通过训练使用方验收 · 模型与行动</title><script>try{document.documentElement.dataset.theme=localStorage.getItem('report-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css?v=21a1f3b5ebbe"></head>
+<body class="article-page"><a class="skip-link" href="#main">跳到正文</a><aside class="rail" id="rail"><a class="brand" href="index.html"><span class="brand-icon">λ</span><span>模型与行动<small>从 Transformer 到 Harness</small></span></a><nav aria-label="学习路径"><a class="chapter-link " href="ch01.html"><span>01</span>Transformer 的计算过程</a><a class="chapter-link " href="ch02.html"><span>02</span>现代 LLM 架构</a><a class="chapter-link " href="ch03.html"><span>03</span>数据与预训练</a><a class="chapter-link " href="ch04.html"><span>04</span>代表模型的完整设计</a><a class="chapter-link " href="ch05.html"><span>05</span>SFT 与指令学习</a><a class="chapter-link " href="ch06.html"><span>06</span>奖励与偏好优化</a><a class="chapter-link " href="ch07.html"><span>07</span>LLM 强化学习</a><a class="chapter-link " href="ch08.html"><span>08</span>推理与服务系统</a><a class="chapter-link " href="ch09.html"><span>09</span>Agent 的推理与行动</a><a class="chapter-link active" href="ch10.html"><span>10</span>Harness 执行系统</a><a class="chapter-link " href="ch11.html"><span>11</span>多轮 Agent RL</a><a class="chapter-link " href="ch12.html"><span>12</span>Harness 优化与系统演化</a></nav><div class="rail-bottom"><a href="library.html">专题与案例</a><a href="source-map.html">原报告去向</a></div></aside><div class="workspace"><header class="topbar"><button class="menu-toggle" aria-label="打开章节导航" aria-controls="rail" aria-expanded="false">☰</button><a href="index.html" class="top-label">学习路径 / <span>工具服务器怎样通过训练使用方验收</span></a><div class="top-actions"><button class="search-open" aria-label="搜索全部内容">搜索 <kbd>⌘ K</kbd></button><button class="theme-toggle" aria-label="切换深浅主题">◐</button></div></header><div class="reading-layout"><main id="main"><div class="eyebrow">专题案例 / 10</div><h1>工具服务器怎样通过训练使用方验收</h1><p class="article-summary">以状态隔离、幂等、结果完整性和故障归因构成可执行的工具服务测试。</p><div class="article-meta"><span>核验截至 2026-11-25</span><span>前置 · <a href="ch10.html">Harness 怎样管理上下文、工具与执行状态</a></span></div><a class="back-main" href="ch10.html">← 回到第 10 章 · Harness 执行系统</a><article class="prose"><h2 id="section-1">工具服务的行为就是训练环境的一部分</h2>
+<p>工具服务接收参数、读取或修改环境，再把结果与错误交给 Agent。其状态转移和观测格式就是训练环境的一部分：同样参数在测试服不分页、在线服却分页，会改变模型能够看到的证据；某次写入响应超时，也不代表写入没有发生。因此接入前要依次验证语义对齐、独立重置、重试、结果完整性和作业取消。MCP 提供工具发现与调用封装，业务仍需定义状态一致性与资源容量。[1]</p>
+<p>蒸馏需要工具反馈与部署语义一致，RL 还依赖环境可重置与奖励稳定。测试服如果省略分页、权限错误或数据时效，模型会在一个过于容易的环境学会行为。反过来，离线可以使用更大返回上限，但应明确部署时如何取得同样信息，避免形成不可迁移的观测优势。</p>
+<section class="editor-analysis"><h2 id="section-2">应用检查与补充分析</h2><h2 id="section-3">第一组验收关注状态和资源</h2>
+<p>为每个 episode 创建独立工作区、数据库命名空间与进程范围。在两个 episode 里写入相同资源名，确认互不影响。重置后读取状态应与初始快照一致，后台进程和连接也要清理。只清聊天记录无法达到环境隔离。</p>
+<p>离线批量流量使用独立配额、队列和实例。原报告的 512 并发导致线上 P99 恶化属于未给出生产证据的教学事故场景，不作为真实统计引用。可在测试环境逐渐加并发，测在线基线、共享资源和隔离资源三个设置，记录 P99、拒绝率和恢复时间。容量规格应来自测量，并写清请求大小与工具类型。</p>
+<h2 id="section-4">第二组验收关注重试与完整性</h2>
+<p>请求级超时只能说明客户端不再等待，工具可能仍在执行。执行端需要取消能力、状态查询与稳定幂等键。故障注入应在动作已经提交、响应还未送达时断线，再按同一键重试。检查实际副作用只发生一次，或系统能够识别重复并返回原结果。</p>
+<p>结果需要显式携带是否截断、总大小、分页游标和执行终态。静默裁掉文档尾部会让模型误以为证据完整。可以构造关键条件位于末尾的长结果，验证工具返回完整性标记，Harness 继续翻页后才完成任务。分页快照与游标也要绑定版本，避免翻页期间数据变化造成遗漏或重复。</p>
+<h2 id="section-5">第三组验收关注错误语义和奖励</h2>
+<div aria-label="表格，可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>故障</th>
+<th>应保留的信息</th>
+<th>训练端处理问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数非法</td>
+<td>字段与校正提示</td>
+<td>是否作为策略错误学习</td>
+</tr>
+<tr>
+<td>权限拒绝</td>
+<td>调用范围与拒绝类别</td>
+<td>策略是否选择了越权动作</td>
+</tr>
+<tr>
+<td>限流</td>
+<td>可重试标记与等待建议</td>
+<td>是否暂停而非语义失败</td>
+</tr>
+<tr>
+<td>服务宕机</td>
+<td>基础设施类别与请求 ID</td>
+<td>是否过滤且报告比例</td>
+</tr>
+<tr>
+<td>执行超时</td>
+<td>进程状态与取消结果</td>
+<td>超时是否由策略行为造成</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一个“timeout”可能由策略创建无限循环，也可能由共享集群故障造成。训练器需要上下文判断，工具服务应提供足够证据。把所有失败转成 reward=0 会鼓励模型远离偶发故障的工具，把所有失败都过滤又可能掩盖策略滥用资源。</p>
+<h2 id="section-6">第四组验收关注版本与作业生命周期</h2>
+<p>工具 schema、数据快照、默认参数、错误码和排序策略应有版本。固定输入跑新旧版本，比较字段、排序、分页与边界错误。工具名称没变也可能语义漂移，模型与训练数据必须能定位发生变化的时间。</p>
+<p>作业注册后按<code>job_id</code>计量 QPS、总次数、成本与取消状态。取消作业应阻止后续请求，并回收现有 worker，避免僵尸任务继续扣费。断点恢复按样本和调用索引跳过已经确认完成的步骤，不能仅按文件是否存在决定。</p>
+<p>数据生产还要保存合法使用范围。工具返回可能包含敏感字段，离线日志与训练样本应分别定义脱敏和访问策略。字段被删除后，也要检查监督动作是否仍能从剩余观测推断。脱敏不能只改工具结果却保留引用秘密值的动作，否则会同时产生信息泄漏与无法学习的轨迹。</p>
+<p>最后将请求 ID 贯穿 Gateway、Harness 和工具服务，分开保存面向模型的简洁错误与工程堆栈。通过自动化故障矩阵记录证据后，才能给工具服务一个具体接入结论。原报告建议的固定 72 小时幂等 TTL、99.9%可用性或 5 秒 P99 都应根据最长重试窗口与业务 SLO 重新约定，避免把示例阈值当作通用标准。</p>
+</section><section class="technical-content"><h2 id="section-7">完整推导、算法与实验</h2><p>逐项展开可靠性、错误语义、隔离、观测、RL 数据与离线治理，JSON 响应、故障注入和回放验收完整保留。检查阈值是设计示例，不能代替目标系统实测。</p>
+<section class="technical-source" data-material-source="s024"><h3 class="source-label" id="section-8">LLM 工具服务器评估指南 — 使用方视角</h3><details class="source-outline"><summary>展开本篇技术目录</summary><ul><li><a href="#s024-introduction">阅读背景、问题设定与符号</a></li><li><a href="#section-10">0. 使用方视角概述</a></li><li><a href="#section-11">1. 可靠性与性能</a></li><li><a href="#section-12">2. 错误处理</a></li><li><a href="#section-13">3. 安全性</a></li><li><a href="#section-14">4. 可观测性与可调试性</a></li><li><a href="#section-15">5. RL 训练场景专项要求</a></li><li><a href="#section-16">6. 离线数据质量保证</a></li><li><a href="#section-17">附录：快速评估清单</a></li></ul></details><h4 data-source-id="s024" data-source-section="阅读背景、问题设定与符号" id="s024-introduction">阅读背景、问题设定与符号</h4>
+<p>离线数据蒸馏 · RL 训练使用方视角 · 覆盖可靠性、错误处理、安全性、可观测性、离线在线对齐、资源隔离与离线数据质量保证</p>
+<div aria-label="表格，可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<tr><th>文档目标</th><td>从<strong>离线数据蒸馏与 RL 训练</strong>使用方视角，评估一个工具服务器是否满足接入要求</td></tr>
+<tr><th>核心诉求（初始）</th><td>离线工具行为与在线工具对齐；离线调用与在线服务资源完全隔离</td></tr>
+<tr><th>深度补充诉求</th><td>幂等性与断点续传；结果完整性与截断控制；RL 奖励信号完整性（基础设施故障 vs 语义错误）；跨训练迭代工具行为稳定性；作业级管理能力；训练数据合规性；Schema 版本治理</td></tr>
+<tr><th>适用范围</th><td>协议无关——不绑定 MCP、OpenAI Function Calling 等特定标准，关注通用工程质量</td></tr>
+<tr><th>目标读者</th><td>接入或评估工具服务器的工程师和研发团队</td></tr>
+<tr><th>不覆盖</th><td>工具接口契约与描述质量（工具名称、参数 schema 等），由独立团队负责维护</td></tr>
+</table></div>
+<h4 data-source-id="s024" data-source-section="0. 使用方视角概述" id="section-10">0. 使用方视角概述</h4>
+<h5>0.1 两类核心使用场景</h5>
+<p>我们以<strong>离线数据生产方</strong>身份使用工具服务器：大批量调用工具生成训练数据或产生训练轨迹，不直接服务线上用户。两类场景的侧重点有所不同，但共同依赖离线工具与在线工具的<strong>行为一致性</strong>。</p>
+<div class="card-grid">
+<div class="card">
+<strong>📦 离线数据蒸馏</strong><br/>
+批量执行包含工具调用的 prompt，生成带工具交互轨迹的标注数据，用于监督微调（SFT）或蒸馏训练。数据质量直接取决于工具输出与在线一致。<br/><br/>
+<span>核心关注：结果确定性、与在线对齐、高吞吐、无副作用</span>
+</div>
+<div class="card">
+<strong>🧠 RL 训练 Rollout</strong><br/>
+强化学习框架以大规模并行 episode 方式批量调用工具，生成训练轨迹并计算奖励。工具行为的一致性直接影响奖励信号的稳定性。<br/><br/>
+<span>核心关注：状态隔离、确定性、高并发、Fail-Fast</span>
+</div>
+</div>
+<div aria-label="表格，可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<tr><th>维度</th><th>离线数据蒸馏</th><th>RL 训练 Rollout</th></tr>
+<tr><td>调用模式</td><td>批量串行或适度并行，离线作业</td><td>大规模并行 episode（数百~数千并发）</td></tr>
+<tr><td>对延迟敏感度</td><td>中等（影响数据生产吞吐）</td><td>高（单步超时拖垮整批 rollout）</td></tr>
+<tr><td>结果确定性</td><td><strong>严格要求</strong>（数据集可复现）</td><td><strong>严格要求</strong>（奖励信号稳定）</td></tr>
+<tr><td>状态隔离</td><td>任务级隔离</td><td><strong>Episode 级完全隔离</strong></td></tr>
+<tr><td>副作用</td><td>严禁持久化副作用</td><td>严禁持久化副作用</td></tr>
+<tr><td>在线对齐需求</td><td><strong>最高</strong>（数据分布决定模型行为）</td><td>高（奖励函数依赖工具输出语义）</td></tr>
+</table></div>
+<h5>0.2 核心架构诉求：离线-在线对齐</h5>
+<p>离线工具与在线工具的<strong>行为偏差</strong>是训练数据质量的最大隐患。若离线工具返回的结果、格式、语义与线上不一致，则：</p>
+<ul>
+<li><strong>蒸馏数据</strong>中的工具调用轨迹与模型实际部署环境不匹配，导致训练-推理分布偏移（Train-Serve Skew）。</li>
+<li><strong>RL 训练</strong>的奖励函数基于离线工具输出打分，而线上行为不同，导致策略在真实环境中效果下降。</li>
+</ul>
+<div class="warn">
+<span class="badge og">核心风险</span>
+<p><strong>Train-Serve Skew（训练-服务偏移）：</strong>离线工具与在线工具返回不同格式的结果（如字段顺序、截断长度、空值表达方式不同），模型学到的工具使用模式无法泛化到线上，导致部署后工具调用成功率下降。</p>
+</div>
+<p>对齐需要覆盖以下几个层次：</p>
+<div aria-label="表格，可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<tr><th>对齐层次</th><th>具体含义</th><th>验证方法</th></tr>
+<tr><td><strong>结果对齐</strong></td><td>相同入参，离线与在线返回语义等价的结果（允许时效性差异，如搜索结果随时间变化）</td><td>对相同 golden query 集，对比离线/在线返回差异率</td></tr>
+<tr><td><strong>格式对齐</strong></td><td>响应的 JSON 字段、嵌套结构、null 表达方式完全一致</td><td>JSON Schema 双端校验</td></tr>
+<tr><td><strong>错误行为对齐</strong></td><td>相同错误条件下，离线与在线返回相同的 error_code 和 retryable 语义</td><td>错误注入测试，比对两端响应</td></tr>
+<tr><td><strong>版本同步</strong></td><td>离线工具版本与在线工具版本保持同步，变更时有明确通知机制</td><td>版本号 API + 变更通知订阅</td></tr>
+<tr><td><strong>超时策略对齐</strong></td><td>离线侧允许超时阈值略宽松，但超时行为（返回格式、错误码）须一致</td><td>超时场景 E2E 对比测试</td></tr>
+</table></div>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>离线工具与在线工具版本严格对应，并提供版本查询接口</strong>
+<span>工具服务需暴露 <code>version</code> 或等效接口，离线实例版本须与在线保持一致或有明确的版本差异声明，禁止静默升级。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>响应格式（JSON Schema）离线-在线完全一致</strong>
+<span>字段名称、类型、嵌套结构、null 值表达均须一致；字段顺序若影响下游解析也须固定。格式变更须同步双端，不允许单端先行。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>错误码与错误行为语义离线-在线一致</strong>
+<span>相同错误条件须触发相同 error_code 和 retryable 值，避免离线数据中学到的错误处理模式在线上失效。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>提供 golden query 对比测试集，定期验证离线-在线结果一致性</strong>
+<span>工具服务方维护一组标准测试用例（golden set），供使用方定期跑对比测试，量化离线/在线差异率，差异率超阈值须触发告警。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>工具变更时主动通知使用方并提供变更说明</strong>
+<span>工具行为、格式、策略变更须提前通知使用方（邮件/消息/订阅机制），给使用方留出数据回流验证和重新蒸馏的窗口期。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge gy">可选</span>
+<div class="req-body">
+<strong>提供 shadow 模式：离线请求同步打到在线，对比返回差异</strong>
+<span>高敏感场景下，离线调用同步发送到在线实例做 shadow 对比，实时检测行为偏差，无需等到模型评估阶段才发现。</span>
+</div>
+</li>
+</ul>
+<h5>0.3 核心架构诉求：资源隔离</h5>
+<p>离线数据生产（蒸馏 + RL 训练）的调用量级远高于在线推理，若共用资源，离线作业的高并发流量会直接影响在线用户体验。资源隔离是保护线上 SLA 的工程前提。</p>
+<div class="danger">
+<span class="badge red">典型事故</span>
+<p>RL 训练任务发起 512 并发 rollout，工具服务无隔离，在线推理 P99 延迟从 800ms 飙升至 8s，线上告警触发。事后溯源发现离线训练任务与在线推理共用同一服务实例和连接池。</p>
+</div>
+<p>资源隔离需覆盖以下层次：</p>
+<div aria-label="表格，可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<tr><th>隔离层次</th><th>具体手段</th><th>说明</th></tr>
+<tr><td><strong>服务实例隔离</strong></td><td>离线部署独立实例或独立集群</td><td>最彻底的隔离，离线故障不影响在线</td></tr>
+<tr><td><strong>配额隔离</strong></td><td>按调用方 ID 独立分配 QPS / 并发配额</td><td>共享实例时的次选方案，需精细配额管理</td></tr>
+<tr><td><strong>限流隔离</strong></td><td>离线 token 触发限流时不影响在线 token 的 rate limit 计数</td><td>避免离线大流量"挤占"在线限流配额</td></tr>
+<tr><td><strong>优先级队列</strong></td><td>在线请求优先级高于离线请求</td><td>资源紧张时保护在线 SLA，牺牲离线吞吐</td></tr>
+<tr><td><strong>网络隔离</strong></td><td>离线与在线使用独立的网络路径 / 负载均衡</td><td>防止带宽争抢，尤其适用于高带宽工具（如图像检索）</td></tr>
+</table></div>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>离线调用与在线调用使用独立的资源配额</strong>
+<span>通过独立实例或独立配额组实现，离线任务触发限流时不影响在线请求的配额计数；禁止共享同一限流计数器。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>工具服务方明确声明离线实例的容量规格</strong>
+<span>离线实例的最大 QPS、并发数、单次请求数据量上限须有文档声明；使用方需在启动大批量作业前确认容量满足需求。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>提供独立的离线服务实例（而非仅配额隔离）</strong>
+<span>独立实例是最彻底的隔离手段——离线实例故障、重启、扩缩容均不影响在线实例，反之亦然。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>在线请求优先级高于离线请求（优先级队列）</strong>
+<span>资源紧张时，工具服务优先处理在线请求，主动降级离线请求的处理速度；使用方需能感知并适应此降级行为。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>离线作业启动前提供容量预检接口</strong>
+<span>使用方在发起大批量作业前，可调用预检接口确认当前离线实例容量是否满足预期吞吐，避免作业启动后才发现资源不足。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge gy">可选</span>
+<div class="req-body">
+<strong>按作业 ID 级别隔离资源配额</strong>
+<span>支持为每个数据生产作业或训练任务分配独立配额，不同离线作业之间也互不干扰，便于多团队并行使用。</span>
+</div>
+</li>
+</ul>
+<h5>0.4 评估框架说明</h5>
+<p>各章节统一采用以下结构，优先级标签含义如下：</p>
+<div aria-label="表格，可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<tr><th>优先级</th><th>含义</th><th>不满足的后果</th></tr>
+<tr><td><span class="badge red">必须</span></td><td>不可妥协的硬性要求</td><td>不可接入生产，存在系统性风险</td></tr>
+<tr><td><span class="badge og">推荐</span></td><td>强烈建议实现</td><td>影响稳定性、排查效率或安全水位</td></tr>
+<tr><td><span class="badge gy">可选</span></td><td>进阶能力，按需实现</td><td>影响使用体验，不阻断接入</td></tr>
+</table></div>
+<blockquote>
+<strong>评估流程建议：</strong>先逐条过"必须"项，全部满足后再评估"推荐"项。大批量作业启动前须额外确认 0.2/0.3 节的对齐与隔离要求。
+</blockquote>
+<figure class="source-diagram" data-source-diagram="13dd3a16f7e73eee56"><div class="diagram-canvas"><svg id="reading-diagram-580-diagram_13dd3a16f7e73eee56" width="1831.4375px" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="582" viewBox="0 0 1831.4375 582" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#reading-diagram-580-diagram_13dd3a16f7e73eee56{font-family:Inter,PingFang SC,sans-serif;font-size:16px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .error-icon{fill:#a44141;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .error-text{fill:#ddd;stroke:#ddd;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edge-thickness-normal{stroke-width:1px;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edge-thickness-thick{stroke-width:3.5px;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edge-pattern-solid{stroke-dasharray:0;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edge-thickness-invisible{stroke-width:0;fill:none;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edge-pattern-dashed{stroke-dasharray:3;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edge-pattern-dotted{stroke-dasharray:2;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .marker{fill:lightgrey;stroke:lightgrey;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .marker.cross{stroke:lightgrey;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 svg{font-family:Inter,PingFang SC,sans-serif;font-size:16px;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 p{margin:0;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .label{font-family:Inter,PingFang SC,sans-serif;color:#ccc;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .cluster-label text{fill:#F9FFFE;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .cluster-label span{color:#F9FFFE;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .cluster-label span p{background-color:transparent;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .label text,#reading-diagram-580-diagram_13dd3a16f7e73eee56 span{fill:#ccc;color:#ccc;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node rect,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node circle,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node ellipse,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node polygon,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node path{fill:#1f2020;stroke:#ccc;stroke-width:1px;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .rough-node .label text,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node .label text,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .image-shape .label,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .icon-shape .label{text-anchor:middle;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .rough-node .label,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node .label,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .image-shape .label,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .icon-shape .label{text-align:center;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node.clickable{cursor:pointer;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .root .anchor path{fill:lightgrey!important;stroke-width:0;stroke:lightgrey;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .arrowheadPath{fill:lightgrey;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edgePaths .path{stroke:lightgrey;stroke-width:1px;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .flowchart-link{stroke:lightgrey;fill:none;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edgeLabel{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edgeLabel p{background-color:hsl(0, 0%, 34.4117647059%);}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .edgeLabel rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .labelBkg{background-color:rgba(87.75, 87.75, 87.75, 0.5);}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .cluster rect{fill:hsl(180, 1.5873015873%, 28.3529411765%);stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .cluster text{fill:#F9FFFE;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .cluster span{color:#F9FFFE;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node .collapsed-indicator{fill:rgba(255, 255, 255, 0.25);stroke:none;opacity:0.6;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node .collapsed-separator{stroke:rgba(255, 255, 255, 0.25);stroke-width:0.75px;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,PingFang SC,sans-serif;font-size:12px;background:hsl(20, 1.5873015873%, 12.3529411765%);border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 rect.text{fill:none;stroke-width:0;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .icon-shape,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .image-shape{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .icon-shape p,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .image-shape p{background-color:hsl(0, 0%, 34.4117647059%);padding:2px;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .icon-shape .label rect,#reading-diagram-580-diagram_13dd3a16f7e73eee56 .image-shape .label rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 .node .neo-node{stroke:#ccc;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 [data-look="neo"].node rect,#reading-diagram-580-diagram_13dd3a16f7e73eee56 [data-look="neo"].cluster rect,#reading-diagram-580-diagram_13dd3a16f7e73eee56 [data-look="neo"].node polygon{stroke:url(#reading-diagram-580-diagram_13dd3a16f7e73eee56-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#reading-diagram-580-diagram_13dd3a16f7e73eee56 [data-look="neo"].swimlane.cluster rect{filter:none;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 [data-look="neo"].node path{stroke:url(#reading-diagram-580-diagram_13dd3a16f7e73eee56-gradient);stroke-width:1px;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#reading-diagram-580-diagram_13dd3a16f7e73eee56 [data-look="neo"].node .neo-line path{stroke:#ccc;filter:none;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 [data-look="neo"].node circle{stroke:url(#reading-diagram-580-diagram_13dd3a16f7e73eee56-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#reading-diagram-580-diagram_13dd3a16f7e73eee56 [data-look="neo"].node circle .state-start{fill:#000000;}#reading-diagram-580-diagram_13dd3a16f7e73eee56 [data-look="neo"].icon-shape .icon{fill:url(#reading-diagram-580-diagram_13dd3a16f7e73eee56-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#reading-diagram-580-diagram_13dd3a16f7e73eee56 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#reading-diagram-580-diagram_13dd3a16f7e73eee56-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#reading-diagram-580-diagram_13dd3a16f7e73eee56 :root{--mermaid-font-family:Inter,PingFang SC,sans-serif;}</style><g><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M800.125,40.762L685.104,48.468C570.083,56.175,340.042,71.587,225.021,84.794C110,98,110,109,110,114.5L110,120" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6ODAwLjEyNSwieSI6NDAuNzYxOTU4NDQ3NDE1MDR9LHsieCI6MTEwLCJ5Ijo4N30seyJ4IjoxMTAsInkiOjEyNH1d" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M800.125,43.436L726.104,50.696C652.083,57.957,504.042,72.479,430.021,85.239C356,98,356,109,356,114.5L356,120" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_A_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_C_0" data-points="W3sieCI6ODAwLjEyNSwieSI6NDMuNDM1NzQ2Mjg2MjUzMjR9LHsieCI6MzU2LCJ5Ijo4N30seyJ4IjozNTYsInkiOjEyNH1d" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M800.125,49.9L764.435,56.083C728.745,62.266,657.365,74.633,621.674,88.317C585.984,102,585.984,117,585.984,124.5L585.984,132" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_A_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_D_0" data-points="W3sieCI6ODAwLjEyNSwieSI6NDkuODk5NjgyNDQwNTIyNjd9LHsieCI6NTg1Ljk4NDM3NSwieSI6ODd9LHsieCI6NTg1Ljk4NDM3NSwieSI6MTM2fV0=" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M838.056,62L830.637,66.167C823.219,70.333,808.383,78.667,800.965,90.333C793.547,102,793.547,117,793.547,124.5L793.547,132" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_A_E_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_E_0" data-points="W3sieCI6ODM4LjA1NTU4ODk0MjMwNzcsInkiOjYyfSx7IngiOjc5My41NDY4NzUsInkiOjg3fSx7IngiOjc5My41NDY4NzUsInkiOjEzNn1d" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M934.194,62L941.613,66.167C949.031,70.333,963.867,78.667,971.285,90.333C978.703,102,978.703,117,978.703,124.5L978.703,132" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_A_F_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_F_0" data-points="W3sieCI6OTM0LjE5NDQxMTA1NzY5MjMsInkiOjYyfSx7IngiOjk3OC43MDMxMjUsInkiOjg3fSx7IngiOjk3OC43MDMxMjUsInkiOjEzNn1d" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M972.125,51.102L1004.081,57.085C1036.036,63.068,1099.948,75.034,1131.904,88.517C1163.859,102,1163.859,117,1163.859,124.5L1163.859,132" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_A_G_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_G_0" data-points="W3sieCI6OTcyLjEyNSwieSI6NTEuMTAxNzE1ODkzMTA4M30seyJ4IjoxMTYzLjg1OTM3NSwieSI6ODd9LHsieCI6MTE2My44NTkzNzUsInkiOjEzNn1d" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M972.125,43.712L1043.344,50.927C1114.563,58.141,1257,72.571,1328.219,85.285C1399.438,98,1399.438,109,1399.438,114.5L1399.438,120" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_A_H_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_H_0" data-points="W3sieCI6OTcyLjEyNSwieSI6NDMuNzEyMDQxODg0ODE2NzU2fSx7IngiOjEzOTkuNDM3NSwieSI6ODd9LHsieCI6MTM5OS40Mzc1LCJ5IjoxMjR9XQ==" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M972.125,40.539L1092.344,48.283C1212.563,56.026,1453,71.513,1573.219,82.757C1693.438,94,1693.438,101,1693.438,104.5L1693.438,108" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_A_I_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_I_0" data-points="W3sieCI6OTcyLjEyNSwieSI6NDAuNTM5MzY2NzI2MDE5OTd9LHsieCI6MTY5My40Mzc1LCJ5Ijo4N30seyJ4IjoxNjkzLjQzNzUsInkiOjExMn1d" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M110,202L110,208.167C110,214.333,110,226.667,225.5,250.096C341,273.525,572.001,308.051,687.501,325.314L803.001,342.576" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_B_J_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_J_0" data-points="W3sieCI6MTEwLCJ5IjoyMDJ9LHsieCI6MTEwLCJ5IjoyMzl9LHsieCI6ODA2Ljk1NzQyMjU4NjUyMDksInkiOjM0My4xNjc1Nzc0MTM0NzkxfV0=" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M356,202L356,208.167C356,214.333,356,226.667,431.259,249.301C506.518,271.936,657.037,304.872,732.296,321.34L807.555,337.808" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_C_J_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_J_0" data-points="W3sieCI6MzU2LCJ5IjoyMDJ9LHsieCI6MzU2LCJ5IjoyMzl9LHsieCI6ODExLjQ2MjM5NjAxNDcwMywieSI6MzM4LjY2MjYwMzk4NTI5N31d" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M585.984,190L585.984,198.167C585.984,206.333,585.984,222.667,624.447,245.699C662.91,268.731,739.835,298.461,778.298,313.326L816.76,328.192" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_D_J_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_D_J_0" data-points="W3sieCI6NTg1Ljk4NDM3NSwieSI6MTkwfSx7IngiOjU4NS45ODQzNzUsInkiOjIzOX0seyJ4Ijo4MjAuNDkxNDI1MTExNzAzNSwieSI6MzI5LjYzMzU3NDg4ODI5NjV9XQ==" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M793.547,190L793.547,198.167C793.547,206.333,793.547,222.667,801.829,241.211C810.111,259.755,826.675,280.51,834.957,290.887L843.239,301.264" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_E_J_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_E_J_0" data-points="W3sieCI6NzkzLjU0Njg3NSwieSI6MTkwfSx7IngiOjc5My41NDY4NzUsInkiOjIzOX0seyJ4Ijo4NDUuNzM0MzM0MDMyNTExOCwieSI6MzA0LjM5MDY2NTk2NzQ4ODJ9XQ==" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M978.703,190L978.703,198.167C978.703,206.333,978.703,222.667,970.421,241.211C962.139,259.755,945.575,280.51,937.293,290.887L929.011,301.264" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_F_J_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_F_J_0" data-points="W3sieCI6OTc4LjcwMzEyNSwieSI6MTkwfSx7IngiOjk3OC43MDMxMjUsInkiOjIzOX0seyJ4Ijo5MjYuNTE1NjY1OTY3NDg4MiwieSI6MzA0LjM5MDY2NTk2NzQ4ODJ9XQ==" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M1163.859,190L1163.859,198.167C1163.859,206.333,1163.859,222.667,1128.884,245.441C1093.908,268.216,1023.957,297.432,988.982,312.04L954.006,326.648" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_G_J_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_G_J_0" data-points="W3sieCI6MTE2My44NTkzNzUsInkiOjE5MH0seyJ4IjoxMTYzLjg1OTM3NSwieSI6MjM5fSx7IngiOjk1MC4zMTUwNDcyMjQwOTYyLCJ5IjozMjguMTkwMDQ3MjI0MDk2Mn1d" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M1399.438,202L1399.438,208.167C1399.438,214.333,1399.438,226.667,1326.907,249.224C1254.376,271.781,1109.314,304.563,1036.784,320.954L964.253,337.344" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_H_J_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_H_J_0" data-points="W3sieCI6MTM5OS40Mzc1LCJ5IjoyMDJ9LHsieCI6MTM5OS40Mzc1LCJ5IjoyMzl9LHsieCI6OTYwLjM1MTEzOTYzNjUwODIsInkiOjMzOC4yMjYxMzk2MzY1MDgxfV0=" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M1693.438,214L1693.438,218.167C1693.438,222.333,1693.438,230.667,1572.807,252.166C1452.176,273.666,1210.914,308.332,1090.283,325.665L969.652,342.998" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_I_J_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_I_J_0" data-points="W3sieCI6MTY5My40Mzc1LCJ5IjoyMTR9LHsieCI6MTY5My40Mzc1LCJ5IjoyMzl9LHsieCI6OTY1LjY5MjI1MTA2NjEzNDIsInkiOjM0My41NjcyNTEwNjYxMzQyfV0=" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M840.331,400.206L826.353,414.005C812.374,427.804,784.418,455.402,770.439,474.701C756.461,494,756.461,505,756.461,510.5L756.461,516" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_J_K_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_J_K_0" data-points="W3sieCI6ODQwLjMzMTE0ODk5NDg3NTksInkiOjQwMC4yMDYxNDg5OTQ4NzU4M30seyJ4Ijo3NTYuNDYwOTM3NSwieSI6NDgzfSx7IngiOjc1Ni40NjA5Mzc1LCJ5Ijo1MjB9XQ==" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path><path d="M931.919,400.206L945.897,414.005C959.876,427.804,987.832,455.402,1001.811,474.701C1015.789,494,1015.789,505,1015.789,510.5L1015.789,516" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-L_J_L_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_J_L_0" data-points="W3sieCI6OTMxLjkxODg1MTAwNTEyNDEsInkiOjQwMC4yMDYxNDg5OTQ4NzU4M30seyJ4IjoxMDE1Ljc4OTA2MjUsInkiOjQ4M30seyJ4IjoxMDE1Ljc4OTA2MjUsInkiOjUyMH1d" data-look="classic" marker-end="url(#reading-diagram-580-diagram_13dd3a16f7e73eee56_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_A_C_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_A_D_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_A_E_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_A_F_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_A_G_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_A_H_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_A_I_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_B_J_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_C_J_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_D_J_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_E_J_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_F_J_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_G_J_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_H_J_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_I_J_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(756.4609375, 483)"><g class="label" data-id="L_J_K_0" transform="translate(-8, -12)"><foreignObject width="16" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>是</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1015.7890625, 483)"><g class="label" data-id="L_J_L_0" transform="translate(-8, -12)"><foreignObject width="16" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>否</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-A-0" data-look="classic" transform="translate(886.125, 35)"><rect class="basic label-container" style="" x="-86" y="-27" width="172" height="54"></rect><g class="label" style="" transform="translate(-56, -12)"><rect></rect><foreignObject width="112" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>工具服务器评估</p></span></div></foreignObject></g></g><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-B-1" data-look="classic" transform="translate(110, 163)"><rect class="basic label-container" style="" x="-102" y="-39" width="204" height="78"></rect><g class="label" style="" transform="translate(-72, -24)"><rect></rect><foreignObject width="144" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>0.2 离线-在线对齐<br>格式·版本·错误行为</p></span></div></foreignObject></g></g><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-C-3" data-look="classic" transform="translate(356, 163)"><rect class="basic label-container" style="" x="-94" y="-39" width="188" height="78"></rect><g class="label" style="" transform="translate(-64, -24)"><rect></rect><foreignObject width="128" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>0.3 资源隔离<br>实例·配额·优先级</p></span></div></foreignObject></g></g><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-D-5" data-look="classic" transform="translate(585.984375, 163)"><rect class="basic label-container" style="" x="-85.984375" y="-27" width="171.96875" height="54"></rect><g class="label" style="" transform="translate(-55.984375, -12)"><rect></rect><foreignObject width="111.96875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>1. 可靠性与性能</p></span></div></foreignObject></g></g><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-E-7" data-look="classic" transform="translate(793.546875, 163)"><rect class="basic label-container" style="" x="-71.578125" y="-27" width="143.15625" height="54"></rect><g class="label" style="" transform="translate(-41.578125, -12)"><rect></rect><foreignObject width="83.15625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>2. 错误处理</p></span></div></foreignObject></g></g><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-F-9" data-look="classic" transform="translate(978.703125, 163)"><rect class="basic label-container" style="" x="-63.578125" y="-27" width="127.15625" height="54"></rect><g class="label" style="" transform="translate(-33.578125, -12)"><rect></rect><foreignObject width="67.15625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>3. 安全性</p></span></div></foreignObject></g></g><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-G-11" data-look="classic" transform="translate(1163.859375, 163)"><rect class="basic label-container" style="" x="-71.578125" y="-27" width="143.15625" height="54"></rect><g class="label" style="" transform="translate(-41.578125, -12)"><rect></rect><foreignObject width="83.15625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>4. 可观测性</p></span></div></foreignObject></g></g><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-H-13" data-look="classic" transform="translate(1399.4375, 163)"><rect class="basic label-container" style="" x="-114" y="-39" width="228" height="78"></rect><g class="label" style="" transform="translate(-84, -24)"><rect></rect><foreignObject width="168" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>5. RL 训练专项<br>奖励信号·跨迭代稳定性</p></span></div></foreignObject></g></g><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-I-15" data-look="classic" transform="translate(1693.4375, 163)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"></rect><g class="label" style="" transform="translate(-100, -36)"><rect></rect><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>6. 离线数据质量保证<br>幂等·完整性·合规·Schema 治理</p></span></div></foreignObject></g></g><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-J-24" data-look="classic" transform="translate(886.125, 355)"><polygon points="91,0 182,-91 91,-182 0,-91" class="label-container" transform="translate(-90.5, 91)"></polygon><g class="label" style="" transform="translate(-64, -12)"><rect></rect><foreignObject width="128" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>全部必须项通过？</p></span></div></foreignObject></g></g><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-K-26" data-look="classic" transform="translate(756.4609375, 547)"><rect class="basic label-container" style="" x="-96.6640625" y="-27" width="193.328125" height="54"></rect><g class="label" style="" transform="translate(-66.6640625, -12)"><rect></rect><foreignObject width="133.328125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>✅ 可接入离线作业</p></span></div></foreignObject></g></g><g class="node default" id="reading-diagram-580-diagram_13dd3a16f7e73eee56-flowchart-L-28" data-look="classic" transform="translate(1015.7890625, 547)"><rect class="basic label-container" style="" x="-112.6640625" y="-27" width="225.328125" height="54"></rect><g class="label" style="" transform="translate(-82.6640625, -12)"><rect></rect><foreignObject width="165.328125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>❌ 拒绝接入，要求整改</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="reading-diagram-580-diagram_13dd3a16f7e73eee56-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><defs><filter id="reading-diagram-580-diagram_13dd3a16f7e73eee56-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><linearGradient id="reading-diagram-580-diagram_13dd3a16f7e73eee56-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cccccc" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(180, 0%, 18.3529411765%)" stop-opacity="1"></stop></linearGradient></svg></div></figure>
+<h4 data-source-id="s024" data-source-section="1. 可靠性与性能" id="section-11">1. 可靠性与性能</h4>
+<h5>1.1 为什么这个维度最关键</h5>
+<p>在离线数据蒸馏场景中，工具调用失败或超时意味着一条训练样本作废，规模化后造成数据集空洞或重跑成本。对 RL 训练而言，大量 rollout 并行发起调用，任何服务抖动都会放大为训练效率的显著下降，严重时导致奖励信号缺失、episode 被迫丢弃。</p>
+<div class="hl">
+<span class="badge bl">核心原则</span>
+<p>工具服务的失败模式必须是<strong>快速、明确且可恢复的</strong>——调用方宁可收到一个清晰的错误，也不能被一个永不返回的请求挂起。</p>
+</div>
+<h5>1.2 具体要求</h5>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>P99 延迟满足业务 SLA 且有文档声明</strong>
+<span>离线蒸馏场景通常要求 P99 &lt; 5s（可略宽松于在线）；RL 训练场景视工具复杂度单独约定，但必须明确声明上限。未声明 SLA 的服务视为不满足要求。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>服务可用性 ≥ 99.9%</strong>
+<span>离线数据生产作业通常不可中途中断，工具服务不可用时需有明确的错误返回，使作业能感知并择机重试，而非静默挂起导致作业假死。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>支持请求级超时控制，超时后服务端主动中止</strong>
+<span>客户端须能在请求粒度设置超时；工具服务端在超时触发后主动终止处理、释放资源，不产生僵尸请求。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>声明并保证并发容量上限，超限行为明确</strong>
+<span>文档须注明最大并发数 / QPS 上限；超限时的行为策略（排队 / 拒绝）须明确，调用方需能据此做资源规划。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>提供健康检查接口（/health 或等效端点）</strong>
+<span>供调用方做 readiness 探针和自动摘流，服务就绪前应返回非 200 状态。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>限流触发时返回标准化错误码（429）</strong>
+<span>触发限流时返回明确的 429 而非通用 500，便于调用方实现退避重试策略。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge gy">可选</span>
+<div class="req-body">
+<strong>暴露 Prometheus 兼容的性能指标</strong>
+<span>提供延迟分位数、错误率、并发数等指标，便于调用方接入监控告警体系。</span>
+</div>
+</li>
+</ul>
+<h5>1.3 典型反例</h5>
+<div class="danger">
+<span class="badge red">反例</span>
+<ul>
+<li>工具服务超时时不返回任何响应，客户端连接被挂起直到系统级 TCP 超时（数分钟），整条 agent 链路冻结。</li>
+<li>文档中无任何性能数据，使用方只能在生产压测中才能发现容量瓶颈。</li>
+<li>并发达到上限时返回 500 + 无 Retry-After，调用方无法区分服务故障与限流，触发错误告警风暴。</li>
+</ul>
+</div>
+<h5>1.4 如何验证</h5>
+<div class="good">
+<ul>
+<li>对工具服务发起压测，验证 P50/P95/P99 延迟是否符合声明的 SLA。</li>
+<li>模拟超时场景（阻塞 handler），确认服务端在指定时间内主动中止并返回超时错误，而非挂起。</li>
+<li>并发发送超过声明上限的请求，确认返回 429 而非 500，且响应中包含 <code>Retry-After</code>。</li>
+<li>调用 <code>/health</code> 接口，确认在服务就绪前返回非 200 状态码。</li>
+</ul>
+</div>
+<h4 data-source-id="s024" data-source-section="2. 错误处理" id="section-12">2. 错误处理</h4>
+<h5>2.1 为什么错误设计会影响 LLM 行为</h5>
+<p>工具服务的错误响应会直接注入到 LLM 的上下文中。<strong>模糊的错误信息会让模型"乱猜"</strong>，产生幻觉性的重试行为或错误的自我纠正；过于详细的错误栈则可能泄露内部实现细节或造成安全风险。好的错误设计需要在两者之间找到平衡：</p>
+<div aria-label="表格，可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<tr><th>错误受众</th><th>需要的信息</th><th>不需要的信息</th></tr>
+<tr><td><strong>LLM（上下文中）</strong></td><td>发生了什么、如何修正、是否应重试</td><td>内部堆栈、类名、SQL、文件路径</td></tr>
+<tr><td><strong>工程师（日志中）</strong></td><td>完整堆栈、请求参数、内部状态</td><td>—</td></tr>
+</table></div>
+<h5>2.2 具体要求</h5>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>明确区分可重试与不可重试错误</strong>
+<span>通过错误码或专用字段（如 <code>retryable: true/false</code>）区分瞬时错误（可重试）与永久错误（不可重试），调用方据此决策。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>错误消息对 LLM 友好，不含内部实现细节</strong>
+<span>面向 LLM 上下文的 <code>message</code> 字段描述"发生了什么"及"如何修正"，避免裸露的异常堆栈或内部类名。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>统一错误响应结构，跨所有接口一致</strong>
+<span>所有错误响应至少包含 <code>error_code</code>、<code>message</code>、<code>retryable</code> 三个字段，不因接口不同而格式各异。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>限流错误附带 Retry-After（毫秒级）</strong>
+<span>429 类错误在响应 body 中携带 <code>retry_after_ms</code>，使调用方能做智能指数退避而非盲目轮询。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>每次调用分配唯一 request_id 并在错误中返回</strong>
+<span>便于调用方将 LLM 上下文中的错误与服务端日志关联，跨服务排查问题。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge gy">可选</span>
+<div class="req-body">
+<strong>批量操作支持部分成功表达</strong>
+<span>批量操作型工具应区分整体失败与部分成功，而非将所有场景均映射为顶层错误。</span>
+</div>
+</li>
+</ul>
+<h5>2.3 标准错误响应示例</h5>
+<pre>{
+  "error_code": "RATE_LIMIT_EXCEEDED",
+  "message": "请求频率超出限制，请稍后重试。当前 QPS 上限：100。",
+  "retryable": true,
+  "retry_after_ms": 2000,
+  "request_id": "req_7f3a9c2b"
+}</pre>
+<pre>{
+  "error_code": "INVALID_PARAM",
+  "message": "参数 'query' 不能为空字符串，请提供有效的搜索关键词。",
+  "retryable": false,
+  "request_id": "req_4d1e8a5f"
+}</pre>
+<h5>2.4 典型反例</h5>
+<div class="danger">
+<span class="badge red">反例</span>
+<ul>
+<li>所有错误均返回 <code>{"error": "Internal Server Error"}</code>，LLM 无法判断是否应该重试，倾向于反复尝试或放弃任务。</li>
+<li>参数校验失败时返回 Java 异常堆栈（<code>NullPointerException at com.example.ToolHandler:142</code>），LLM 将堆栈当作上下文信息处理，产生混乱推理。</li>
+<li>不同接口错误格式不一致：有的是 <code>{"code": 400}</code>，有的是 <code>{"status": "fail", "reason": "..."}</code>，调用方需为每个接口写定制化解析逻辑。</li>
+</ul>
+</div>
+<h5>2.5 如何验证</h5>
+<div class="good">
+<ul>
+<li>发送非法参数请求，确认返回结构化错误、<code>retryable: false</code>，且 message 无内部实现细节。</li>
+<li>触发限流，确认 <code>retryable: true</code> 且 body 中携带 <code>retry_after_ms</code>。</li>
+<li>用 JSON Schema 校验工具覆盖所有接口的错误响应，确认结构一致。</li>
+<li><strong>LLM 友好性测试：</strong>将错误消息原文放入 LLM 上下文，测试模型能否据此给出合理的下一步动作。</li>
+</ul>
+</div>
+<h4 data-source-id="s024" data-source-section="3. 安全性" id="section-13">3. 安全性</h4>
+<h5>3.1 为什么工具服务需要独立安全防线</h5>
+<p>工具服务器是 LLM 系统中"有执行能力"的组件，一次未授权调用可能造成数据泄露、系统破坏或资源滥用。<strong>LLM 本身容易被提示词注入（Prompt Injection）操控</strong>，因此工具服务必须在应用层之外建立独立的安全防线，不能依赖模型的"判断"来防护。</p>
+<div class="danger">
+<span class="badge red">核心风险</span>
+<p>攻击者通过精心构造的用户输入让 LLM 调用高权限工具，例如：让搜索工具读取敏感文件，让写操作工具删除数据库记录。工具服务本身是最后一道防线。</p>
+</div>
+<h5>3.2 具体要求</h5>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>所有接口需认证，不允许匿名访问</strong>
+<span>支持 API Key、OAuth 2.0 或 mTLS 中至少一种认证机制，功能性接口必须有身份验证，匿名请求直接返回 401。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>基于调用方身份的细粒度授权（按工具粒度）</strong>
+<span>不同调用方（agent、用户、RL 训练任务）应有独立的权限配置，支持按工具粒度控制访问权限，越权返回 403。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>服务端输入验证，不信任任何客户端参数</strong>
+<span>对所有入参进行服务端校验（类型、范围、长度、字符集），防止路径穿越、SQL 注入、命令注入等攻击，LLM 传入的参数同样不可信。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>高风险操作有明确的范围限定（防越权横移）</strong>
+<span>写操作、删除操作等高风险工具调用须有操作范围约束（如仅限特定 namespace / 资源 ID），防止攻击者通过 LLM 实现横向移动。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>最小权限原则，默认开放最小权限集</strong>
+<span>高权限工具需额外申请与审批，默认不开放。按需申请的机制防止权限蔓延。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>传输层 TLS 加密（内网不例外）</strong>
+<span>所有通信通道使用 TLS 1.2+，内网调用也不作例外，防止中间人截获调用内容（含 LLM 上下文中的敏感信息）。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>按调用方身份独立计量与限流，异常模式告警</strong>
+<span>异常调用模式（突发高频、异常参数组合）触发告警或自动熔断，防止 LLM 被操控后的批量滥用。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge gy">可选</span>
+<div class="req-body">
+<strong>高权限操作写入不可篡改的审计日志</strong>
+<span>记录调用方身份、时间、参数摘要（敏感字段脱敏），支持事后追溯和合规审计。</span>
+</div>
+</li>
+</ul>
+<h5>3.3 典型反例</h5>
+<div class="danger">
+<span class="badge red">反例</span>
+<ul>
+<li><strong>内网无认证：</strong>工具服务在内网部署默认无认证，"反正内网安全"——LLM 被提示注入后可直接调用任意工具，无需任何凭证。</li>
+<li><strong>路径穿越：</strong>文件读取工具未做路径限制，LLM 被诱导传入 <code>../../etc/passwd</code> 实现路径穿越读取系统文件。</li>
+<li><strong>权限粒度过粗：</strong>所有调用方共享同一 API Key，无法区分合法 agent 与被攻破的 RL 训练任务，一旦泄漏影响全系统。</li>
+</ul>
+</div>
+<h5>3.4 如何验证</h5>
+<div class="good">
+<ul>
+<li>移除认证头后发送请求，确认返回 401 而非有效响应。</li>
+<li>使用低权限 token 调用高权限工具，确认返回 403。</li>
+<li>发送模糊输入（超长字符串、特殊字符、路径穿越尝试 <code>../../etc/passwd</code>），确认服务端校验拦截并返回 400。</li>
+<li>检查请求日志中是否记录调用方身份（而不仅是 IP），验证审计可追溯性。</li>
+</ul>
+</div>
+<h4 data-source-id="s024" data-source-section="4. 可观测性与可调试性" id="section-14">4. 可观测性与可调试性</h4>
+<h5>4.1 为什么 LLM 系统特别需要工具级可观测性</h5>
+<p>LLM 系统的调用链路天然复杂——一次用户请求可能经过 agent 编排、多轮工具调用、上下文管理等多个环节。当最终结果异常时，工程师需要能快速回溯到<strong>"是哪次工具调用、传了什么参数、返回了什么结果、耗时多少"</strong>。没有工具级可观测性，排查问题只能靠猜，MTTR（平均修复时间）会数倍增加。</p>
+<h5>4.2 具体要求</h5>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>每次调用有唯一 request_id，响应中返回</strong>
+<span>工具服务生成并在响应中返回 <code>request_id</code>；同时支持调用方透传上游 trace ID，实现端到端追踪。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>结构化日志记录每次调用的完整信息</strong>
+<span>日志字段至少包含：调用方身份、工具名称、入参摘要（敏感字段脱敏）、耗时、响应状态码、request_id。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>工程师日志与 LLM 错误响应分离维护</strong>
+<span>面向工程师的服务端错误日志包含完整堆栈和上下文；面向 LLM 的错误响应只含精简的友好信息，两套内容独立维护，互不干扰。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>支持分布式追踪（W3C TraceContext）</strong>
+<span>接受并传播 <code>traceparent</code> 头，将工具调用 span 接入 Jaeger / Zipkin 等追踪系统，支持跨服务调用链路还原。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>关键指标有告警配置（不依赖调用方发现）</strong>
+<span>错误率、P99 延迟等指标超过阈值时主动告警，工具服务方主动感知问题，而非等调用方反馈后才介入。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge gy">可选</span>
+<div class="req-body">
+<strong>支持按 request_id / 时间范围查询历史调用记录</strong>
+<span>允许调用方查询历史调用记录，支持复现历史问题场景。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge gy">可选</span>
+<div class="req-body">
+<strong>支持 Dry-Run 模式</strong>
+<span>提供 <code>dry_run=true</code> 参数，验证参数合法性、模拟执行路径而不产生真实副作用，便于调用方调试。</span>
+</div>
+</li>
+</ul>
+<h5>4.3 典型反例</h5>
+<div class="danger">
+<span class="badge red">反例</span>
+<ul>
+<li>日志只记录 HTTP 状态码，没有工具名称和参数，无法重现问题场景，只能请求工具服务方配合手动检索。</li>
+<li>多个工具服务 request_id 格式各异（有的是 UUID，有的是时间戳），无法在统一日志平台聚合查询。</li>
+<li>没有分布式追踪支持，agent 调用 5 个工具后出现错误，只能逐个服务翻日志手动对时间戳，排查耗时数小时。</li>
+</ul>
+</div>
+<h5>4.4 如何验证</h5>
+<div class="good">
+<ul>
+<li>发起一次调用，用响应中的 <code>request_id</code> 在日志系统中搜索，确认能找到包含工具名称、参数摘要、耗时的完整记录。</li>
+<li>在请求头中传入 <code>traceparent</code>，确认工具服务在其 span 中正确传播该值，追踪平台中可见完整调用链。</li>
+<li>故意触发服务端错误，确认工程师日志中有完整上下文，而 LLM 响应中只有精简的友好错误消息。</li>
+</ul>
+</div>
+<h4 data-source-id="s024" data-source-section="5. RL 训练场景专项要求" id="section-15">5. RL 训练场景专项要求</h4>
+<h5>5.1 与推理场景的本质差异</h5>
+<p>RL 训练（尤其是 GRPO / PPO 类算法）需要在每个迭代中运行成百上千个并行 episode，每个 episode 都会触发工具调用序列。与推理场景不同，训练场景对工具服务有三个独特的额外要求：</p>
+<div aria-label="表格，可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<tr><th>维度</th><th>推理场景</th><th>RL 训练场景</th></tr>
+<tr><td>调用并发</td><td>中低并发，用户级</td><td><strong>极高并发，批量 rollout（数百~数千并行）</strong></td></tr>
+<tr><td>状态隔离</td><td>可接受共享部分全局状态</td><td><strong>必须 episode 级完全隔离，防止轨迹污染</strong></td></tr>
+<tr><td>确定性</td><td>允许一定随机性</td><td><strong>相同输入须产生一致输出，保证实验可复现</strong></td></tr>
+<tr><td>副作用</td><td>按需产生</td><td><strong>训练期间默认禁止持久化副作用</strong></td></tr>
+<tr><td>重置能力</td><td>不需要</td><td><strong>需要支持 episode 级状态重置（env.reset）</strong></td></tr>
+</table></div>
+<div class="warn">
+<span class="badge og">关键风险</span>
+<p><strong>工具服务的非确定性会污染训练信号：</strong>如果相同输入在不同 rollout 中产生不同输出（如工具内部使用时间戳、全局计数器），奖励函数在相同状态下会给出不同分数，导致训练曲线出现无法解释的抖动，且极难复现和定位根因。</p>
+</div>
+<h5>5.2 具体要求</h5>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>声明训练场景并发容量，并提供水平扩展方案</strong>
+<span>文档明确说明训练场景下的最大并发数 / QPS 上限；训练框架在 rollout 开始前需确认服务容量可承载 <code>batch_size × rollout_steps</code> 的峰值并发。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>Episode 级状态完全隔离</strong>
+<span>通过 <code>session_id</code> 或等效机制区分不同 episode 的调用上下文；不同 episode 的中间状态必须完全隔离，一个 episode 的行为不得影响另一个的奖励计算。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>明确文档说明每个工具的副作用行为</strong>
+<span>工具服务须在文档中明确声明每个工具是否产生持久化副作用（写 DB、外部 API 调用、发送消息等）；训练阶段默认应使用无副作用模式或沙箱环境。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>Fail-Fast：单步超时不阻塞整批 Rollout</strong>
+<span>单个工具调用超时后，框架必须在设定时间内收到明确的超时错误，而非等待服务端长时间挂起。一个慢请求不应拖垮整个 rollout batch。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>支持确定性模式（Deterministic Mode）</strong>
+<span>提供关闭随机性的选项（如固定随机种子、禁用采样），使相同输入产生完全一致的输出，保证训练轨迹可复现、不同实验结果可对比。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>支持 Episode Reset 接口</strong>
+<span>提供 <code>reset(session_id)</code> 或等效接口，清除指定 episode 的中间状态，对应强化学习框架中 <code>env.reset()</code> 的语义。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>训练流量与推理流量完全服务隔离</strong>
+<span>为训练任务提供独立的服务实例或命名空间，防止训练产生的高并发压力影响线上推理服务的 SLA。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge gy">可选</span>
+<div class="req-body">
+<strong>支持批量请求（Batch API）</strong>
+<span>允许在单次请求中打包多个工具调用，减少连接开销，提升训练吞吐效率（对高 QPS 训练场景收益显著）。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge gy">可选</span>
+<div class="req-body">
+<strong>训练场景专用监控视图，按 job ID 聚合</strong>
+<span>区分推理流量和训练流量的指标，按 training job ID 聚合调用统计，便于分析训练进度与工具服务状态的相关性。</span>
+</div>
+</li>
+</ul>
+<h5>5.3 RL 奖励信号完整性：基础设施故障 vs 语义错误</h5>
+<p>这是 RL 场景最容易被忽略、也最致命的问题。工具调用失败有两种本质不同的原因，<strong>对奖励的处理方式完全相反</strong>：</p>
+<div aria-label="表格，可横向滚动" class="table-scroll" role="region" tabindex="0"><table>
+<tr><th>错误类型</th><th>典型示例</th><th>对 RL 的正确处理</th></tr>
+<tr><td><span class="badge red">INFRA_ERROR</span> 基础设施故障</td><td>超时、503、OOM、rate limit 打满</td><td><strong>不计入 reward</strong>，应重试或标记为"待重跑"样本</td></tr>
+<tr><td><span class="badge og">TOOL_ERROR</span> 工具语义错误</td><td>搜索无结果、查询语法错误、权限不足（业务权限）</td><td><strong>应计入 reward</strong>，policy 需要学会处理这类情况</td></tr>
+</table></div>
+<div class="danger">
+<span class="badge red">核心风险</span>
+<p>若把基础设施故障（如超时）当作"工具返回空结果"处理，reward = 0 会错误地惩罚 policy，让模型学会"回避工具调用"而不是"正确使用工具"。这种偏差极难从训练曲线上察觉，但会严重影响策略的最终能力。</p>
+</div>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>错误码强类型区分：INFRA_ERROR vs TOOL_ERROR</strong>
+<span>工具服务的错误响应必须通过 <code>error_class</code> 字段明确区分基础设施故障（<code>INFRA_ERROR</code>）和工具语义错误（<code>TOOL_ERROR</code>），不能仅依赖 HTTP 状态码区分（5xx/4xx 均可能出现在两类场景中）。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>INFRA_ERROR 已在服务端尽力重试后才透出</strong>
+<span>工具服务端对 INFRA_ERROR 内部重试 N 次后才返回给调用方；调用方收到 INFRA_ERROR 意味着服务已经尽力，训练框架可据此直接标记该样本为"待重跑"而不再重试。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>INFRA_ERROR 率有 SLO 约束，超标主动告警</strong>
+<span>工具服务对离线作业承诺 INFRA_ERROR 率上限（如 &lt; 0.1%）；超出阈值时主动告警，而非等训练团队发现 reward 异常后才溯源。</span>
+</div>
+</li>
+</ul>
+<pre>{
+  "error_code": "SEARCH_TIMEOUT",
+  "error_class": "INFRA_ERROR",
+  "message": "搜索服务内部超时，已重试 3 次。请将本样本标记为待重跑。",
+  "retryable": false,
+  "request_id": "req_9b2c4d1a"
+}
+
+{
+  "error_code": "NO_RESULTS_FOUND",
+  "error_class": "TOOL_ERROR",
+  "message": "搜索词 'xyzabc123' 未找到相关结果，这是正常的工具返回。",
+  "retryable": false,
+  "request_id": "req_7e3f8c0b"
+}</pre>
+<h5>5.4 跨训练迭代的工具行为稳定性</h5>
+<p>RL 训练通常持续数天、跨越数十次迭代。若工具的底层数据（搜索索引、知识库、推荐系统）在训练期间发生静默更新，则：</p>
+<ul>
+<li>同一 policy 在第 1 轮 rollout 用工具找到了正确答案，在第 10 轮同样的 query 工具返回了不同结果 → reward 信号发生漂移，policy 质量曲线失真</li>
+<li>训练曲线看似在"进步"，实际上可能是工具底层数据变化带来的伪提升，导致错误的 early stopping 判断</li>
+</ul>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>工具底层数据变更须有版本号，且变更前主动通知</strong>
+<span>每次底层数据更新（索引重建、知识库刷新）须带版本号，并在变更前通知使用方；禁止在进行中的训练 run 期间静默更新底层数据。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>支持数据版本锁定（Snapshot 模式）</strong>
+<span>一次训练 run 可绑定固定的数据快照版本（<code>X-Tool-Data-Version: snapshot-2026-07</code>），保证整个训练期间工具底层数据不变，奖励 landscape 稳定。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>提供跨版本 diff 能力，量化工具行为漂移</strong>
+<span>对同一批 golden query，可对比两个数据版本的工具返回差异率；差异率超阈值时触发告警，提醒训练团队评估是否需要重跑受影响的迭代。</span>
+</div>
+</li>
+</ul>
+<h5>5.5 典型反例</h5>
+<div class="danger">
+<span class="badge red">反例</span>
+<ul>
+<li><strong>状态隔离缺失：</strong>工具服务无 session 隔离机制，所有 episode 共用同一个"当前搜索历史"状态，前一个 episode 的行为影响后一个的奖励计算，导致训练数据分布偏移。</li>
+<li><strong>真实副作用：</strong>搜索工具实际写入用户行为日志，召回工具实际触发推荐系统更新，训练跑一轮后线上数据被大量污染。</li>
+<li><strong>训练/推理共用：</strong>训练任务高峰期与线上推理流量共用同一服务实例，导致推理 P99 延迟飙升，触发线上告警。</li>
+<li><strong>非确定性：</strong>工具内部结果依赖当前时间戳排序，相同查询在两次 rollout 中返回不同顺序，奖励函数计算结果不一致，训练曲线剧烈抖动。</li>
+</ul>
+</div>
+<h5>5.6 如何验证</h5>
+<div class="good">
+<ul>
+<li><strong>确定性验证：</strong>开启确定性模式后，用相同参数连续调用同一工具 N 次，对比所有响应是否完全一致（字段顺序、数值均相同）。</li>
+<li><strong>状态隔离验证：</strong>在 session A 中写入状态，在 session B 中读取，确认 B 完全无法感知 A 的状态。</li>
+<li><strong>副作用验证：</strong>在沙箱环境完整跑一轮训练，事后检查所有外部系统（数据库、日志、消息队列）确认无真实副作用产生。</li>
+<li><strong>并发压测：</strong>模拟训练场景下的并发量（如 512 并发 rollout），验证服务 P99 延迟和错误率不超标，且无跨 session 数据污染。</li>
+<li><strong>Fail-Fast 验证：</strong>注入一个永不返回的调用，确认超时错误在设定时间内返回，其他并行调用不受影响。</li>
+</ul>
+</div>
+<h4 data-source-id="s024" data-source-section="6. 离线数据质量保证" id="section-16">6. 离线数据质量保证</h4>
+<h5>6.1 幂等性与断点续传</h5>
+<p>离线数据生产作业动辄跑数十小时、跨越数百台 worker。机器 OOM、网络抖动、调度抢占都会导致作业中断重启。若工具调用不具幂等性，重跑时同一请求可能得到不同结果（搜索索引已更新、限流后换了不同副本），导致训练数据集<strong>内部不一致</strong>。</p>
+<div class="warn">
+<span class="badge og">核心区别</span>
+<p>在线推理中，用户重试本来就期待最新结果，不幂等是可接受的。离线作业重跑时，<strong>已调用但未落盘的 sample 必须能原样重现</strong>——否则数据集的不同子集是由不同"世界观"的工具产生的，分布不一致。</p>
+</div>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>支持幂等 Key，TTL 覆盖作业最大重试窗口</strong>
+<span>客户端可携带幂等 Key（建议格式：<code>job_id + sample_idx + call_idx</code>），服务端在 TTL 内返回缓存响应而不重新执行。TTL 须覆盖作业最大重试窗口（通常 ≥ 72h），而非按在线业务设计的几秒钟。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>有副作用的工具支持幂等 token 去重</strong>
+<span>对会产生写操作的工具（代码执行、数据库写入），须通过幂等 token 确保重复请求不产生重复副作用，而不是每次重跑都再执行一次写操作。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>提供作业级调用日志，支持从 checkpoint 续跑</strong>
+<span>工具服务或调用方 SDK 维护按 job_id 组织的调用日志，作业恢复时可跳过已成功调用的 sample，不重复消耗配额也不重新发起请求。</span>
+</div>
+</li>
+</ul>
+<h5>6.2 结果完整性与截断策略</h5>
+<p>工具服务通常因 token 限制或延迟约束对结果截断。在线场景中用户有感知能力，可识别截断并追问；但训练管道没有这个能力——<strong>模型会把截断后的输出当作完整输出学习</strong>，错误地认为任务已完成，或在 RL 中因关键信息缺失导致任务不可解、reward 为 0（但这不是 policy 的问题）。</p>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>每次响应显式携带截断元数据（is_truncated + total_size）</strong>
+<span>响应必须包含 <code>is_truncated: true/false</code> 和 <code>total_chars</code>（或 <code>total_tokens</code>）字段，绝不允许静默截断。调用方据此决定是否分页拉取或跳过该样本。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>离线调用可配置更高的返回长度上限</strong>
+<span>离线请求可通过参数指定比在线更高的返回长度上限（如 64K vs 4K），保证蒸馏数据的信息完整性不因在线约束而被动损失。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>支持分页拉取，覆盖超长结果</strong>
+<span>对代码执行输出、长文档检索等场景提供游标分页（<code>cursor</code> + <code>has_more</code>），让调用方按需拉取完整结果，而不是被迫接受截断版本。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>截断策略可配置（error / paginate / truncate+flag）</strong>
+<span>结果超长时的处理策略允许调用方配置：<code>error</code>（报错让调用方决策）、<code>paginate</code>（自动分页）、<code>truncate_with_flag</code>（截断并标记），而不是统一静默截断。</span>
+</div>
+</li>
+</ul>
+<h5>6.3 作业级管理能力</h5>
+<p>工具服务器通常以请求粒度管理资源，但离线场景的自然管理单元是<strong>作业（job）</strong>。缺乏作业级管理会导致：某个失控作业独占全部配额、作业取消后 worker 仍持续发请求、无法提前预估成本导致预算失控。</p>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>作业注册与生命周期管理（注册/暂停/取消）</strong>
+<span>支持通过 job_id 注册作业并管理其生命周期；作业取消后，服务端拒绝该 job 的后续所有请求，防止 zombie worker 持续消耗配额。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>作业级独立配额上限（QPS + 总调用量）</strong>
+<span>每个 job_id 有独立的 QPS 限制和总调用量上限，超出时返回明确的限流错误；不同作业之间互不影响，一个失控作业不应饿死其他作业。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>提供成本预估接口（启动前可预检）</strong>
+<span><code>POST /job/estimate</code>：给定样本数、工具类型、预期并发，返回预估调用次数、配额消耗量和完成时间，便于提前做资源规划和预算审批。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>服务端背压信号（X-Backpressure-Delay）</strong>
+<span>服务端在接近容量瓶颈时在响应头中携带 <code>X-Backpressure-Delay: 500ms</code>，指导客户端主动降速，而不是等到触发 429 才被动退避，平滑控制并发。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>支持作业优先级调度</strong>
+<span>不同类型的离线作业（数据蒸馏 / RL 训练 / 探索实验）可设置优先级，资源紧张时高优作业优先服务，低优作业自动排队等待。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge gy">可选</span>
+<div class="req-body">
+<strong>作业进度可观测（已完成 / 错误分布 / 预计剩余时间）</strong>
+<span>按 job_id 查询当前进度：已完成调用数、缓存命中率、INFRA_ERROR 率、预计剩余时间，便于及时发现异常（如某个 worker 卡住）。</span>
+</div>
+</li>
+</ul>
+<h5>6.4 训练数据合规性</h5>
+<p>这是最容易被工程团队忽视、但后果最严重的维度。在线推理中，工具结果不落盘，实时消费后即丢弃；<strong>离线场景的工具结果会持久化为训练数据，受到更严格的数据监管</strong>——版权、ToS、隐私保护均适用，违规可能导致模型无法商用或引发法律风险。</p>
+<div class="danger">
+<span class="badge red">常见法律风险</span>
+<ul>
+<li><strong>ToS 违规：</strong>大多数第三方搜索 API（Bing、Google、Serper）的服务条款<strong>明确禁止</strong>将返回结果用于训练 ML 模型，违反可能导致账号封禁和法律索赔。</li>
+<li><strong>版权风险：</strong>工具返回的网页内容、代码片段可能受 CC BY-NC 或 GPL 等限制，禁止用于商业训练。</li>
+<li><strong>PII 泄露：</strong>工具结果中的姓名、手机、邮箱等 PII 一旦进入训练数据，形成长期隐私风险，且事后难以彻底清除。</li>
+</ul>
+</div>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>每个工具明确标注"是否允许离线训练用途"</strong>
+<span>工具服务方须在文档中为每个工具标注其数据来源的合规状态：<code>training_allowed</code> / <code>inference_only</code>。不在白名单内的工具不得用于生成训练数据。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>结果落盘前完成 PII 检测与脱敏</strong>
+<span>工具结果在调用方落盘前须经过 PII 检测（姓名、电话、邮箱、身份证号等）和脱敏；脱敏可在服务端完成（更彻底）或由调用方 SDK 完成（更灵活），但不得跳过。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>响应携带内容 license 标签</strong>
+<span>工具响应中携带 <code>content_license</code> 字段（如 <code>public_domain</code>、<code>cc_by</code>、<code>cc_by_nc</code>、<code>proprietary</code>），供下游数据管道按 license 类型过滤，避免混入不可用数据。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>每条调用记录保留来源溯源信息</strong>
+<span>调用日志记录：来源域名、采集时间、工具版本、数据版本，支持事后合规审计和"数据删除传播"（right to be forgotten）场景下的定点清除。</span>
+</div>
+</li>
+</ul>
+<h5>6.5 Schema 版本治理</h5>
+<p>离线训练管道（数据清洗、特征提取、reward 计算）通常对工具返回的字段结构有强依赖。工具服务的 schema 变更（字段改名、类型变化、字段删除）会<strong>静默破坏下游解析</strong>，且因为是离线批量作业，往往数据集已全部生产完才在训练时发现问题，造成大量返工。</p>
+<ul class="req-list">
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>API 路径携带版本号，旧版本至少维护 6 个月</strong>
+<span>接口路径须包含版本（如 <code>/v2/tool/search</code>），每个版本的 schema 不可变；旧版本在新版本发布后至少维护 6 个月，给使用方足够的迁移窗口。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge red">必须</span>
+<div class="req-body">
+<strong>Breaking Change 提前 2 周通知，附迁移指南</strong>
+<span>任何 schema breaking change（字段删除/改名/类型变化）须提前至少 2 周通知所有使用方，并提供迁移指南和自动化验证脚本；禁止静默升级。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>每次响应携带 schema_version，调用方可据此做版本适配</strong>
+<span>响应中携带 <code>schema_version</code> 字段，调用方可在解析前做版本检查，发现版本不符时提前报错而不是静默解析出脏数据。</span>
+</div>
+</li>
+<li class="req-item">
+<span class="badge og">推荐</span>
+<div class="req-body">
+<strong>CI 中加入 Contract Test，防止 schema 退化</strong>
+<span>在工具服务的 CI 流水线中对所有对外 schema 跑 contract test，任何 breaking change 在发布前被自动拦截，而非在使用方的离线作业中才被发现。</span>
+</div>
+</li>
+</ul>
+<h5>6.6 典型反例</h5>
+<div class="danger">
+<span class="badge red">反例</span>
+<ul>
+<li><strong>幂等性缺失：</strong>蒸馏作业跑到一半因机器故障重启，重跑时搜索索引已更新，前后两批数据是不同时间点的工具输出，数据集内部出现分布不一致，模型在该子集上的表现出现系统性偏差。</li>
+<li><strong>静默截断：</strong>代码执行工具静默截断超长输出但不携带任何标记，训练数据中"执行成功"但结果不完整的样本大量存在，模型学到"执行后直接给出答案"的错误模式。</li>
+<li><strong>合规忽视：</strong>使用某搜索 API 生成大规模蒸馏数据，上线前法务审查发现该 API 的 ToS 禁止用于训练，数百万条训练样本需全部丢弃重新生产。</li>
+<li><strong>Schema 静默变更：</strong>工具服务把 <code>result.score</code> 从 float 改为 string，奖励函数在计算时静默转型出错，RL 训练跑了 3 天才从指标异常中发现，整个 run 作废。</li>
+</ul>
+</div>
+<h5>6.7 如何验证</h5>
+<div class="good">
+<ul>
+<li><strong>幂等性验证：</strong>用同一幂等 Key 发送两次请求，对比两次响应的每个字段是否完全一致；间隔 24h 后再发送，确认 TTL 覆盖到位。</li>
+<li><strong>完整性验证：</strong>构造超长结果的请求，确认响应携带 <code>is_truncated: true</code> 而非静默截断；调用分页接口确认可拼接出完整结果。</li>
+<li><strong>作业管理验证：</strong>注册一个 job，取消后继续发送该 job_id 的请求，确认服务端返回拒绝而非继续处理。</li>
+<li><strong>合规验证：</strong>对接入的每个工具工具查阅 ToS，确认"离线训练用途"明确允许；对 100 条样本结果跑 PII 检测，确认脱敏覆盖率。</li>
+<li><strong>Schema 稳定性验证：</strong>保存一组 response fixture，每次工具服务升级后对比 schema 是否有 breaking change；集成 contract test 自动化此流程。</li>
+</ul>
+</div>
+<h4 data-source-id="s024" data-source-section="附录：快速评估清单" id="section-17">附录：快速评估清单</h4>
+<p>可在评审会或接入 PR 评审时直接使用，逐项确认。<span class="badge red">必须</span> 项全部通过方可接入离线作业。</p>
+<hr/>
+<h5>🔗 离线-在线对齐</h5>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 离线工具版本与在线严格对应，提供版本查询接口，禁止静默升级</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 响应 JSON Schema 离线-在线完全一致（字段、类型、null 表达）</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 错误码与 retryable 语义离线-在线一致</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 提供 golden query 对比测试集，定期量化离线/在线差异率</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 工具行为/格式变更时提前通知使用方，留出验证窗口期</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge gy">可选</span> 支持 shadow 模式：离线请求同步对比在线返回，实时检测偏差</span></div>
+<hr/>
+<h5>🧱 资源隔离</h5>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 离线与在线使用独立资源配额，触发限流时互不影响</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 文档声明离线实例容量规格（最大 QPS / 并发数 / 数据量上限）</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 离线使用独立服务实例，而非仅配额隔离</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 在线请求优先级高于离线请求，资源紧张时主动降级离线</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 提供容量预检接口，大批量作业启动前可验证当前可用容量</span></div>
+<hr/>
+<h5>⚡ 可靠性与性能</h5>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> P99 延迟有明确 SLA 且经过压测验证</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 服务可用性 ≥ 99.9%（或与业务另行约定）</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 支持请求级超时控制，超时后服务端主动中止，不挂起</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 文档声明并发容量上限，超限有明确策略</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 提供 /health 健康检查接口</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 限流返回 429 + Retry-After，而非 500</span></div>
+<hr/>
+<h5>🔥 错误处理</h5>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 区分可重试与不可重试错误（retryable 字段）</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 错误消息对 LLM 友好，不含内部堆栈或类名</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 所有接口错误响应格式统一（error_code + message + retryable）</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 限流错误附带 retry_after_ms</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 每次调用返回唯一 request_id</span></div>
+<hr/>
+<h5>🔒 安全性</h5>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 所有接口需认证，匿名访问返回 401</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 支持按调用方身份的细粒度授权（工具级别），越权返回 403</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 服务端输入验证，不信任 LLM 或客户端传入的任何参数</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 高风险操作有范围限定，防止越权横移</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 最小权限原则，默认最低权限</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 传输层 TLS 加密（含内网）</span></div>
+<hr/>
+<h5>🔭 可观测性与可调试性</h5>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 每次调用有唯一 request_id 并在响应中返回</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 结构化日志记录：调用方、工具名、参数摘要、耗时、状态码</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 工程师日志（含完整堆栈）与 LLM 错误响应（精简友好）分离</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 支持分布式追踪（W3C TraceContext / traceparent 头）</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 关键指标（错误率、P99）有主动告警配置</span></div>
+<hr/>
+<h5>🧠 RL 训练场景</h5>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 文档声明训练场景并发容量，并提供水平扩展方案</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> Episode 级状态完全隔离（session_id 机制）</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 文档明确说明每个工具的副作用行为</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 单步超时 Fail-Fast，不阻塞整批 rollout</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 错误码强类型区分 INFRA_ERROR vs TOOL_ERROR（奖励信号完整性）</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> INFRA_ERROR 已在服务端充分重试后才透出，training 框架可直接标记"待重跑"</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 工具底层数据变更须带版本号，变更前主动通知使用方，禁止训练期间静默更新</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 支持确定性模式，相同输入产生相同输出</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 支持 Episode Reset 接口（对应 env.reset 语义）</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 支持数据版本锁定（Snapshot 模式），保证整个训练 run 的 reward landscape 稳定</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> INFRA_ERROR 率有 SLO 约束（&lt; 0.1%），超标主动告警</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 训练流量与推理流量服务隔离，互不影响 SLA</span></div>
+<hr/>
+<h5>📦 离线数据质量保证</h5>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 支持幂等 Key，TTL ≥ 72h 覆盖作业最大重试窗口</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 有副作用的工具支持幂等 token 去重，防止重跑产生重复副作用</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 响应显式携带截断元数据（is_truncated + total_size），禁止静默截断</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 离线调用可配置更高的返回长度上限（不受在线约束限制）</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 作业注册与生命周期管理（注册/暂停/取消），取消后拒绝后续请求</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 作业级独立配额上限（QPS + 总调用量），不同作业互不影响</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 每个工具明确标注是否允许离线训练用途（training_allowed / inference_only）</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> 结果落盘前完成 PII 检测与脱敏</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> API 路径携带版本号，旧版本至少维护 6 个月</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge red">必须</span> Breaking Change 提前 2 周通知，附迁移指南，禁止静默升级</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 提供作业级调用日志，支持从 checkpoint 续跑</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 支持分页拉取（cursor + has_more），覆盖超长结果</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 提供成本预估接口（/job/estimate），支持启动前资源规划</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 服务端背压信号（X-Backpressure-Delay），指导客户端主动降速</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 响应携带 content_license 标签，供下游按 license 类型过滤</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 调用日志保留来源溯源信息，支持合规审计与数据删除传播</span></div>
+<div class="cl-item"><div class="cl-box"></div><span><span class="badge og">推荐</span> 响应携带 schema_version，CI 中加入 contract test 防止 schema 退化</span></div>
+</section></section><section class="references" id="references"><h2>参考资料与核验范围</h2><ol><li><a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools" target="_blank" rel="noopener noreferrer">MCP Tools规范</a><p>工具schema与结果协议，状态与业务测试为本案例工程分析。</p></li><li><a href="https://arxiv.org/html/2608.16798v1" target="_blank" rel="noopener noreferrer">ClawGym II</a><p>状态隔离与训练可靠性的一手系统实例。</p></li></ol></section><details class="provenance"><summary>本篇整合的原报告 · 1 份</summary><p>以下原报告的技术正文已整合到学习路径。原始版本和旧备份统一存放在待删除归档目录，页面阅读与检索使用本地整合正文。</p><ul><li>LLM 工具服务器评估指南 — 使用方视角</li></ul></details></article></main><aside class="page-toc" aria-label="本页目录"><p>本页内容</p><a class="h2" href="#section-1">工具服务的行为就是训练环境的一部分</a><a class="h2" href="#section-2">应用检查与补充分析</a><a class="h2" href="#section-3">第一组验收关注状态和资源</a><a class="h2" href="#section-4">第二组验收关注重试与完整性</a><a class="h2" href="#section-5">第三组验收关注错误语义和奖励</a><a class="h2" href="#section-6">第四组验收关注版本与作业生命周期</a><a class="h2" href="#section-7">完整推导、算法与实验</a><a class="h3" href="#section-8">LLM 工具服务器评估指南 — 使用方视角</a></aside></div><footer class="site-footer"><span>模型与行动</span><span>资料核验截至 2026-11-25</span><a href="source-map.html">内容来源与报告映射</a></footer></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-head"><label for="search-input" id="search-title">搜索章节、模型与技术</label><button class="search-close" aria-label="关闭搜索">×</button></div><input id="search-input" type="search" placeholder="试试 KV Cache、GRPO、上下文管理" autocomplete="off"><p id="search-status" aria-live="polite">输入关键词搜索正文与原报告名称</p><div id="search-results"></div></dialog><script src="assets/search-index.js?v=21a1f3b5ebbe"></script><script src="assets/app.js?v=21a1f3b5ebbe"></script></body></html>

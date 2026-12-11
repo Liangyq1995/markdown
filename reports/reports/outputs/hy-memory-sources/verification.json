@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "report": "/Users/liangyongqi03/Downloads/reports/outputs/Hy-Memory-30B-A3B-阅读报告.html",
+  "bytes": 915784,
+  "sections": 14,
+  "formulas": 26,
+  "generated_tables": 15,
+  "original_paper_tables_covered": 11,
+  "original_figures": 3,
+  "numerical_checks": 81,
+  "pdf_benchmark_rows_verified": 35,
+  "checks": [
+    "KaTeX rendering",
+    "TOC and all local links",
+    "3 embedded original figures",
+    "Reward slider default and saturation",
+    "All 35 result rows match structured data and PDF checks",
+    "Score selector changes Overall to EverMemOS",
+    "Unique IDs and no external rendering dependency",
+    "JavaScript startup without errors"
+  ],
+  "sha256": "3a92205744bcd3b8ea7f46fda6ea29be6bacba0cd602bc51f3a46aee8c7c417f",
+  "browser_checks": [
+    "Homepage and OPD/worked-example/results screenshots reviewed",
+    "No horizontal page overflow; main result table fits 926px content width",
+    "26 formulas rendered without left clipping",
+    "3 original figures loaded from embedded data",
+    "Reward slider: growth 0.5 -> pen 1 and score 2.00000",
+    "Result selector: EverMemOS -> 56.89 vs 54.04"
+  ],
+  "pdf_and_online_source_hashes": "verified",
+  "readme_and_claude_entries": "verified"
+}

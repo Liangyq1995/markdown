@@ -1,0 +1,113 @@
+[
+  {
+    "file": "model-card.md",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
+    "checked": "2026-12-10",
+    "sha256": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
+    "bytes": 16181
+  },
+  {
+    "file": "config.json",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
+    "checked": "2026-12-10",
+    "sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+    "bytes": 3831
+  },
+  {
+    "file": "repository.md",
+    "url": "https://raw.githubusercontent.com/QwenLM/Qwen4/main/README.md",
+    "checked": "2026-12-10",
+    "sha256": "92a64a835aff36c081a55401e8e6b366f1d99bf9e0544fa75b9e032d76b38763",
+    "bytes": 11070
+  },
+  {
+    "file": "architecture.raw.html.txt",
+    "url": "https://arxiv.org/html/2608.30320v1",
+    "checked": "2026-12-10",
+    "sha256": "c5d6496f8fa06942cd1e02aa80678977533013530e9c1805403f67ecf7c967c7",
+    "bytes": 521298,
+    "original_file": "architecture.html",
+    "portable_reading_view": "architecture.html"
+  },
+  {
+    "file": "transformers-qwen4-moe.md",
+    "url": "https://raw.githubusercontent.com/huggingface/transformers/main/docs/source/en/model_doc/qwen4_moe.md",
+    "checked": "2026-12-10",
+    "sha256": "f807c8b50bdce76be9423f1a5817db749cfe61d34ad4da9a7c3d986887f58339",
+    "bytes": 1617
+  },
+  {
+    "file": "modeling_qwen4_moe.py",
+    "url": "https://raw.githubusercontent.com/huggingface/transformers/main/src/transformers/models/qwen4_moe/modeling_qwen4_moe.py",
+    "checked": "2026-12-10",
+    "bytes": 128141,
+    "sha256": "6e0bac4c340c90ece8ecfceb5e7ce461266c76c5ea762546377bbf83dee0d9ce"
+  },
+  {
+    "file": "configuration_qwen4_moe.py",
+    "url": "https://raw.githubusercontent.com/huggingface/transformers/main/src/transformers/models/qwen4_moe/configuration_qwen4_moe.py",
+    "checked": "2026-12-10",
+    "bytes": 16872,
+    "sha256": "5d714f2a1eed524da9b0d74daf425641733fb5028efb2868760b60660fd7334a"
+  },
+  {
+    "file": "modeling_qwen4_exp.py",
+    "url": "https://raw.githubusercontent.com/huggingface/transformers/main/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+    "checked": "2026-12-10",
+    "bytes": 129282,
+    "sha256": "9ed655aaff545e7d0d42587c5824ab595fe9864cca94cff78a476dc42848e04b"
+  },
+  {
+    "file": "README-tokenizer.md",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README-tokenizer.md",
+    "checked": "2026-12-10",
+    "bytes": 7431,
+    "sha256": "2470b1f6cfb53ba6315270c97cf290e8cd5458a491cc5cd5a47c64709428df75"
+  },
+  {
+    "file": "encoding_qwen4.py",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/encoding_qwen4.py",
+    "checked": "2026-12-10",
+    "bytes": 32745,
+    "sha256": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7"
+  },
+  {
+    "file": "vllm-recipe.md",
+    "url": "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B",
+    "checked": "2026-12-10",
+    "bytes": 10774,
+    "sha256": "7e63933e9e11c57e1fd04bd7fa5eec6321af2385bba9cff6d58cd95297011a7d"
+  },
+  {
+    "file": "hf-release.raw.html.txt",
+    "url": "https://huggingface.co/blog/qwen4",
+    "checked": "2026-12-10",
+    "bytes": 311523,
+    "sha256": "c460d425f151b10a8512bb7b5cc4243d120d7f600baa3861234e14134ded399b",
+    "original_file": "hf-release.html",
+    "portable_reading_view": "hf-release.html"
+  },
+  {
+    "file": "hub-model.json",
+    "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+    "checked": "2026-12-10",
+    "bytes": 4790,
+    "sha256": "3f65cb567d9687a55b8e48ec50371c6a0c64c3a6220bfb7f0c76ae51e0acbdb5"
+  },
+  {
+    "file": "official-benchmarks.png",
+    "url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/qwen4-35ba3b/score.png",
+    "checked": "2026-12-10",
+    "sha256": "2c404443325ece895145c0bddb38be88a1fb4772a3ab94412693e2711a22c663",
+    "bytes": 1953797,
+    "note": "Exported from rendered model-card page"
+  },
+  {
+    "file": "benchmarks.json",
+    "url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/qwen4-35ba3b/score.png",
+    "checked": "2026-12-10",
+    "sha256": "491a7d9964f76618d4624c4958a56877d28606afe23fef5aa3a03ec93f950e2f",
+    "bytes": 1762,
+    "note": "Visible official figure / manually transcribed data"
+  }
+]

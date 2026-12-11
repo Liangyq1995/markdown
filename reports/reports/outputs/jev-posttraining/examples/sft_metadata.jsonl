@@ -1,0 +1,3 @@
+{"group_id": "ticket_001", "type": "choice", "label_source": "illustrative_hand_label", "code_to_id": {"A": "refund", "B": "shipping", "C": "other", "D": "insufficient"}, "target_id": "refund"}
+{"group_id": "ticket_002", "type": "noul", "label_source": "illustrative_hand_label", "code_to_id": {"A": "yes", "B": "no"}, "target_id": "no"}
+{"group_id": "review_001", "type": "score", "label_source": "illustrative_hand_label", "code_to_id": {"A": "low", "B": "medium", "C": "high"}, "target_id": "high"}

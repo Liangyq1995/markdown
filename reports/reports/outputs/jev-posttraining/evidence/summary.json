@@ -1,0 +1,16 @@
+{
+  "cases": 6,
+  "matches_expected": 6,
+  "latency_seconds": {
+    "min": 0.525,
+    "median": 0.6639999999999999,
+    "max": 0.961
+  },
+  "prompt_tokens": 728,
+  "completion_tokens": 6,
+  "all_candidate_logprobs_present": true,
+  "probability_calibration": "not_performed",
+  "credential_scan": "passed",
+  "requested_model": "deepseek-v4-flash",
+  "returned_model": "deepseek-flash"
+}
