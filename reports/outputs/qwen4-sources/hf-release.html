@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Welcome Qwen4 · 发布博客正文快照</title><style>body{margin:35px auto;padding:0 25px;max-width:1120px;font:17px/1.85 system-ui;color:#202631;background:#fffefb}a{color:#345b83}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd0d2;padding:6px 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f3ef;padding:16px}math[display="block"]{display:block;overflow:auto;margin:20px 0}.katex-html{display:none}.katex-mathml{position:static!important;clip:auto!important;width:auto!important;height:auto!important}header{background:#eef3f1;padding:20px;margin-bottom:30px}img{max-width:100%}.ltx_note{font-size:13px}</style></head><body><header><h1>Welcome Qwen4 · 发布博客正文快照</h1><p>离线正文快照。保留正文、表格和公式；原图和媒体改为在线来源链接。原始 HTML 以文本文件保留，用于核对哈希。</p><a href="https://huggingface.co/blog/qwen4">访问原文</a> · <a href="hf-release.raw.html.txt">原始 HTML 文本</a></header><div class="blog-content copiable-code-container [&amp;_h1]:mr-0! prose mx-auto mb-8 lg:prose-lg 2xl:prose-lg prose-h1:mb-3 lg:px-8"><div class="SVELTE_HYDRATER contents" data-props="{}" data-target="RepoCodeCopy"><div></div><!-- --></div> <div class="mb-4"><a class="text-gray-500! no-underline! hover:underline! flex items-center font-sans" href="https://huggingface.co/blog"><svg aria-hidden="true" class="mr-2 h-3 w-3" focusable="false" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 32 32" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M14 26l1.41-1.41L7.83 17H28v-2H7.83l7.58-7.59L14 6L4 16l10 10z" fill="currentColor"></path></svg><!-- --> Back to Articles</a></div> <h1 class="group relative flex items-center max-md:[&amp;&gt;a]:hidden"><!-- -->
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#welcome-qwen-4-cutting-edge-intelligence-on-device" id="welcome-qwen-4-cutting-edge-intelligence-on-device" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		Welcome Qwen 4: Cutting-edge intelligence on-device
+	</span>
+<!-- --></h1> <div><div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-base"><!--[-1--><!--]--> <div class="flex items-center gap-x-4"><!--[0--><span class="whitespace-nowrap text-sm sm:text-base">Published
+					December 4, 2026</span><!--]--> <!--[-1--><!--]--></div></div> <!--[0--><a class="btn mb-5 font-sans text-sm no-underline" href="https://github.com/huggingface/blog/blob/main/qwen4.md" target="_blank">Update on GitHub</a><!--]--></div><!-- --> <div class="not-prose mb-6 font-sans xl:hidden"><div class="SVELTE_HYDRATER contents" data-props='{"modalClassNames":"not-prose","maxShown":6,"apiUrlPrefix":"/api/blog/qwen4","postLoginRedirectUrl":"/blog/qwen4","size":"sm","style":"horizontal","color":"gray","upvotedColor":"orange","upvoted":false,"upvoters":[{"_id":"603d25b75f9d390ab190b777","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg","isPro":true,"fullname":"Pedro Cuenca","user":"pcuenq","type":"user"},{"_id":"61b253b7ac5ecaae3d1efe0c","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/61b253b7ac5ecaae3d1efe0c/hwiQ0uvz3t-L5a-NtBIO6.png","isPro":false,"fullname":"Joshua","user":"Xenova","type":"user"},{"_id":"63dad62b0cc3bc12bc0891ac","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1675286031561-noauth.jpeg","isPro":false,"fullname":"Vlad Kochetov","user":"vladkoch","type":"user"},{"_id":"63a369d98c0c89dcae3b8329","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/63a369d98c0c89dcae3b8329/YjjgueSHGmBLtEb7k2PYF.png","isPro":false,"fullname":"Adina Yakefu","user":"AdinaY","type":"user"},{"_id":"608aabf24955d2bfc3cd99c6","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg","isPro":true,"fullname":"Aritra Roy Gosthipaty","user":"ariG23498","type":"user"},{"_id":"654bb20563c58a252c181bbc","avatarUrl":"/avatars/2d7118c07f8f3b3a458712c6a54bdbaa.svg","isPro":false,"fullname":"haodong ren","user":"rhdchase","type":"user"},{"_id":"6a07a5195e8a080fe641cd9f","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/6a07a5195e8a080fe641cd9f/Bngl_1E8DWDjSnG6ifiFO.jpeg","isPro":false,"fullname":"Ridlo Abelian","user":"ridloabelian","type":"user"},{"_id":"5e863990b6845d56ef3d4fb9","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1642182289584-5e863990b6845d56ef3d4fb9.jpeg","isPro":false,"fullname":"Dayan Ruben","user":"dayanruben","type":"user"},{"_id":"6168218a4ed0b975c18f82a8","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/6168218a4ed0b975c18f82a8/9aDjdQSjrpETWi7JDsjoE.png","isPro":true,"fullname":"NIONGOLO Chrys Fé-Marty","user":"Svngoku","type":"user"},{"_id":"6acb08ea69759b2de131bf1a","avatarUrl":"/avatars/eef0c73133c1c06bb34c5790dda165dc.svg","isPro":false,"fullname":"Autumn Dececco","user":"Fadedlimes","type":"user"},{"_id":"66844226f1bfe276b4fa8382","avatarUrl":"/avatars/3dc2d8429174936dd197812fd468dc68.svg","isPro":false,"fullname":"Nathan Sudhakar","user":"cloudnathan5","type":"user"},{"_id":"6ade6fa1057137e837a1e1cc","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/6ade6fa1057137e837a1e1cc/ePCpe7NHSQz6_qfq-brS6.png","isPro":false,"fullname":"xbtmania","user":"xbtmania","type":"user"}],"upvotes":367}' data-target="UpvoteControl"><div class="flex flex-wrap items-center gap-2.5 pt-1 z-1 lg:sticky lg:top-8"><!--[0--><a class="self-start" href="https://huggingface.co/login?next=%2Fblog%2Fqwen4"><!--[0--><!-- --><div class="shadow-alternate group flex h-9 cursor-pointer select-none items-center gap-2 rounded-lg border pl-3 pr-3.5 border-gray-300 bg-white dark:bg-gray-850" role="checkbox"><input class="peer hidden" disabled="" type="checkbox"/> <svg aria-hidden="true" class="text-xs text-gray-500 peer-checked:text-gray-500 group-hover:text-orange-500" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 12 12" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M5.19 2.67a.94.94 0 0 1 1.62 0l3.31 5.72a.94.94 0 0 1-.82 1.4H2.7a.94.94 0 0 1-.82-1.4l3.31-5.7v-.02Z" fill="currentColor"></path></svg><!-- --> Upvote <div class="font-semibold text-orange-500">367</div><!-- --></div><!-- --><!--]--> <!--[-1--><!--]--><!-- --></a><!--]--> <!--[0--><!--[0--><ul class="flex items-center text-gray-600 flex-row text-base"><!--[--><li class="-mr-2 h-5 w-5 md:h-6 md:w-6 bg-linear-to-br block flex-none rounded-full border-2 border-white from-gray-300 to-gray-100 dark:border-gray-900 dark:from-gray-600 dark:to-gray-800" title="pcuenq"><!--[0--><a href="https://huggingface.co/pcuenq" title="pcuenq"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg">[原文图片，联网查看：图片]</a></a><!--]--></li><li class="-mr-2 h-5 w-5 md:h-6 md:w-6 bg-linear-to-br block flex-none rounded-full border-2 border-white from-gray-300 to-gray-100 dark:border-gray-900 dark:from-gray-600 dark:to-gray-800" title="Xenova"><!--[0--><a href="https://huggingface.co/Xenova" title="Xenova"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/61b253b7ac5ecaae3d1efe0c/hwiQ0uvz3t-L5a-NtBIO6.png">[原文图片，联网查看：图片]</a></a><!--]--></li><li class="-mr-2 h-5 w-5 md:h-6 md:w-6 bg-linear-to-br block flex-none rounded-full border-2 border-white from-gray-300 to-gray-100 dark:border-gray-900 dark:from-gray-600 dark:to-gray-800" title="vladkoch"><!--[0--><a href="https://huggingface.co/vladkoch" title="vladkoch"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/1675286031561-noauth.jpeg">[原文图片，联网查看：图片]</a></a><!--]--></li><li class="-mr-2 h-5 w-5 md:h-6 md:w-6 bg-linear-to-br block flex-none rounded-full border-2 border-white from-gray-300 to-gray-100 dark:border-gray-900 dark:from-gray-600 dark:to-gray-800" title="AdinaY"><!--[0--><a href="https://huggingface.co/AdinaY" title="AdinaY"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/63a369d98c0c89dcae3b8329/YjjgueSHGmBLtEb7k2PYF.png">[原文图片，联网查看：图片]</a></a><!--]--></li><li class="-mr-2 h-5 w-5 md:h-6 md:w-6 bg-linear-to-br block flex-none rounded-full border-2 border-white from-gray-300 to-gray-100 dark:border-gray-900 dark:from-gray-600 dark:to-gray-800" title="ariG23498"><!--[0--><a href="https://huggingface.co/ariG23498" title="ariG23498"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg">[原文图片，联网查看：图片]</a></a><!--]--></li><li class="-mr-2 h-5 w-5 md:h-6 md:w-6 bg-linear-to-br block flex-none rounded-full border-2 border-white from-gray-300 to-gray-100 dark:border-gray-900 dark:from-gray-600 dark:to-gray-800" title="rhdchase"><!--[0--><a href="https://huggingface.co/rhdchase" title="rhdchase"><a href="https://huggingface.co/avatars/2d7118c07f8f3b3a458712c6a54bdbaa.svg">[原文图片，联网查看：图片]</a></a><!--]--></li><!--]--> <!--[0--><li class="text-xs hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300 order-last ml-3"><!--[0--><!--[0--><!--]--><!-- --><!--]--></li><!--]--></ul><!--]--><!--]--></div> <!--[-1--><!--]--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full sm:w-96 max-w-[calc(100%-4rem)] text-base not-prose"><div class="outline-none focus:ring-0 focus-visible:ring-0" tabindex="-1"><!--[-1--><!--]--></div></dialog><!-- --><!-- --></div></div> <div class="not-prose"><div class="SVELTE_HYDRATER contents" data-props='{"authors":[{"author":{"_id":"6141a88b3a0ec78603c9e784","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg","fullname":"merve","name":"merve","type":"user","isPro":true,"isHf":true,"isHfAdmin":false,"isMod":false,"followerCount":11653,"isUserFollowing":false}},{"author":{"_id":"63a369d98c0c89dcae3b8329","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/63a369d98c0c89dcae3b8329/YjjgueSHGmBLtEb7k2PYF.png","fullname":"Adina Yakefu","name":"AdinaY","type":"user","isPro":false,"isHf":true,"isHfAdmin":false,"isMod":false,"followerCount":1300,"isUserFollowing":false}},{"author":{"_id":"603d25b75f9d390ab190b777","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg","fullname":"Pedro Cuenca","name":"pcuenq","type":"user","isPro":true,"isHf":true,"isHfAdmin":false,"isMod":false,"followerCount":1973,"isUserFollowing":false}},{"author":{"_id":"5fbfd09ee366524fe8e97cd3","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1606406298765-noauth.jpeg","fullname":"Albert Villanova del Moral","name":"albertvillanova","type":"user","isPro":false,"isHf":true,"isHfAdmin":false,"isMod":false,"followerCount":548,"isUserFollowing":false}},{"author":{"_id":"69be3551a9cbfb14973e3a06","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/P4AE_DXqeRdnfzXp-shec.jpeg","fullname":"Jun Kim","name":"Jundot","type":"user","isPro":true,"isHf":true,"isHfAdmin":false,"isMod":false,"followerCount":928,"isUserFollowing":false}},{"author":{"_id":"630dc8e6ab0894318469dcc5","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/630dc8e6ab0894318469dcc5/joJcu4NWpb36zNDsfQm7U.jpeg","fullname":"Anton Vlasjuk","name":"AntonV","type":"user","isPro":false,"isHf":true,"isHfAdmin":false,"isMod":false,"followerCount":103,"isUserFollowing":false}},{"author":{"_id":"63ca214abedad7e2bf1d1517","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/1674191139776-noauth.png","fullname":"Xuan-Son Nguyen","name":"ngxson","type":"user","isPro":false,"isHf":true,"isHfAdmin":false,"isMod":false,"followerCount":726,"isUserFollowing":false}},{"author":{"_id":"62d648291fa3e4e7ae3fa6e8","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png","fullname":"ben burtenshaw","name":"burtenshaw","type":"user","isPro":false,"isHf":true,"isHfAdmin":false,"isMod":false,"followerCount":5205,"isUserFollowing":false}},{"author":{"_id":"608aabf24955d2bfc3cd99c6","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg","fullname":"Aritra Roy Gosthipaty","name":"ariG23498","type":"user","isPro":true,"isHf":true,"isHfAdmin":false,"isMod":false,"followerCount":915,"isUserFollowing":false}},{"author":{"_id":"60f0608166e5701b80ed3f02","avatarUrl":"https://cdn-avatars.huggingface.co/v1/production/uploads/60f0608166e5701b80ed3f02/H9LNnlf0W4fiOJhQMxnbW.jpeg","fullname":"Alvaro Bartolome","name":"alvarobartt","type":"user","isPro":false,"isHf":true,"isHfAdmin":false,"isMod":false,"followerCount":2117,"isUserFollowing":false}}],"translators":[],"proofreaders":[],"lang":"en"}' data-target="BlogAuthorsByline"><div class="not-prose"><div class="mb-12 grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-x-5 gap-y-3.5"><!--[--><div class="flex min-w-0 items-center font-sans leading-tight"><span class="inline-block flex-none"><span class="contents"><a href="https://huggingface.co/merve"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg">[原文图片，联网查看：merve's avatar]</a></a><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div class="min-w-0 text-gray-900 dark:text-gray-300"><a href="https://huggingface.co/merve"><span class="fullname block truncate font-sans font-semibold max-sm:text-sm" title="merve">merve</span> <div class="my-0.5 flex items-center gap-x-2"><span class="inline-block min-w-0"><span class="contents"><span class="leading-tight! block truncate font-mono text-xs underline">merve</span><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div role="button" tabindex="0"><!--[0--><div class="relative flex items-center gap-1.5"><!--[0--><!--]--> <!--[-1--><!--]--></div><!--]--><!-- --></div></div></a> <div class="flex items-center pt-0.5"><!--[-1--><!--]--></div></div></div><div class="flex min-w-0 items-center font-sans leading-tight"><span class="inline-block flex-none"><span class="contents"><a href="https://huggingface.co/AdinaY"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/63a369d98c0c89dcae3b8329/YjjgueSHGmBLtEb7k2PYF.png">[原文图片，联网查看：Adina Yakefu's avatar]</a></a><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div class="min-w-0 text-gray-900 dark:text-gray-300"><a href="https://huggingface.co/AdinaY"><span class="fullname block truncate font-sans font-semibold max-sm:text-sm" title="Adina Yakefu">Adina Yakefu</span> <div class="my-0.5 flex items-center gap-x-2"><span class="inline-block min-w-0"><span class="contents"><span class="leading-tight! block truncate font-mono text-xs underline">AdinaY</span><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div role="button" tabindex="0"><!--[0--><div class="relative flex items-center gap-1.5"><!--[0--><!--]--> <!--[-1--><!--]--></div><!--]--><!-- --></div></div></a> <div class="flex items-center pt-0.5"><!--[-1--><!--]--></div></div></div><div class="flex min-w-0 items-center font-sans leading-tight"><span class="inline-block flex-none"><span class="contents"><a href="https://huggingface.co/pcuenq"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg">[原文图片，联网查看：Pedro Cuenca's avatar]</a></a><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div class="min-w-0 text-gray-900 dark:text-gray-300"><a href="https://huggingface.co/pcuenq"><span class="fullname block truncate font-sans font-semibold max-sm:text-sm" title="Pedro Cuenca">Pedro Cuenca</span> <div class="my-0.5 flex items-center gap-x-2"><span class="inline-block min-w-0"><span class="contents"><span class="leading-tight! block truncate font-mono text-xs underline">pcuenq</span><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div role="button" tabindex="0"><!--[0--><div class="relative flex items-center gap-1.5"><!--[0--><!--]--> <!--[-1--><!--]--></div><!--]--><!-- --></div></div></a> <div class="flex items-center pt-0.5"><!--[-1--><!--]--></div></div></div><div class="flex min-w-0 items-center font-sans leading-tight"><span class="inline-block flex-none"><span class="contents"><a href="https://huggingface.co/albertvillanova"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/1606406298765-noauth.jpeg">[原文图片，联网查看：Albert Villanova del Moral's avatar]</a></a><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div class="min-w-0 text-gray-900 dark:text-gray-300"><a href="https://huggingface.co/albertvillanova"><span class="fullname block truncate font-sans font-semibold max-sm:text-sm" title="Albert Villanova del Moral">Albert Villanova del Moral</span> <div class="my-0.5 flex items-center gap-x-2"><span class="inline-block min-w-0"><span class="contents"><span class="leading-tight! block truncate font-mono text-xs underline">albertvillanova</span><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div role="button" tabindex="0"><!--[0--><div class="relative flex items-center gap-1.5"><!--[0--><!--]--> <!--[-1--><!--]--></div><!--]--><!-- --></div></div></a> <div class="flex items-center pt-0.5"><!--[-1--><!--]--></div></div></div><div class="flex min-w-0 items-center font-sans leading-tight"><span class="inline-block flex-none"><span class="contents"><a href="https://huggingface.co/Jundot"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/P4AE_DXqeRdnfzXp-shec.jpeg">[原文图片，联网查看：Jun Kim's avatar]</a></a><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div class="min-w-0 text-gray-900 dark:text-gray-300"><a href="https://huggingface.co/Jundot"><span class="fullname block truncate font-sans font-semibold max-sm:text-sm" title="Jun Kim">Jun Kim</span> <div class="my-0.5 flex items-center gap-x-2"><span class="inline-block min-w-0"><span class="contents"><span class="leading-tight! block truncate font-mono text-xs underline">Jundot</span><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div role="button" tabindex="0"><!--[0--><div class="relative flex items-center gap-1.5"><!--[0--><!--]--> <!--[-1--><!--]--></div><!--]--><!-- --></div></div></a> <div class="flex items-center pt-0.5"><!--[-1--><!--]--></div></div></div><div class="flex min-w-0 items-center font-sans leading-tight"><span class="inline-block flex-none"><span class="contents"><a href="https://huggingface.co/AntonV"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/630dc8e6ab0894318469dcc5/joJcu4NWpb36zNDsfQm7U.jpeg">[原文图片，联网查看：Anton Vlasjuk's avatar]</a></a><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div class="min-w-0 text-gray-900 dark:text-gray-300"><a href="https://huggingface.co/AntonV"><span class="fullname block truncate font-sans font-semibold max-sm:text-sm" title="Anton Vlasjuk">Anton Vlasjuk</span> <div class="my-0.5 flex items-center gap-x-2"><span class="inline-block min-w-0"><span class="contents"><span class="leading-tight! block truncate font-mono text-xs underline">AntonV</span><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div role="button" tabindex="0"><!--[0--><div class="relative flex items-center gap-1.5"><!--[0--><!--]--> <!--[-1--><!--]--></div><!--]--><!-- --></div></div></a> <div class="flex items-center pt-0.5"><!--[-1--><!--]--></div></div></div><div class="flex min-w-0 items-center font-sans leading-tight"><span class="inline-block flex-none"><span class="contents"><a href="https://huggingface.co/ngxson"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/1674191139776-noauth.png">[原文图片，联网查看：Xuan-Son Nguyen's avatar]</a></a><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div class="min-w-0 text-gray-900 dark:text-gray-300"><a href="https://huggingface.co/ngxson"><span class="fullname block truncate font-sans font-semibold max-sm:text-sm" title="Xuan-Son Nguyen">Xuan-Son Nguyen</span> <div class="my-0.5 flex items-center gap-x-2"><span class="inline-block min-w-0"><span class="contents"><span class="leading-tight! block truncate font-mono text-xs underline">ngxson</span><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div role="button" tabindex="0"><!--[0--><div class="relative flex items-center gap-1.5"><!--[0--><!--]--> <!--[-1--><!--]--></div><!--]--><!-- --></div></div></a> <div class="flex items-center pt-0.5"><!--[-1--><!--]--></div></div></div><div class="flex min-w-0 items-center font-sans leading-tight"><span class="inline-block flex-none"><span class="contents"><a href="https://huggingface.co/burtenshaw"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png">[原文图片，联网查看：ben burtenshaw's avatar]</a></a><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div class="min-w-0 text-gray-900 dark:text-gray-300"><a href="https://huggingface.co/burtenshaw"><span class="fullname block truncate font-sans font-semibold max-sm:text-sm" title="ben burtenshaw">ben burtenshaw</span> <div class="my-0.5 flex items-center gap-x-2"><span class="inline-block min-w-0"><span class="contents"><span class="leading-tight! block truncate font-mono text-xs underline">burtenshaw</span><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div role="button" tabindex="0"><!--[0--><div class="relative flex items-center gap-1.5"><!--[0--><!--]--> <!--[-1--><!--]--></div><!--]--><!-- --></div></div></a> <div class="flex items-center pt-0.5"><!--[-1--><!--]--></div></div></div><div class="flex min-w-0 items-center font-sans leading-tight"><span class="inline-block flex-none"><span class="contents"><a href="https://huggingface.co/ariG23498"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg">[原文图片，联网查看：Aritra Roy Gosthipaty's avatar]</a></a><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div class="min-w-0 text-gray-900 dark:text-gray-300"><a href="https://huggingface.co/ariG23498"><span class="fullname block truncate font-sans font-semibold max-sm:text-sm" title="Aritra Roy Gosthipaty">Aritra Roy Gosthipaty</span> <div class="my-0.5 flex items-center gap-x-2"><span class="inline-block min-w-0"><span class="contents"><span class="leading-tight! block truncate font-mono text-xs underline">ariG23498</span><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div role="button" tabindex="0"><!--[0--><div class="relative flex items-center gap-1.5"><!--[0--><!--]--> <!--[-1--><!--]--></div><!--]--><!-- --></div></div></a> <div class="flex items-center pt-0.5"><!--[-1--><!--]--></div></div></div><div class="flex min-w-0 items-center font-sans leading-tight"><span class="inline-block flex-none"><span class="contents"><a href="https://huggingface.co/alvarobartt"><a href="https://cdn-avatars.huggingface.co/v1/production/uploads/60f0608166e5701b80ed3f02/H9LNnlf0W4fiOJhQMxnbW.jpeg">[原文图片，联网查看：Alvaro Bartolome's avatar]</a></a><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div class="min-w-0 text-gray-900 dark:text-gray-300"><a href="https://huggingface.co/alvarobartt"><span class="fullname block truncate font-sans font-semibold max-sm:text-sm" title="Alvaro Bartolome">Alvaro Bartolome</span> <div class="my-0.5 flex items-center gap-x-2"><span class="inline-block min-w-0"><span class="contents"><span class="leading-tight! block truncate font-mono text-xs underline">alvarobartt</span><!-- --><!-- --></span> <!--[-1--><!--]--></span><!-- --> <div role="button" tabindex="0"><!--[0--><div class="relative flex items-center gap-1.5"><!--[0--><!--]--> <!--[-1--><!--]--></div><!--]--><!-- --></div></div></a> <div class="flex items-center pt-0.5"><!--[-1--><!--]--></div></div></div><!--]--></div> <!--[-1--><!--]--></div><!-- --></div></div><!-- --> <!--[-1--><!--]--> <div class="relative overflow-clip [overflow-clip-margin:3rem] [&amp;&gt;:last-child]:mb-0"><div class="SVELTE_HYDRATER contents" data-props='{"titleTree":[{"id":"what-is-new-with-qwen4","label":"What is new with Qwen4?","children":[],"isValid":true,"title":"What is new with Qwen4?"},{"id":"benchmark-results","label":"Benchmark Results","children":[],"isValid":true,"title":"Benchmark Results"},{"id":"inference-support","label":"Inference Support","children":[{"id":"transformers","label":"Transformers","children":[],"isValid":true,"title":"Transformers"},{"id":"llamacpp","label":"llama.cpp","children":[],"isValid":true,"title":"llama.cpp"},{"id":"mlx","label":"MLX","children":[],"isValid":true,"title":"MLX"},{"id":"sglang-and-vllm","label":"SGLang and vLLM","children":[],"isValid":true,"title":"SGLang and vLLM"}],"isValid":true,"title":"Inference Support"},{"id":"reinforcement-learning-of-qwen-4-for-cyber-defense-with-trl","label":"&lt;strong&gt;Reinforcement Learning of Qwen 4 for cyber defense with TRL&lt;/strong&gt;","children":[{"id":"the-pipeline","label":"The pipeline","children":[],"isValid":true,"title":"The pipeline"},{"id":"run-the-pipeline-on-hugging-face-jobs","label":"Run the pipeline on Hugging Face Jobs","children":[],"isValid":true,"title":"Run the pipeline on Hugging Face Jobs"},{"id":"training-reward-and-cyber-evaluation","label":"Training reward and cyber evaluation","children":[],"isValid":true,"title":"Training reward and cyber evaluation"}],"isValid":true,"title":"Reinforcement Learning of Qwen 4 for cyber defense with TRL"},{"id":"demos","label":"Demos","children":[],"isValid":true,"title":"Demos"},{"id":"cloud-deployments","label":"Cloud Deployments","children":[{"id":"aws-sagemaker-ai","label":"AWS SageMaker AI","children":[],"isValid":true,"title":"AWS SageMaker AI"},{"id":"google-cloud","label":"Google Cloud","children":[],"isValid":true,"title":"Google Cloud"},{"id":"inference-endpoints","label":"Inference Endpoints","children":[],"isValid":true,"title":"Inference Endpoints"},{"id":"dell-enterprise-hub","label":"Dell Enterprise Hub","children":[],"isValid":true,"title":"Dell Enterprise Hub"}],"isValid":true,"title":"Cloud Deployments"},{"id":"wrapping-up","label":"&lt;strong&gt;Wrapping Up&lt;/strong&gt;","children":[],"isValid":true,"title":"Wrapping Up"}],"classNames":"not-prose hidden lg:block"}' data-target="SideNavigation"><!--[0--><div class="absolute -left-12 bottom-0 top-0 z-30 not-prose hidden lg:block"><div class="sticky top-4 flex"><div class="h-7 pt-[0.175rem]"><span class="peer" tabindex="0"></span> <div class="invisible w-0 -translate-x-8 -translate-y-6 overflow-hidden rounded-xl border bg-white transition-transform hover:visible hover:w-52 hover:translate-x-0 peer-focus-within:visible peer-focus-within:w-52 peer-focus-within:translate-x-0"></div></div></div></div><!--]--><!-- --></div> <!-- -->
+<p><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/"><strong>Qwen4-35B-A3B</strong></a> by the Alibaba Qwen Team is out on Hugging Face!</p>
+<p>Following the architectural preview in Qwen3.8-Flash-Next, <strong>Qwen4-35B-A3B</strong> brings Qwen's full next-generation hybrid design into production. It is a natively multimodal Mixture-of-Experts (MoE) model with <strong>~35B main parameters and ~3.8B active parameters per token</strong> and <strong>~20.5B Per-Layer N-gram Embedding (PLE) parameters</strong> (~56B total). It supports native <strong>text, image, and video</strong> inputs, a <strong>1M token context window</strong>, and is licensed under <strong>Apache-2.0</strong>.</p>
+<p>We collaborated with the Qwen Team to ship day-0 support across transformers, llama.cpp, Llama App, vLLM, SGLang, MLX, Inference Providers, and Inference Endpoints. This post walks through the salient features of the architecture, how to run it, and how to fine-tune it for your own tasks.</p>
+<p><strong>TL;DR</strong></p>
+<ul>
+<li><strong>Architecture:</strong> Multimodal MoE with 256 routed experts, ~35B parameters with ~3.8B active, plus ~20.5B per-layer n-gram embeddings.</li>
+<li><strong>Modalities &amp; Context:</strong> Native text, image, and video inputs → text output, with a 1M token native context window.  </li>
+<li><strong>Checkpoints:</strong> BF16, FP8, OMLX, GGUF quantized versions  </li>
+<li><strong>Inference:</strong> Multi-Token Prediction (MTP) drafter for GGUF and OMLX, adjustable reasoning_effort levels ("xhigh", "high", "low", "off").  </li>
+<li><strong>Day-0 Ecosystem support:</strong> transformers, llama.cpp / Llama App, vLLM, SGLang, TRL, Inference Providers, and Inference Endpoints.</li>
+</ul>
+<h2 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#what-is-new-with-qwen4" id="what-is-new-with-qwen4" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		What is new with Qwen4?
+	</span>
+</h2>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png" rel="nofollow"><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png">[原文图片，联网查看：Qwen4-35B-A3B architecture showing text and vision inputs, sparse attention, gated residual connections, and expert routing."]</a></a></p>
+<p>Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window. The text decoder repeats the same four-layer pattern ten times. The first three layers use Gated DeltaNet, which updates a fixed-size memory as it reads each token. The fourth uses Qwen Sparse Attention (QSA), which lets the current token look back at individual tokens from anywhere in the context. To decide where to look, a small indexer groups tokens in groups of four tokens and averages their keys. For each query, it picks up to 512 groups. The attention layer then reads the individual tokens in those groups, plus any tokens in the last unfinished group. That gives it up to 2,048 selected tokens and at most three more at the end.</p>
+<p>Qwen4-35B-A3B also changes how information moves between layers. Each token starts with four copies of its 2,048-dimensional embedding. These become four residual streams. Before each attention or MoE block, learned gates mix the streams into a single input. The eight selected experts and the shared expert process that input and produce one combined output. Each stream then adds a scaled copy of that same output to its own state. A learned gate sets the scale separately for each stream.<br/>One of the biggest pieces of the model sits in the second decoder layer. This layer has a per-layer embedding table (PLE), which consists of 20.5B parameters. Each token reads just 16 rows of the PLE table. Eight lookups encode the last two tokens and the other eight lookups encode the last three tokens (the current token and two tokens immediately before that). The layer joins those 16 embeddings into one, gates their contribution to each residual stream, and uses a short convolution to mix in nearby patterns.</p>
+<p>The model employs a vision transformer to encode images and video. The ViT reads images into 16 × 16 patches and merges each 2 × 2 group of spatial patches into one visual token, which is passed to the text decoder. For video, the processor samples 2 frames per second and groups consecutive sampled frames into pairs. The vision transformer then lets every patch attend to every other patch within that frame pair.</p>
+<h2 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#benchmark-results" id="benchmark-results" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		Benchmark Results
+	</span>
+</h2>
+<p>Qwen team has published the model benchmarks in the model card, we have picked community favorites across different tasks below. Qwen4-35B-A3B punches way above its size and class across various benchmarks. For example, it is comparable to the much larger Qwen 3.8 Flash Next, or even better in some tasks. </p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png" rel="nofollow"><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png">[原文图片，联网查看："Eight Frontier List benchmarks comparing Qwen4-35B-A3B, Qwen3.8-Flash-Next, Qwen3.8-27B, and Inkling2 Mini.]</a></a></p>
+<h2 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#inference-support" id="inference-support" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		Inference Support
+	</span>
+</h2>
+<p>Qwen4-35B-A3B ships with day-0 support in transformers, llama.cpp, vLLM, SGLang, Inference Providers, and Inference Endpoints.</p>
+<h3 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#transformers" id="transformers" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		Transformers
+	</span>
+</h3>
+<p>The quickest way to run the model is the <code>any-to-any</code> pipeline:</p>
+<pre><code class="language-py"><span class="hljs-keyword">from</span> transformers <span class="hljs-keyword">import</span> pipeline
+
+pipe = pipeline(<span class="hljs-string">"image-text-to-text"</span>, model=<span class="hljs-string">"Qwen/Qwen4-35B-A3B"</span>, processor=<span class="hljs-string">"huggingface/Qwen4-35B-A3B-processor"</span>, device_map=<span class="hljs-string">"auto"</span>)
+
+messages = [{<span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"Who are you?"</span>}]
+outputs = pipe(messages, max_new_tokens=<span class="hljs-number">2048</span>, return_full_text=<span class="hljs-literal">False</span>)
+<span class="hljs-built_in">print</span>(outputs[<span class="hljs-number">0</span>][<span class="hljs-string">"generated_text"</span>])
+</code></pre>
+<p>Going one level lower, you can load the model and processor with the auto classes,  <code>AutoModelForMultimodalLM</code> and <code>AutoProcessor</code>. You can control reasoning effort directly, it takes four values (<code>"xhigh"</code>, <code>"high"</code>, <code>"low"</code>, or <code>"off”</code>) and defaults to high if no value is provided.</p>
+<pre><code class="language-py"><span class="hljs-keyword">from</span> transformers <span class="hljs-keyword">import</span> AutoModelForMultimodalLM, AutoProcessor
+
+model_id = <span class="hljs-string">"Qwen/Qwen4-35B-A3B"</span>
+
+processor = AutoProcessor.from_pretrained(<span class="hljs-string">"huggingface/Qwen4-35B-A3B-processor"</span>)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=<span class="hljs-string">"auto"</span>
+)
+
+messages = [{<span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"Who are you?"</span>}]
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=<span class="hljs-literal">True</span>,
+    tokenize=<span class="hljs-literal">True</span>,
+    return_dict=<span class="hljs-literal">True</span>,
+    return_tensors=<span class="hljs-string">"pt"</span>,
+    reasoning_effort=<span class="hljs-string">"off"</span>, <span class="hljs-comment"># "xhigh", "high", "low", or "off</span>
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=<span class="hljs-number">512</span>)
+<span class="hljs-built_in">print</span>(processor.batch_decode(outputs, skip_special_tokens=<span class="hljs-literal">True</span>))
+</code></pre>
+<h4 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#inference-with-different-modalities" id="inference-with-different-modalities" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+<strong>Inference with different modalities</strong>
+</span>
+</h4>
+<p>In the following sections we will showcase how to run inference on different modalities. A common setup for all the sections will be to load the model and the processor.</p>
+<pre><code class="language-py"><span class="hljs-keyword">from</span> transformers <span class="hljs-keyword">import</span> AutoModelForMultimodalLM, AutoProcessor
+
+model_id = <span class="hljs-string">"Qwen/Qwen4-35B-A3B"</span>
+
+processor = AutoProcessor.from_pretrained(<span class="hljs-string">"huggingface/Qwen4-35B-A3B-processor"</span>)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=<span class="hljs-string">"auto"</span>
+)
+</code></pre>
+<p><strong>Text-only inference</strong></p>
+<pre><code class="language-py">messages = [
+    {<span class="hljs-string">"role"</span>: <span class="hljs-string">"system"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"You should only answer with a number."</span>},
+    {<span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"What is 17 * 23?"</span>},
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=<span class="hljs-literal">True</span>,
+    tokenize=<span class="hljs-literal">True</span>,
+    return_dict=<span class="hljs-literal">True</span>,
+    return_tensors=<span class="hljs-string">"pt"</span>,
+    reasoning_effort=<span class="hljs-string">"off"</span>, <span class="hljs-comment"># "xhigh", "high", "low", or "off</span>
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=<span class="hljs-number">512</span>)
+<span class="hljs-built_in">print</span>(processor.batch_decode(outputs, skip_special_tokens=<span class="hljs-literal">True</span>))
+</code></pre>
+<p><strong>Images and text</strong> </p>
+<p>To run inference with image and text you can simply add images to the messages and pass them to <code>apply_chat_template</code>.</p>
+<pre><code class="language-py">messages = [
+    {
+    <span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>,
+    <span class="hljs-string">"content"</span>: [
+        {<span class="hljs-string">"type"</span>: <span class="hljs-string">"image"</span>, <span class="hljs-string">"image"</span>: <span class="hljs-string">"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pills.jpg"</span>},
+        {<span class="hljs-string">"type"</span>: <span class="hljs-string">"text"</span>, <span class="hljs-string">"text"</span>: <span class="hljs-string">"Do the components of these drugs interact with each other?"</span>},
+    ],
+    }
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=<span class="hljs-literal">True</span>,
+    tokenize=<span class="hljs-literal">True</span>,
+    return_dict=<span class="hljs-literal">True</span>,
+    return_tensors=<span class="hljs-string">"pt"</span>,
+    reasoning_effort=<span class="hljs-string">"off"</span>, 
+).to(model.device)
+
+outputs = model.generate(**inputs, max_new_tokens=<span class="hljs-number">512</span>)
+<span class="hljs-built_in">print</span>(processor.batch_decode(outputs, skip_special_tokens=<span class="hljs-literal">True</span>))
+</code></pre>
+<p><strong>Video inference</strong></p>
+<p>Similarly, you can also add videos to the messages and pass them to <code>apply_chat_template</code>. Note that you need to have <code>torchcodec</code> and <code>ffmpeg</code> installed.</p>
+<pre><code class="language-py">messages = [
+    {
+        <span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>,
+        <span class="hljs-string">"content"</span>: [
+            {<span class="hljs-string">"type"</span>: <span class="hljs-string">"video"</span>, <span class="hljs-string">"video"</span>: <span class="hljs-string">"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pf.mp4"</span>},
+            {<span class="hljs-string">"type"</span>: <span class="hljs-string">"text"</span>, <span class="hljs-string">"text"</span>: <span class="hljs-string">"What is this video about?"</span>},
+        ],
+    }
+]
+
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=<span class="hljs-literal">True</span>,
+    tokenize=<span class="hljs-literal">True</span>,
+    return_dict=<span class="hljs-literal">True</span>,
+    return_tensors=<span class="hljs-string">"pt"</span>,
+    reasoning_effort=<span class="hljs-string">"off"</span>,
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=<span class="hljs-number">512</span>)
+<span class="hljs-built_in">print</span>(processor.batch_decode(outputs, skip_special_tokens=<span class="hljs-literal">True</span>))
+</code></pre>
+<p><strong>Tool calling</strong></p>
+<p>We can also provide tools that the model can use to solve the request. This is how you would do it.</p>
+<pre><code class="language-py"><span class="hljs-keyword">def</span> <span class="hljs-title function_">get_current_temperature</span>(<span class="hljs-params">location: <span class="hljs-built_in">str</span>, unit: <span class="hljs-built_in">str</span></span>):
+    <span class="hljs-string">"""</span>
+<span class="hljs-string">    Get the current temperature at a location.</span>
+<span class="hljs-string"></span>
+<span class="hljs-string">    Args:</span>
+<span class="hljs-string">        location: The location to get the temperature for, in the format "City, Country"</span>
+<span class="hljs-string">        unit: The unit to return the temperature in. (choices: ["celsius", "fahrenheit"])</span>
+<span class="hljs-string">    """</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">22.0</span>  <span class="hljs-comment"># A real function would call a weather API here</span>
+
+messages = [{<span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"Hey, what's the temperature in Paris right now?"</span>}]
+inputs = processor.apply_chat_template(
+    messages,
+    tools=[get_current_temperature],
+    add_generation_prompt=<span class="hljs-literal">True</span>,
+    tokenize=<span class="hljs-literal">True</span>,
+    return_dict=<span class="hljs-literal">True</span>,
+    return_tensors=<span class="hljs-string">"pt"</span>,
+    reasoning_effort=<span class="hljs-string">"off"</span>, 
+).to(model.device)
+
+
+outputs = model.generate(**inputs, max_new_tokens=<span class="hljs-number">512</span>)
+<span class="hljs-built_in">print</span>(processor.batch_decode(outputs, skip_special_tokens=<span class="hljs-literal">True</span>))
+</code></pre>
+<h3 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#llamacpp" id="llamacpp" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		llama.cpp
+	</span>
+</h3>
+<p>Qwen4-35B-A3B comes with day-0 llama.cpp and Llama App support. We ship 3 quantized versions to the Hub, specifically <code>Q4_K_M</code> 4-bit, <code>Q6_K</code> 6-bit and <code>Q8_0</code> 8-bit. You can find them <a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">in this GGUF repository</a>.</p>
+<pre><code class="language-sh"><span class="hljs-comment"># llama serve  </span>
+llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K
+</code></pre>
+<pre><code class="language-sh"><span class="hljs-comment"># llama cli  </span>
+llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K
+</code></pre>
+<p>MTP speculative decoding is supported out of the box. You simply need to enable it using the <code>--spec-type</code> and <code>--spec-draft-n-max</code> options. We got great results using 3 draft tokens: generation speed increased 22% on an Apple Silicon M5 with the Q4 quant.</p>
+<pre><code class="language-sh">llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3
+</code></pre>
+<h3 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#mlx" id="mlx" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		MLX
+	</span>
+</h3>
+<p>Qwen4-35B-A3B runs on Apple Silicon with oMLX and mlx-lm.  </p>
+<p>oMLX uses custom Metal kernels for QSA and the gated residual. It also supports image input, MTP and PLE offloading to SSD, with <a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e">oQ quants</a> optimized for oMLX and mlx-lm.</p>
+<p>mlx-lm support for the language model is on its way to the official repository. Pass <code>--chat-template-config '{"reasoning_effort": "low"}'</code> to change the reasoning effort.</p>
+<pre><code class="language-sh">mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \ 
+  --prompt <span class="hljs-string">"Explain sparse attention like I am 5"</span> \
+  --max-tokens 4096
+</code></pre>
+<h3 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#sglang-and-vllm" id="sglang-and-vllm" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		SGLang and vLLM
+	</span>
+</h3>
+<p>Qwen4-35B-A3B runs on vLLM and SGLang with their dedicated <code>qwen4</code> images. The recipes below serve the BF16 checkpoint on a single NVIDIA H200 141GB, with MTP speculative decoding (2 draft tokens), and with tool calling and reasoning enabled. For more recipes, check the <a href="https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B" rel="nofollow">vLLM docs</a> and the <a href="https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B" rel="nofollow">SGLang docs</a>.</p>
+<h4 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#vllm" id="vllm" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		vLLM
+	</span>
+</h4>
+<pre><code class="language-sh">docker run --gpus all --shm-size 16g -p 8000:8000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    -e HF_TOKEN \
+    vllm/vllm-openai:qwen4 \
+    --model Qwen/Qwen4-35B-A3B \
+    --trust-remote-code \
+    --max-model-len auto \
+    --kv-cache-dtype nvfp4 \
+    --attention-config.indexer_kv_dtype fp8 \
+    --enable-auto-tool-choice \
+    --tool-call-parser qwen4 \
+    --reasoning-parser qwen4 \
+    --speculative-config <span class="hljs-string">'{"method": "mtp", "num_speculative_tokens": 2, "index_share_for_mtp_iteration": true}'</span>
+</code></pre>
+<p>In our benchmarks with this setup, a single request generates ~330 tokens per second (~90 ms to first token), and the server sustains ~2,660 output tokens per second across 64 concurrent requests.</p>
+<h4 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#sglang" id="sglang" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		SGLang
+	</span>
+</h4>
+<pre><code class="language-sh">docker run --gpus all --shm-size 16g -p 30000:30000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    -e HF_TOKEN \
+    lmsysorg/sglang:qwen4 \
+    python3 -m sglang.launch_server \
+    --model-path Qwen/Qwen4-35B-A3B \
+    --host 0.0.0.0 \
+    --port 30000 \
+    --trust-remote-code \
+    --qsa-indexer-dtype fp8_e4m3 \
+    --linear-attn-prefill-backend flashinfer \
+    --linear-attn-decode-backend flashinfer \
+    --linear-attn-verify-backend triton \
+    --mamba-ssm-dtype bfloat16 \
+    --tool-call-parser qwen4 \
+    --reasoning-parser qwen4 \
+    --speculative-algorithm NEXTN \
+    --speculative-num-steps 2 \
+    --speculative-eagle-topk 1 \
+    --speculative-num-draft-tokens 3
+</code></pre>
+<p>In our benchmarks with this setup, a single request generates ~260 tokens per second (~80 ms to first token), and the server sustains ~2,180 output tokens per second across 64 concurrent requests.</p>
+<p>Both servers expose an OpenAI-compatible API, so you can send Chat Completions requests with text, image, or video inputs, and adjust the reasoning effort (<code>xhigh</code>, <code>high</code>, <code>low</code>, or <code>off</code>) via <code>chat_template_kwargs</code> (use port 30000 for SGLang):</p>
+<pre><code class="language-sh">curl http://localhost:8000/v1/chat/completions \
+    -H <span class="hljs-string">"Content-Type: application/json"</span> \
+    -d <span class="hljs-string">'{</span>
+<span class="hljs-string">        "model": "Qwen/Qwen4-35B-A3B",</span>
+<span class="hljs-string">        "messages": [</span>
+<span class="hljs-string">            {</span>
+<span class="hljs-string">                "role": "user",</span>
+<span class="hljs-string">                "content": [</span>
+<span class="hljs-string">                    {"type": "text", "text": "What do you see in this image?"},</span>
+<span class="hljs-string">                    {"type": "image_url", "image_url": {"url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/rabbit.png"}}</span>
+<span class="hljs-string">                ]</span>
+<span class="hljs-string">            }</span>
+<span class="hljs-string">        ],</span>
+<span class="hljs-string">        "max_tokens": 1024,</span>
+<span class="hljs-string">        "chat_template_kwargs": {"reasoning_effort": "low"}</span>
+<span class="hljs-string">    }'</span>
+</code></pre>
+<h2 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#reinforcement-learning-of-qwen-4-for-cyber-defense-with-trl" id="reinforcement-learning-of-qwen-4-for-cyber-defense-with-trl" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+<strong>Reinforcement Learning of Qwen 4 for cyber defense with TRL</strong>
+</span>
+</h2>
+<p>Use the <a href="https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B">Qwen4 harness-adapter recipe</a> to train a model that triages security alerts and cites the evidence behind each decision.</p>
+<h3 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#the-pipeline" id="the-pipeline" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		The pipeline
+	</span>
+</h3>
+<p>We will use <a href="https://huggingface.co/docs/trl/en/async_grpo_trainer"><code>AsyncGRPOTrainer</code></a> in TRL to train Qwen4-35B-A3B to label vulnerabilities and cite evidence from the code base.</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png" rel="nofollow"><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png">[原文图片，联网查看："Alert triage training loop in which Qwen4 with LoRA samples replies, a verifier checks labels and evidence, and GRPO updates the adapter.]</a></a></p>
+<p>First, we <strong>send a case to Qwen4</strong>. Give it a sanitized alert and its evidence records. For example, in a case with repeated sign-in failures and incomplete device data, the analyst’s expected reply might be to escalate and cite events like “A17”.</p>
+<p>Next, we <strong>sample and score replies</strong>. vLLM samples several replies for the same alert. Each reply earns a reward of 1 when its triage label and citations match the analyst’s criteria, and 0 otherwise.</p>
+<p>Then <strong>we update the adapter.</strong> TRL’s asynchronous GRPO trainer uses the relative rewards within each group of replies to update the LoRA adapter.</p>
+<p>Finally, we <strong>evaluate held-out incidents.</strong> Give the base model and saved adapters the same cases and decoding settings. Compare triage label accuracy, citation accuracy, and missed escalations.</p>
+<h3 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#run-the-pipeline-on-hugging-face-jobs" id="run-the-pipeline-on-hugging-face-jobs" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		Run the pipeline on Hugging Face Jobs
+	</span>
+</h3>
+<p>Use a two-GPU Job and a CUDA image with the trainer, vLLM, and the triage verifier. The bucket has a script that runs vLLM on one GPU and training on the other.</p>
+<p>Sign in with hf auth login, then replace <code>&lt;your-org&gt;</code> with the namespace of your writable triage-runs bucket. Jobs mounts the model and triage dataset as inputs and the bucket for rewards and checkpoints.</p>
+<pre><code class="language-sh">hf <span class="hljs-built_in">jobs</span> run --name qwen4-alert-triage \
+  --flavor h200x2 --<span class="hljs-built_in">timeout</span> 3h \
+  --secrets HF_TOKEN \
+  --volume hf://Qwen/qwen4-35b-a3b:/model \
+  --volume hf://datasets/burtenshaw/alert-triage:/triage \
+  --volume <span class="hljs-string">'hf://buckets/&lt;your-org&gt;/triage-runs:/outputs'</span> \
+  ghcr.io/openenv/qwen4-triage:latest \
+  /opt/qwen4/train-triage /model /triage /outputs
+</code></pre>
+<p>Use hf jobs logs <code>JOB_ID</code> to follow training and retrieve the saved checkpoints from the bucket.</p>
+<h3 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#training-reward-and-cyber-evaluation" id="training-reward-and-cyber-evaluation" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		Training reward and cyber evaluation
+	</span>
+</h3>
+<p>Each point shows the mean reward of the training rollouts scored at that logging step. The verifier rewards successful outcomes and adds a small bonus for using fewer tool calls. Use the held-out CyberDefense Bench results to help choose which checkpoint to keep.</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png" rel="nofollow"><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png">[原文图片，联网查看："Qwen4-35B-A3B Pi v3 mean rollout reward by optimizer update, with a slightly rising trend through update 122."]</a></a></p>
+<p>On the same 12 held-out CyberDefense Bench tasks, the base model passed <strong>4/12</strong>, the update-50 adapter passed <strong>6/12</strong>, and the update-100 adapter passed <strong>3/12</strong>. The earlier checkpoint performed best on this sample, even as the overall training reward trended upward.</p>
+<p>If you train your own adapter, share it on the hub!</p>
+<h2 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#demos" id="demos" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		Demos
+	</span>
+</h2>
+<p>We used Qwen4-35B-A3B with the Pi coding agent and paired it with some skills to see what it can do zero-shot.</p>
+<p>All the html files and videos can be found <a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets">here</a>.</p>
+<p><strong>Animation videos</strong></p>
+<p>We asked Qwen to make an introduction video to <a href="https://github.com/merveenoyan/specbench/blob/main/README.md" rel="nofollow">a speculative decoding benchmarking tool</a> we developed. It picked up frontend design skills from Google and web animation skills from Vercel and built an introductory video you can find below.</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/specbench-vid.mp4">[原文媒体，联网查看]</a></p>
+<p><strong>Slide Deck</strong></p>
+<p>We asked Qwen4-35B-A3B make a presentation with just this prompt “make an educational slide deck on how llama app and llama.cpp relates to each other, <a href="https://llama.app/docs/introduction" rel="nofollow">here's the docs</a>  use the similar branding on the website for the slide deck”</p>
+<p>Qwen picked up the frontend-slides skill and asked us follow-up questions about density and audience, we asked it to build a slide deck for developers with high information density and it built the below slide deck.</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/llama-cpp-app.mp4">[原文媒体，联网查看]</a></p>
+<p><strong>Real-time scene generation</strong></p>
+<p>We asked Qwen4-35B-A3B to generate a scenery of a cinematic flight over mountains and clouds with no skills. You can find the prompt in the traces.</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/flight.mp4">[原文媒体，联网查看]</a></p>
+<h2 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#cloud-deployments" id="cloud-deployments" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		Cloud Deployments
+	</span>
+</h2>
+<h3 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#aws-sagemaker-ai" id="aws-sagemaker-ai" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		AWS SageMaker AI
+	</span>
+</h3>
+<p>Qwen4-35B-A3B can be deployed on Amazon SageMaker AI with the Hugging Face vLLM container for SageMaker (<code>public.ecr.aws/huggingface/huggingface/hubcap:vllm-qwen4</code>), which reads the vLLM arguments from <code>SM_VLLM_*</code> environment variables. As SageMaker AI only pulls images from a private Amazon ECR repository, create a pull through cache rule for Amazon ECR Public (once per region), and cache the image in your account:</p>
+<pre><code class="language-shell">aws ecr create-pull-through-cache-rule \
+    --ecr-repository-prefix ecr-public \
+    --upstream-registry-url public.ecr.aws \
+    --region us-east-1
+
+aws ecr batch-get-image \
+    --repository-name ecr-public/huggingface/huggingface/hubcap \
+    --image-ids imageTag=vllm-qwen4 \
+    --region us-east-1
+</code></pre>
+<p>Caching the image takes a few minutes, and requires permissions to create Amazon ECR repositories and pull through cache rules.</p>
+<p>The recipe below serves the FP8 checkpoint on an <code>ml.p5.4xlarge</code> instance (1 x NVIDIA H100 80GB), with LMCache disabled as the hybrid attention layers of Qwen4-35B-A3B aren't supported by it:</p>
+<pre><code class="language-python"><span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">import</span> os
+
+<span class="hljs-keyword">import</span> boto3
+
+region = <span class="hljs-string">"us-east-1"</span>
+name = <span class="hljs-string">"qwen4-35b-a3b"</span>
+
+sagemaker = boto3.client(<span class="hljs-string">"sagemaker"</span>, region_name=region)
+account_id = boto3.client(<span class="hljs-string">"sts"</span>).get_caller_identity()[<span class="hljs-string">"Account"</span>]
+
+sagemaker.create_model(
+    ModelName=name,
+    ExecutionRoleArn=os.getenv(<span class="hljs-string">"SAGEMAKER_ROLE_ARN"</span>),
+    PrimaryContainer={
+        <span class="hljs-string">"Image"</span>: <span class="hljs-string">f"<span class="hljs-subst">{account_id}</span>.dkr.ecr.<span class="hljs-subst">{region}</span>.amazonaws.com/ecr-public/huggingface/huggingface/hubcap:vllm-qwen4"</span>,
+        <span class="hljs-string">"Environment"</span>: {
+            <span class="hljs-string">"HF_ENABLE_LMCACHE"</span>: <span class="hljs-string">"0"</span>,
+            <span class="hljs-string">"SM_VLLM_MODEL"</span>: <span class="hljs-string">"Qwen/Qwen4-35B-A3B-FP8"</span>,
+            <span class="hljs-string">"SM_VLLM_TRUST_REMOTE_CODE"</span>: <span class="hljs-string">"true"</span>,
+            <span class="hljs-string">"SM_VLLM_MAX_MODEL_LEN"</span>: <span class="hljs-string">"auto"</span>,
+            <span class="hljs-string">"SM_VLLM_KV_CACHE_DTYPE"</span>: <span class="hljs-string">"nvfp4"</span>,
+            <span class="hljs-string">"SM_VLLM_ENABLE_AUTO_TOOL_CHOICE"</span>: <span class="hljs-string">"true"</span>,
+            <span class="hljs-string">"SM_VLLM_TOOL_CALL_PARSER"</span>: <span class="hljs-string">"qwen4"</span>,
+            <span class="hljs-string">"SM_VLLM_REASONING_PARSER"</span>: <span class="hljs-string">"qwen4"</span>,
+            <span class="hljs-string">"SM_VLLM_SPECULATIVE_CONFIG"</span>: json.dumps({<span class="hljs-string">"method"</span>: <span class="hljs-string">"mtp"</span>, <span class="hljs-string">"num_speculative_tokens"</span>: <span class="hljs-number">2</span>, <span class="hljs-string">"index_share_for_mtp_iteration"</span>: <span class="hljs-literal">True</span>}),
+        },
+    },
+)
+
+sagemaker.create_endpoint_config(
+    EndpointConfigName=name,
+    ProductionVariants=[
+        {
+            <span class="hljs-string">"VariantName"</span>: <span class="hljs-string">"AllTraffic"</span>,
+            <span class="hljs-string">"ModelName"</span>: name,
+            <span class="hljs-string">"InstanceType"</span>: <span class="hljs-string">"ml.p5.4xlarge"</span>,
+            <span class="hljs-string">"InitialInstanceCount"</span>: <span class="hljs-number">1</span>,
+            <span class="hljs-string">"ContainerStartupHealthCheckTimeoutInSeconds"</span>: <span class="hljs-number">1800</span>,
+        }
+    ],
+)
+
+sagemaker.create_endpoint(EndpointName=name, EndpointConfigName=name)
+sagemaker.get_waiter(<span class="hljs-string">"endpoint_in_service"</span>).wait(EndpointName=name)
+</code></pre>
+<h3 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#google-cloud" id="google-cloud" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		Google Cloud
+	</span>
+</h3>
+<p>You can deploy Qwen4-35B-A3B on <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/vllm/use-vllm" rel="nofollow">Gemini Enterprise Agent Platform</a> (formerly Vertex AI) with the <a href="https://github.com/huggingface/gcloud-containers" rel="nofollow">Hugging Face vLLM container for Google Cloud</a>. The recipe below runs the vLLM setup above on an <code>a3-highgpu-2g</code> instance (2 x NVIDIA H100 80GB).</p>
+<pre><code class="language-shell">pip install google-cloud-aiplatform openai --upgrade
+</code></pre>
+<pre><code class="language-python"><span class="hljs-keyword">import</span> os
+
+<span class="hljs-keyword">from</span> google.cloud <span class="hljs-keyword">import</span> aiplatform
+
+aiplatform.init(project=os.getenv(<span class="hljs-string">"PROJECT_ID"</span>), location=<span class="hljs-string">"us-central1"</span>)
+
+model = aiplatform.Model.upload(
+    display_name=<span class="hljs-string">"qwen4-35b-a3b"</span>,
+    serving_container_image_uri=<span class="hljs-string">"us-docker.pkg.dev/huggingface-public/containers/vllm:qwen4"</span>,
+    serving_container_args=[
+        <span class="hljs-string">"--model=Qwen/Qwen4-35B-A3B"</span>,
+        <span class="hljs-string">"--trust-remote-code"</span>,
+        <span class="hljs-string">"--max-model-len=auto"</span>,
+        <span class="hljs-string">"--kv-cache-dtype=nvfp4"</span>,
+        <span class="hljs-string">"--attention-config.indexer_kv_dtype=fp8"</span>,
+        <span class="hljs-string">"--enable-auto-tool-choice"</span>,
+        <span class="hljs-string">"--tool-call-parser=qwen4"</span>,
+        <span class="hljs-string">"--reasoning-parser=qwen4"</span>,
+        <span class="hljs-string">'--speculative-config={"method": "mtp", "num_speculative_tokens": 2, "index_share_for_mtp_iteration": true}'</span>,
+        <span class="hljs-string">"--tensor-parallel-size=2"</span>,
+    ],
+    serving_container_invoke_route_prefix=<span class="hljs-string">"/*"</span>,
+    serving_container_shared_memory_size_mb=<span class="hljs-number">192</span> * <span class="hljs-number">1024</span>,  <span class="hljs-comment"># weights are downloaded to /dev/shm</span>
+    serving_container_deployment_timeout=<span class="hljs-number">3600</span>,
+)
+
+endpoint = aiplatform.Endpoint.create(display_name=<span class="hljs-string">"qwen4-35b-a3b"</span>, dedicated_endpoint_enabled=<span class="hljs-literal">True</span>)
+
+model.deploy(
+    endpoint=endpoint,
+    machine_type=<span class="hljs-string">"a3-highgpu-2g"</span>,
+    accelerator_type=<span class="hljs-string">"NVIDIA_H100_80GB"</span>,
+    accelerator_count=<span class="hljs-number">2</span>,
+    deploy_request_timeout=<span class="hljs-number">3600</span>,
+)
+</code></pre>
+<p>Once deployed, send OpenAI-compatible requests to the dedicated endpoint:</p>
+<pre><code class="language-python"><span class="hljs-keyword">import</span> google.auth
+<span class="hljs-keyword">from</span> google.auth.transport.requests <span class="hljs-keyword">import</span> Request
+<span class="hljs-keyword">from</span> openai <span class="hljs-keyword">import</span> OpenAI
+
+credentials, _ = google.auth.default(scopes=[<span class="hljs-string">"https://www.googleapis.com/auth/cloud-platform"</span>])
+credentials.refresh(Request())
+
+client = OpenAI(
+    base_url=<span class="hljs-string">f"https://<span class="hljs-subst">{endpoint.dedicated_endpoint_dns}</span>/v1/<span class="hljs-subst">{endpoint.resource_name}</span>/invoke/v1"</span>,
+    api_key=credentials.token,
+)
+
+response = client.chat.completions.create(
+    model=<span class="hljs-string">"Qwen/Qwen4-35B-A3B"</span>,
+    messages=[
+        {
+            <span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>,
+            <span class="hljs-string">"content"</span>: [
+                {<span class="hljs-string">"type"</span>: <span class="hljs-string">"text"</span>, <span class="hljs-string">"text"</span>: <span class="hljs-string">"What do you see in this image?"</span>},
+                {<span class="hljs-string">"type"</span>: <span class="hljs-string">"image_url"</span>, <span class="hljs-string">"image_url"</span>: {<span class="hljs-string">"url"</span>: <span class="hljs-string">"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/rabbit.png"</span>}},
+            ],
+        }
+    ],
+    max_tokens=<span class="hljs-number">1024</span>,
+    extra_body={<span class="hljs-string">"chat_template_kwargs"</span>: {<span class="hljs-string">"reasoning_effort"</span>: <span class="hljs-string">"low"</span>}},
+)
+<span class="hljs-built_in">print</span>(response.choices[<span class="hljs-number">0</span>].message.content)
+</code></pre>
+<p>When you're done, delete the resources with <code>endpoint.delete(force=True)</code> and <code>model.delete()</code> to stop paying for the instance.</p>
+<h3 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#inference-endpoints" id="inference-endpoints" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		Inference Endpoints
+	</span>
+</h3>
+<p>Both Qwen4-35B-A3B and Qwen4-35B-A3B-FP8 are available in the <a href="https://endpoints.huggingface.co/catalog" rel="nofollow">Inference Endpoints Catalog</a>, so you can deploy either with a tested vLLM recipe on 1 x NVIDIA H200 141GB with the <code>hf</code> CLI:</p>
+<pre><code class="language-shell">pip install huggingface_hub openai --upgrade
+hf endpoints catalog deploy --repo Qwen/Qwen4-35B-A3B --name qwen4-35b-a3b
+</code></pre>
+<p>To deploy the FP8 checkpoint instead, use <code>--repo Qwen/Qwen4-35B-A3B-FP8</code>. Run <code>hf endpoints catalog ls</code> to list the other recipes, such as 2 x NVIDIA H200 141GB, and deploy one with <code>--recipe</code>. Once the endpoint is running, send OpenAI-compatible requests to it:</p>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> huggingface_hub <span class="hljs-keyword">import</span> get_inference_endpoint, get_token
+<span class="hljs-keyword">from</span> openai <span class="hljs-keyword">import</span> OpenAI
+
+endpoint = get_inference_endpoint(<span class="hljs-string">"qwen4-35b-a3b"</span>).wait()
+client = OpenAI(base_url=<span class="hljs-string">f"<span class="hljs-subst">{endpoint.url}</span>/v1"</span>, api_key=get_token())
+
+response = client.chat.completions.create(
+    model=<span class="hljs-string">"Qwen/Qwen4-35B-A3B"</span>,
+    messages=[{<span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"Explain sparse attention like I am 5"</span>}],
+    max_tokens=<span class="hljs-number">1024</span>,
+    extra_body={<span class="hljs-string">"chat_template_kwargs"</span>: {<span class="hljs-string">"reasoning_effort"</span>: <span class="hljs-string">"low"</span>}},
+)
+<span class="hljs-built_in">print</span>(response.choices[<span class="hljs-number">0</span>].message.content)
+</code></pre>
+<p>When you're done, delete the endpoint with <code>hf endpoints delete qwen4-35b-a3b</code>.</p>
+<h3 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#dell-enterprise-hub" id="dell-enterprise-hub" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+		Dell Enterprise Hub
+	</span>
+</h3>
+<p>Qwen4-35B-A3B is available on the <a href="https://dell.huggingface.co/authenticated/models/Qwen/Qwen4-35B-A3B" rel="nofollow">Dell Enterprise Hub</a>, with optimized recipes for Dell AI Servers. Note that unlike the options above, this is an on-premises deployment rather than a managed cloud offering, so you need to own or have access to a Dell AI Server. To deploy it, install the <code>dell-ai</code> CLI:</p>
+<pre><code class="language-sh">pip install dell-ai &amp;&amp; dell-ai login
+</code></pre>
+<p>And use it to deploy Qwen4-35B-A3B on e.g., a Dell PowerEdge XE9680 with NVIDIA H200:</p>
+<pre><code class="language-sh">dell-ai models deploy --model-id Qwen/Qwen4-35B-A3B \
+    --engine docker \
+    --platform-id xe9680-nvidia-h200 \
+    --gpus 1
+</code></pre>
+<h2 class="relative group flex items-baseline">
+<a class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#wrapping-up" id="wrapping-up" rel="nofollow">
+<span class="header-link"><svg aria-hidden="true" class="text-gray-500 hover:text-black dark:hover:text-gray-200 w-4" height="1em" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M167.594 88.393a8.001 8.001 0 0 1 0 11.314l-67.882 67.882a8 8 0 1 1-11.314-11.315l67.882-67.881a8.003 8.003 0 0 1 11.314 0zm-28.287 84.86l-28.284 28.284a40 40 0 0 1-56.567-56.567l28.284-28.284a8 8 0 0 0-11.315-11.315l-28.284 28.284a56 56 0 0 0 79.196 79.197l28.285-28.285a8 8 0 1 0-11.315-11.314zM212.852 43.14a56.002 56.002 0 0 0-79.196 0l-28.284 28.284a8 8 0 1 0 11.314 11.314l28.284-28.284a40 40 0 0 1 56.568 56.567l-28.285 28.285a8 8 0 0 0 11.315 11.314l28.284-28.284a56.065 56.065 0 0 0 0-79.196z" fill="currentColor"></path></svg></span>
+</a>
+<span>
+<strong>Wrapping Up</strong>
+</span>
+</h2>
+<p>We are very glad to partner with the Qwen team to ship Qwen4-35B-A3B, a high-quality mid-sized model for local setups. We are excited to see what you can do with it, give it a try and let us know what you think in the comments!</p>
+<!-- --></div></div></body></html>
